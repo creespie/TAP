@@ -100,9 +100,12 @@ func Connect(connID int, addr string) {
 	Info("client_connected", "conn_id", connID, "addr", addr)
 }
 
-func Disconnect(connID int, addr, player string, d time.Duration) {
-	Info("client_disconnected", "conn_id", connID, "addr", addr,
-		"player", player, "duration_ms", d.Milliseconds())
+func Logged(username string, addr string) {
+	Info("client_logged", "username", username, "addr", addr)
+}
+
+func Disconnect(connID int, addr string) {
+	Info("client_disconnected", "conn_id", connID, "addr", addr)
 }
 
 func Command(connID int, player, line string) {

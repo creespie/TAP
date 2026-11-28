@@ -32,10 +32,10 @@ func cleanLine(raw string) (string, error) {
 }
 
 func handleConnection(conn net.Conn, counter int, registry *transport.ConnRegistry, w *world.World) {
-	fmt.Printf("connected client %d: %s\n", counter, conn.RemoteAddr())
-
+	addr := conn.RemoteAddr().String()
+	defer logger.Disconnect(counter, addr)
 	defer registry.Remove(counter)
-	defer fmt.Printf("disconnected client number %d\n", counter)
+	
 	defer conn.Close()
 	//remove player from world on ctrl c
 	defer func() {
@@ -154,6 +154,7 @@ func run() error {
 			continue
 		}
 		registry.Add(conn, counter)
+		logger.Connect(counter, conn.RemoteAddr().String())
 		go handleConnection(conn, counter, registry, w)
 		counter += 1
 	}
