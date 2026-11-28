@@ -138,10 +138,43 @@ func HandleTalk(w *world.World, player *world.Player, npcName string) {
 	player.TalkIndex[npc.Id] = (i + 1) % len(npc.Dialogs)
 }
 
+// statusResponse is the reply to STATUS. hp, max_hp and status come from
+// RFC 42TAP 5.4.6; the other fields are our extension.
+type statusResponse struct {
+	Hp        int                       `json:"hp"`
+	MaxHp     int                       `json:"max_hp"`
+	Status    string                    `json:"status"` // "healthy" or "combat"
+	Attack    int                       `json:"attack"`
+	Defense   int                       `json:"defense"`
+	Speed     int                       `json:"speed"`
+	Luck      int                       `json:"luck"`
+	Equipment map[world.Category]string `json:"equipment"`        // slot -> item id
+	Target    string                    `json:"target,omitempty"` // npc being fought
+}
+
 func HandleStatus(w *world.World, player *world.Player) {
-	data, err := json.Marshal(player.Stats)
+	s := PlayerStats(player) // base stats + equipment bonuses
+	resp := statusResponse{
+		Hp:        player.Stats.Health,
+		MaxHp:     player.Stats.MaxHealth,
+		Status:    "healthy",
+		Attack:    s.Attack,
+		Defense:   s.Defense,
+		Speed:     s.Speed,
+		Luck:      s.Luck,
+		Equipment: make(map[world.Category]string),
+	}
+	if player.Target != nil {
+		resp.Status = "combat"
+		resp.Target = player.Target.Id
+	}
+	for slot, item := range player.Equipment {
+		resp.Equipment[slot] = item.Id
+	}
+
+	data, err := json.Marshal(resp)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "inventory: marshal:", err)
+		fmt.Fprintln(os.Stderr, "status: marshal:", err)
 		Send(player, "ERR 500 INTERNAL_ERROR")
 		return
 	}
