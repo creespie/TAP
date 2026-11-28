@@ -1,0 +1,72 @@
+package handlers
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"sort"
+
+	"tap/internal/world"
+)
+
+func HandleInventory(w *world.World, player *world.Player) {
+	itemz := make([]string, 0, len(player.Inventory))
+	for _, item := range player.Inventory {
+		itemz = append(itemz, item.Id)
+	}
+	sort.Strings(itemz)
+
+	data, err := json.Marshal(itemz)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "inventory: marshal:", err)
+		Send(player, "ERR 500 INTERNAL_ERROR")
+		return
+	}
+	Send(player, "OK "+string(data))
+}
+
+func HandleEquipment(w *world.World, player *world.Player) {
+	itemz := make([]string, 0, len(player.Equipment))
+	for _, item := range player.Equipment {
+		itemz = append(itemz, item.Id)
+	}
+	sort.Strings(itemz)
+
+	data, err := json.Marshal(itemz)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "Equipment: marshal:", err)
+		Send(player, "ERR 500 INTERNAL_ERROR")
+		return
+	}
+	Send(player, "OK "+string(data))
+}
+
+func HandleEquip(w *world.World, player *world.Player, itemId string) {
+	item := FindItem(player.Inventory, itemId)
+	if item == nil {
+		Send(player, "ERR 404 ITEM_NOT_FOUND")
+		return
+	}
+	if !equippable[item.Category] {
+		Send(player, "ERR 408 ITEM_NOT_EQUIPPABLE")
+		return
+	}
+	old := player.Equipment[item.Category] // cosa c'era prima (o nil)
+	player.Equipment[item.Category] = item // metti il nuovo
+	delete(player.Inventory, item.ItemNumber)
+	if old != nil {
+		player.Inventory[old.ItemNumber] = old // il vecchio torna nell'inventario
+	}
+	Send(player, "OK equipped="+item.Id)
+}
+
+func HandleUnequip(w *world.World, player *world.Player, arg string) {
+	item := FindItem(EquippedItems(player), arg)
+	if item == nil {
+		Send(player, "ERR 404 ITEM_NOT_EQUIPPED")
+		return
+	}
+	delete(player.Equipment, item.Category)
+	player.Inventory[item.ItemNumber] = item
+	Send(player, "OK unequipped="+item.Id)
+}

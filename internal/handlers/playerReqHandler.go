@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"net"
 	"strings"
-	"unicode"
-	"unicode/utf8"
 	"tap/internal/log"
 	"tap/internal/world"
+	"unicode"
+	"unicode/utf8"
 )
 
 func HandleConnect(conn net.Conn, name string, w *world.World) {
@@ -34,7 +34,7 @@ func HandleConnect(conn net.Conn, name string, w *world.World) {
 		Name:       name,
 
 		Stats: world.Stats{
-			Health:    world.PlayerStartingHealth, 
+			Health:    world.PlayerStartingHealth,
 			MaxHealth: world.PlayerStartingHealth,
 			Attack:    world.BaseAttackDamage,
 			Speed:     world.PlayerStartingSpeed,
@@ -63,7 +63,7 @@ func HandleConnect(conn net.Conn, name string, w *world.World) {
 	//registmo il player nel modno
 	w.Players[name] = player
 	w.StartRoom.Players[name] = player
-	logger.Logged(name , conn.RemoteAddr().String())
+	logger.Logged(name, conn.RemoteAddr().String())
 	//risposta al client
 	Send(player, "OK connected")
 }
