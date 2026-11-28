@@ -13,7 +13,7 @@ import (
 	"strings"
 	"syscall"
 	"tap/internal/handlers"
-	"tap/internal/log"
+	logger "tap/internal/log"
 	"tap/internal/transport"
 	"tap/internal/world"
 	"time"
@@ -31,13 +31,35 @@ func cleanLine(raw string) (string, error) {
 	return line, nil
 }
 
+// playerName restituisce il nome del player di questa connessione,
+// oppure "" se non ha ancora fatto CONNECT.
+func playerName(w *world.World, conn net.Conn) string {
+	w.Mu.Lock()
+	defer w.Mu.Unlock()
+	if p := transport.FindPlayer(w, conn); p != nil {
+		return p.Name
+	}
+	return ""
+}
+
 func handleConnection(conn net.Conn, counter int, registry *transport.ConnRegistry, w *world.World) {
 	addr := conn.RemoteAddr().String()
-	defer logger.Disconnect(counter, addr)
+
 	defer registry.Remove(counter)
-	
 	defer conn.Close()
-	//remove player from world on ctrl c
+
+	// Limite connessioni per IP
+	if !logger.AllowConnection(addr) {
+		fmt.Fprintln(conn, "ERR 429 TOO_MANY_CONNECTIONS")
+		return
+	}
+	defer logger.ReleaseConnection(addr)
+	defer logger.ForgetConnection(counter)
+
+
+	logger.Connect(counter, addr)
+
+	// Alla chiusura (anche ctrl c): rimuove il player dal mondo e logga la disconnessione
 	defer func() {
 		w.Mu.Lock()
 		defer w.Mu.Unlock()
@@ -45,7 +67,9 @@ func handleConnection(conn net.Conn, counter int, registry *transport.ConnRegist
 			handlers.RemovePlayer(w, p)
 			close(p.Outbox)
 		}
+		logger.Disconnect(counter, addr)
 	}()
+
 	// Initial greeting
 	fmt.Fprintln(conn, "OK hello proto=1")
 
@@ -55,41 +79,41 @@ func handleConnection(conn net.Conn, counter int, registry *transport.ConnRegist
 	for {
 		// Read incoming message
 		raw, err := reader.ReadSlice('\n')
-
 		if err != nil {
-			if errors.Is(err, bufio.ErrBufferFull) && !discarding {
-				discarding = true
-				fmt.Fprintln(conn, "ERR 400 BAD_REQUEST")
+			if errors.Is(err, bufio.ErrBufferFull) {
+				if !discarding {
+					discarding = true
+					logger.Warn("message_too_long", "conn_id", counter)
+					fmt.Fprintln(conn, "ERR 400 BAD_REQUEST")
+				}
 				continue
-			} else if errors.Is(err, bufio.ErrBufferFull) {
-				continue
-			} else {
-				return
 			}
+			return
 		}
 
-		// Discard oversized message
+		// Discard the rest of an oversized message
 		if discarding {
 			discarding = false
 			continue
 		}
 
-		if !logger.AllowCommand(counter, "") {
-			continue
-		}
-
 		// Clean and validate message
 		line, err := cleanLine(string(raw))
-
 		if err != nil {
+			logger.Warn("invalid_utf8", "conn_id", counter)
 			fmt.Fprintln(conn, "ERR 400 BAD_REQUEST")
 			continue
 		}
 
-		if !logger.AllowCommand(counter, "") {
+		// Rate limit: una sola chiamata per riga
+		player := playerName(w, conn)
+		if !logger.AllowCommand(counter, player) {
+			fmt.Fprintln(conn, "ERR 429 TOO_MANY_REQUESTS")
 			continue
 		}
-		// Dispatch request
+
+		// Log del comando, poi esecuzione
+		logger.Command(counter, player, line)
 		transport.DispatchRequest(conn, line, w)
 	}
 }
@@ -154,7 +178,6 @@ func run() error {
 			continue
 		}
 		registry.Add(conn, counter)
-		logger.Connect(counter, conn.RemoteAddr().String())
 		go handleConnection(conn, counter, registry, w)
 		counter += 1
 	}
