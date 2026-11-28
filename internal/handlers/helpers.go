@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 	"tap/internal/log"
 	"tap/internal/world"
@@ -16,6 +17,8 @@ func RemovePlayer(w *world.World, player *world.Player) {
 	if player.Group != nil {
 		delete(player.Group.Players, player.Name)
 	}
+	SendToAll(player.CurrentRoom.Players, "EVT ROOM PRESENCE LEAVE "+player.Name)
+	broadcastStats(w)
 }
 
 // general function to move player to next room
@@ -32,9 +35,12 @@ func MovePlayer(player *world.Player, room *world.Room) {
 // arg can be the full id ("item.herbs"), the id without the "item."
 // prefix ("herbs") or the display name ("Healing Herbs"); case is ignored.
 func FindItem(objects map[int]*world.Object, arg string) *world.Object {
+	underscored := strings.ReplaceAll(arg, " ", "_")
 	for _, obj := range objects {
+		short := strings.TrimPrefix(obj.Id, "item.")
 		if strings.EqualFold(obj.Id, arg) ||
-			strings.EqualFold(strings.TrimPrefix(obj.Id, "item."), arg) ||
+			strings.EqualFold(short, arg) ||
+			strings.EqualFold(short, underscored) ||
 			strings.EqualFold(obj.Name, arg) {
 			return obj
 		}
@@ -43,12 +49,15 @@ func FindItem(objects map[int]*world.Object, arg string) *world.Object {
 }
 
 func FindNpc(room *world.Room, arg string) *world.Npc {
+	underscored := strings.ReplaceAll(arg, " ", "_")
 	for _, npc := range room.Npc {
 		if !npc.IsAlive {
 			continue
 		}
+		short := strings.TrimPrefix(npc.Id, "npc.")
 		if strings.EqualFold(npc.Id, arg) ||
-			strings.EqualFold(strings.TrimPrefix(npc.Id, "npc."), arg) ||
+			strings.EqualFold(short, arg) ||
+			strings.EqualFold(short, underscored) ||
 			strings.EqualFold(npc.Name, arg) {
 			return npc
 		}
@@ -101,16 +110,14 @@ type questListInstance struct {
 func sendQuestList(player *world.Player) {
 	questList := make([]questListInstance, 0, len(player.Quests))
 	for _, q := range player.Quests {
-		sta := "active"
+		entry := questListInstance{QuestID: q.Id}
 		if q.Completed {
-			sta = "completed"
+			entry.Status = "completed"
+		} else {
+			entry.Status = "active"
+			entry.Progress = fmt.Sprintf("%d/%d", questProgress(player, q), q.Count)
 		}
-		resp := questListInstance{
-			QuestID:  q.Id,
-			Status:   sta,
-			Progress: fmt.Sprintf("%d/%d", questProgress(player, q), q.Count),
-		}
-		questList = append(questList, resp)
+		questList = append(questList, entry)
 	}
 	data, err := json.Marshal(questList)
 	if err != nil {
@@ -176,4 +183,9 @@ func PlayerStats(player *world.Player) world.Stats {
 		}
 	}
 	return s
+}
+
+// broadcastStats tells every connected player how many players are online.
+func broadcastStats(w *world.World) {
+	SendToAll(w.Players, "EVT STATS players="+strconv.Itoa(len(w.Players)))
 }

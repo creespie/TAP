@@ -6,6 +6,7 @@ import (
 	"strings"
 	"tap/internal/handlers"
 	"tap/internal/world"
+	"unicode"
 )
 
 func DispatchRequest(conn net.Conn, line string, w *world.World) {
@@ -64,13 +65,13 @@ func DispatchRequest(conn net.Conn, line string, w *world.World) {
 
 		case "CHAT":
 
-			if len(args) < 2 {
+			parts := strings.SplitN(line, " ", 3)
+			if len(parts) < 3 || strings.TrimSpace(parts[2]) == "" || strings.IndexFunc(parts[2], unicode.IsControl) >= 0 {
 				handlers.Send(player, "ERR 400 BAD_REQUEST")
 				return
 			}
-
-			scope := strings.ToUpper(args[0])
-			message := strings.Join(args[1:], " ")
+			scope := strings.ToUpper(parts[1])
+			message := parts[2]
 			switch scope {
 
 			case "GLOBAL":
@@ -263,21 +264,23 @@ func DispatchRequest(conn net.Conn, line string, w *world.World) {
 
 		case "EQUIP":
 
-			if len(args) != 1 {
+			if len(args) == 0 {
 				handlers.Send(player, "ERR 400 BAD_REQUEST")
 				return
 			}
 
-			handlers.HandleEquip(w, player, args[0])
+			itemName := strings.ToLower(strings.Join(args, " "))
+			handlers.HandleEquip(w, player, itemName)
 
 		case "UNEQUIP":
 
-			if len(args) != 1 {
+			if len(args) == 0 {
 				handlers.Send(player, "ERR 400 BAD_REQUEST")
 				return
 			}
 
-			handlers.HandleUnequip(w, player, args[0])
+			itemName := strings.ToLower(strings.Join(args, " "))
+			handlers.HandleUnequip(w, player, itemName)
 		//scoinsciuto il comando in questo caso , o pure ne impetiamo dei nostri.
 		default:
 			handlers.Send(player, "ERR 400 UNKNOWN_COMMAND")

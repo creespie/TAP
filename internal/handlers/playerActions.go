@@ -84,6 +84,10 @@ func HandleLook(w *world.World, player *world.Player) {
 // missing flag in combat
 // and missing respawn mechanic
 func HandleMove(w *world.World, dir string, player *world.Player) {
+	if player.Target != nil {
+		Send(player, "ERR 407 IN_COMBAT")
+		return
+	}
 	next, ok := player.CurrentRoom.AccessibleRooms[strings.ToLower(dir)]
 	if !ok {
 		Send(player, "ERR 301 NO_EXIT")

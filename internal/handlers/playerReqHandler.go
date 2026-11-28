@@ -60,10 +60,13 @@ func HandleConnect(conn net.Conn, name string, w *world.World) {
 		}
 		p.Connection.Close()
 	}(player)
+
+	//risposta al client
+	Send(player, "OK connected")
+	SendToAll(w.StartRoom.Players, "EVT ROOM PRESENCE ENTER "+name)
 	//registmo il player nel modno
 	w.Players[name] = player
 	w.StartRoom.Players[name] = player
 	logger.Logged(name, conn.RemoteAddr().String())
-	//risposta al client
-	Send(player, "OK connected")
+	broadcastStats(w)
 }
