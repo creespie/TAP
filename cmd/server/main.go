@@ -35,7 +35,7 @@ func handleConnection(conn net.Conn, counter int, registry *transport.ConnRegist
 	addr := conn.RemoteAddr().String()
 	defer logger.Disconnect(counter, addr)
 	defer registry.Remove(counter)
-
+	
 	defer conn.Close()
 	//remove player from world on ctrl c
 	defer func() {
