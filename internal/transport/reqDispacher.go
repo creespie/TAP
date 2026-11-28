@@ -197,13 +197,32 @@ func DispatchRequest(conn net.Conn, line string, w *world.World) {
 
 		case "ATTACK":
 
-			if len(args) == 0 {
+			if len(args) == 0 && player.Target == nil {
 				handlers.Send(player, "ERR 400 BAD_REQUEST")
 				return
 			}
 
 			npcName := strings.Join(args, " ")
 			handlers.HandleAttack(w, player, npcName)
+
+		case "DEFEND":
+
+			if len(args) != 0 {
+				handlers.Send(player, "ERR 400 BAD_REQUEST")
+				return
+			}
+
+			handlers.HandleDefend(w, player)
+
+		case "FLEE":
+
+			if len(args) != 0 {
+				handlers.Send(player, "ERR 400 BAD_REQUEST")
+				return
+			}
+
+			handlers.HandleFlee(w, player)
+
 		// PLAYER STATUS
 		case "STATUS":
 

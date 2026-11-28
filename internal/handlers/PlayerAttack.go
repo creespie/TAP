@@ -130,7 +130,12 @@ func respawnPlayer(w *world.World, player *world.Player) {
 // The fastest fighter (speed x random roll, rolled every turn) hits first;
 // the other hits back if still alive. The reply is always one OK line.
 func HandleAttack(w *world.World, player *world.Player, npcName string) {
-	npc := FindNpc(player.CurrentRoom, npcName)
+	var npc *world.Npc
+	if npcName == "" && player.Target != nil {
+		npc = player.Target // ATTACK with no name: keep fighting the current target
+	} else {
+		npc = FindNpc(player.CurrentRoom, npcName)
+	}
 	if npc == nil {
 		Send(player, "ERR 404 NPC_NOT_FOUND")
 		return
@@ -139,7 +144,7 @@ func HandleAttack(w *world.World, player *world.Player, npcName string) {
 		Send(player, "ERR 405 NPC_NOT_HOSTILE")
 		return
 	}
-	if player.Target != nil && player.Target != npc {
+	if player.Target != nil && player.Target != npc { // ← compare with npc, do not search again
 		Send(player, "ERR 407 IN_COMBAT")
 		return
 	}
@@ -168,21 +173,71 @@ func HandleAttack(w *world.World, player *world.Player, npcName string) {
 		status = "defeated"
 		respawnPlayer(w, player)
 	}
+	sendCombatResult(player, npc, dealt, status)
+}
 
+// sendCombatResult sends the reply to ATTACK, DEFEND and FLEE.
+func sendCombatResult(player *world.Player, npc *world.Npc, damage int, status string) {
 	targetHP := npc.Hp
 	if targetHP < 0 {
 		targetHP = 0
 	}
 	data, err := json.Marshal(attackResponse{
-		AttackerHP: player.Stats.Health, // after a defeat: the HP the player respawned with
+		AttackerHP: player.Stats.Health,
 		TargetHP:   targetHP,
-		Damage:     dealt,
+		Damage:     damage,
 		Status:     status,
 	})
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "attack: marshal:", err)
+		fmt.Fprintln(os.Stderr, "combat: marshal:", err)
 		Send(player, "ERR 500 INTERNAL_ERROR")
 		return
 	}
 	Send(player, "OK "+string(data))
+}
+
+func HandleFlee(w *world.World, player *world.Player) {
+	if player.Target == nil {
+		Send(player, "ERR 410 NOT_IN_COMBAT")
+		return
+	}
+	npc := player.Target
+	s := PlayerStats(player)
+	if float64(s.Speed)*w.Rand.Float64() > float64(npc.Speed)*w.Rand.Float64() {
+		player.Target = nil
+		combatEvent(player.CurrentRoom, player.Name+" fled from "+npc.Name)
+		sendCombatResult(player, npc, 0, "fled")
+		return
+	}
+
+	combatEvent(player.CurrentRoom, player.Name+" tried to flee from "+npc.Name+" but failed")
+	npcHits(w, player, npc, s)
+	status := "combat"
+	if player.Stats.Health <= 0 {
+		status = "defeated"
+		respawnPlayer(w, player)
+	}
+	sendCombatResult(player, npc, 0, status)
+}
+
+// HandleDefend spends the turn defending: the player does not attack and the
+// npc hits against doubled defense.
+func HandleDefend(w *world.World, player *world.Player) {
+	if player.Target == nil {
+		Send(player, "ERR 410 NOT_IN_COMBAT")
+		return
+	}
+	npc := player.Target
+	s := PlayerStats(player)
+	s.Defense *= 2
+
+	combatEvent(player.CurrentRoom, player.Name+" raises their guard against "+npc.Name)
+	npcHits(w, player, npc, s)
+
+	status := "combat"
+	if player.Stats.Health <= 0 {
+		status = "defeated"
+		respawnPlayer(w, player)
+	}
+	sendCombatResult(player, npc, 0, status)
 }
