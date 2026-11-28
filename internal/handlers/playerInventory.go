@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 	"sort"
-
+	"tap/internal/log"
 	"tap/internal/world"
 )
 
@@ -57,6 +57,7 @@ func HandleEquip(w *world.World, player *world.Player, itemId string) {
 	if old != nil {
 		player.Inventory[old.ItemNumber] = old // il vecchio torna nell'inventario
 	}
+	logger.World("item_equipped", "player", player.Name, "item", item.Id)
 	Send(player, "OK equipped="+item.Id)
 }
 
@@ -68,5 +69,6 @@ func HandleUnequip(w *world.World, player *world.Player, arg string) {
 	}
 	delete(player.Equipment, item.Category)
 	player.Inventory[item.ItemNumber] = item
+	logger.World("item_unequipped", "player", player.Name, "item", item.Id)
 	Send(player, "OK unequipped="+item.Id)
 }

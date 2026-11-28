@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"tap/internal/log"
 	"tap/internal/world"
 	"time"
 )
@@ -32,6 +33,7 @@ func trySpawn(w *world.World, room *world.Room) {
 		} else if w.Rand.Float64() < spawnChance(w, typeID) {
 			inst := w.NewItem(typeID)
 			room.Objects[inst.ItemNumber] = inst
+			logger.World("item_spawned", "item", inst.Id, "room", room.Id)
 			SendToAll(room.Players, "EVT ROOM ITEM SPAWN "+inst.Id)
 		}
 	}
@@ -41,6 +43,7 @@ func trySpawn(w *world.World, room *world.Room) {
 		} else if w.Rand.Float64() < world.NpcRespawnChance {
 			npc.IsAlive = true
 			npc.Hp = npc.MaxHp
+			logger.World("npc_respawned", "npc", npc.Id, "room", room.Id)
 			SendToAll(room.Players, "EVT ROOM NPC SPAWN "+npc.Id)
 		}
 	}

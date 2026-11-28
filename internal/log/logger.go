@@ -117,7 +117,7 @@ func Command(connID int, player, line string) {
 		"cmd", strings.ToUpper(name), "params", params)
 }
 
-func Response(player, line string) {
+func Response(player string, line string) {
 	if len(line) > 300 {
 		line = line[:300]
 	}

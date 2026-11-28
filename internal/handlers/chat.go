@@ -1,16 +1,17 @@
 package handlers
 
 import (
+	"tap/internal/log"
 	"tap/internal/world"
 )
 
 func Send(p *world.Player, line string) {
+	logger.Response(p.Name, line)
 	select {
 	case p.Outbox <- line:
-	default: // coda piena: il client non legge, la riga viene scartata
+	default:
 	}
 }
-
 func SendToAll(players map[string]*world.Player, message string) {
 	for _, p := range players {
 		Send(p, message)

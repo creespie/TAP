@@ -13,7 +13,7 @@ import (
 	"strings"
 	"syscall"
 	"tap/internal/handlers"
-	logger "tap/internal/log"
+	"tap/internal/log"
 	"tap/internal/transport"
 	"tap/internal/world"
 	"time"
@@ -55,7 +55,6 @@ func handleConnection(conn net.Conn, counter int, registry *transport.ConnRegist
 	}
 	defer logger.ReleaseConnection(addr)
 	defer logger.ForgetConnection(counter)
-
 
 	logger.Connect(counter, addr)
 

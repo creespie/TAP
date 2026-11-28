@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"tap/internal/log"
 	"tap/internal/world"
 )
 
@@ -19,6 +20,7 @@ func RemovePlayer(w *world.World, player *world.Player) {
 
 // general function to move player to next room
 func MovePlayer(player *world.Player, room *world.Room) {
+	logger.World("player_moved", "player", player.Name, "from", player.CurrentRoom.Id, "to", room.Id)
 	delete(player.CurrentRoom.Players, player.Name)
 	SendToAll(player.CurrentRoom.Players, "EVT ROOM PRESENCE LEAVE "+player.Name)
 	SendToAll(room.Players, "EVT ROOM PRESENCE ENTER "+player.Name)

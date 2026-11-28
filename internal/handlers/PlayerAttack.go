@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"time"
-
+	"tap/internal/log"
 	"tap/internal/world"
+	"time"
 )
 
 // attackResponse is the reply to ATTACK, in the format of RFC 42TAP 5.4.5.
@@ -19,6 +19,7 @@ type attackResponse struct {
 
 // combatEvent tells everyone in room what happened in a fight.
 func combatEvent(room *world.Room, text string) {
+	logger.World("combat", "room", room.Id, "event", text)
 	SendToAll(room.Players, "EVT ROOM COMBAT "+text)
 }
 
@@ -74,6 +75,7 @@ func registerKill(player *world.Player, npcID string) {
 		if q.Type == world.Kill && !q.Completed && q.Target == npcID {
 			q.Progress++
 			player.Quests[id] = q
+			logger.Quest(player.Name, q.Id, "progress", "progress", fmt.Sprintf("%d/%d", q.Progress, q.Count))
 			Send(player, fmt.Sprintf("EVT QUEST PROGRESS %s %d/%d", q.Id, q.Progress, q.Count))
 		}
 	}
@@ -116,6 +118,7 @@ func respawnPlayer(w *world.World, player *world.Player) {
 
 	weapon := player.Equipment[world.Weapon]
 	if weapon != nil && w.Rand.Float64() < world.WeaponDropChance {
+		logger.World("item_dropped_on_death", "player", player.Name, "item", weapon.Id, "room", room.Id)
 		delete(player.Equipment, world.Weapon)
 		room.Objects[weapon.ItemNumber] = weapon
 		SendToAll(room.Players, "EVT ROOM ITEM DROP "+player.Name+" "+weapon.Id)

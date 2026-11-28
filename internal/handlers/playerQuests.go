@@ -2,7 +2,7 @@ package handlers
 
 import (
 	"fmt"
-
+	"tap/internal/log"
 	"tap/internal/world"
 )
 
@@ -23,6 +23,7 @@ func HandleQuest(w *world.World, player *world.Player, npcName string) {
 	if !has {
 		q = *def
 		player.Quests[def.Id] = q
+		logger.Quest(player.Name, q.Id, "accepted")
 		sendQuest(player, q, "active", fmt.Sprintf("%d/%d", questProgress(player, q), q.Count))
 		return
 	}
@@ -34,6 +35,7 @@ func HandleQuest(w *world.World, player *world.Player, npcName string) {
 
 	have := questProgress(player, q)
 	if have < q.Count {
+		logger.Quest(player.Name, q.Id, "completed", "reward", q.Reward)
 		sendQuest(player, q, "active", fmt.Sprintf("%d/%d", have, q.Count))
 		return
 	}
@@ -70,5 +72,6 @@ func HandleAbandonQuest(w *world.World, player *world.Player, questId string) {
 		return
 	}
 	delete(player.Quests, q.Id)
+	logger.Quest(player.Name, q.Id, "abandoned")
 	Send(player, "OK")
 }

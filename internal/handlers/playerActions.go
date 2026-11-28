@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-
+	"tap/internal/log"
 	"tap/internal/world"
 )
 
@@ -100,6 +100,7 @@ func HandleWho(w *world.World, player *world.Player) {
 }
 
 func HandleTake(w *world.World, player *world.Player, item string) {
+
 	room := player.CurrentRoom
 	foundItem := FindItem(room.Objects, item)
 	if foundItem == nil {
@@ -108,6 +109,7 @@ func HandleTake(w *world.World, player *world.Player, item string) {
 	}
 	player.Inventory[foundItem.ItemNumber] = foundItem
 	delete(room.Objects, foundItem.ItemNumber)
+	logger.World("item_taken", "player", player.Name, "item", foundItem.Id, "room", room.Id)
 	Send(player, "OK taken="+foundItem.Id)
 }
 
@@ -120,6 +122,7 @@ func HandleDrop(w *world.World, player *world.Player, item string) {
 	}
 	room.Objects[foundItem.ItemNumber] = foundItem
 	delete(player.Inventory, foundItem.ItemNumber)
+	logger.World("item_dropped", "player", player.Name, "item", foundItem.Id, "room", room.Id)
 	Send(player, "OK dropped="+foundItem.Id)
 }
 
@@ -134,6 +137,7 @@ func HandleTalk(w *world.World, player *world.Player, npcName string) {
 		return
 	}
 	i := player.TalkIndex[npc.Id]
+	logger.World("npc_talk", "player", player.Name, "npc", npc.Id)
 	Send(player, "OK "+npc.Dialogs[i])
 	player.TalkIndex[npc.Id] = (i + 1) % len(npc.Dialogs)
 }
