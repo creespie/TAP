@@ -1,0 +1,9 @@
+<h1>TAP</h1>
+<pre id="log"></pre>
+<script>
+  const log = document.getElementById("log");
+  const events = new EventSource("/events");
+  events.onmessage = (e) => {
+    log.textContent += e.data + "\n";
+  };
+</script>
