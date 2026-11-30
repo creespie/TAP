@@ -4,32 +4,37 @@
   "rooms": {
     "loc.square": {
       "name": "Village Square",
-      "description": "A cobblestone square with an old well in the middle. Paths lead in every direction.",
+      "description": "A cobblestone square with an old well in the middle. The bakery is to the north, the market to the east, the tavern to the west and the village gate to the south.",
       "width": 10,
       "height": 10,
       "exits": {
         "north": "loc.bakery",
         "east": "loc.market",
-        "south": "loc.gate"
+        "south": "loc.gate",
+        "west": "loc.tavern"
       },
       "items": [],
-      "npcs": []
+      "npcs": [
+        "npc.town_crier"
+      ]
     },
     "loc.bakery": {
       "name": "Village Bakery",
-      "description": "A warm bakery filled with the scent of fresh bread.",
+      "description": "A warm bakery filled with the scent of fresh bread. A doorway to the west leads to the chapel, the forge glows to the east.",
       "width": 6,
       "height": 4,
       "exits": {
         "south": "loc.square",
-        "east": "loc.forge"
+        "east": "loc.forge",
+        "west": "loc.chapel"
       },
       "items": [
         "item.bread"
       ],
       "npcs": [
         "npc.baker"
-      ]
+      ],
+      "max_items": 3
     },
     "loc.forge": {
       "name": "Blacksmith's Forge",
@@ -45,27 +50,130 @@
       ],
       "npcs": [
         "npc.blacksmith"
-      ]
+      ],
+      "max_items": 1
     },
     "loc.market": {
       "name": "Market Street",
-      "description": "Colourful stalls line the street. A merchant waves at you.",
+      "description": "Colourful stalls line the street. A crooked sign to the east points to the alchemist's shop.",
       "width": 12,
       "height": 4,
       "exits": {
+        "west": "loc.square",
         "north": "loc.forge",
-        "west": "loc.square"
+        "east": "loc.alchemist"
       },
       "items": [
-        "item.leather_cap"
+        "item.leather_cap",
+        "item.apple"
       ],
       "npcs": [
         "npc.merchant"
+      ],
+      "max_items": 3
+    },
+    "loc.alchemist": {
+      "name": "Alchemist's Shop",
+      "description": "Shelves of bubbling flasks and dried roots. Something on the counter is smoking gently.",
+      "width": 5,
+      "height": 5,
+      "exits": {
+        "west": "loc.market"
+      },
+      "items": [],
+      "npcs": [
+        "npc.alchemist"
       ]
+    },
+    "loc.tavern": {
+      "name": "The Prancing Goat",
+      "description": "A noisy tavern with sticky tables and a roaring fire. Stairs lead down to the cellar, a side door opens north toward the chapel.",
+      "width": 10,
+      "height": 8,
+      "exits": {
+        "east": "loc.square",
+        "north": "loc.chapel",
+        "down": "loc.cellar"
+      },
+      "items": [
+        "item.ale"
+      ],
+      "npcs": [
+        "npc.innkeeper",
+        "npc.old_drunk"
+      ],
+      "max_items": 3
+    },
+    "loc.cellar": {
+      "name": "Tavern Cellar",
+      "description": "Barrels, cobwebs and the sound of tiny claws. Something has been chewing on the cheese.",
+      "width": 6,
+      "height": 6,
+      "exits": {
+        "up": "loc.tavern"
+      },
+      "items": [
+        "item.cheese"
+      ],
+      "npcs": [
+        "npc.giant_rat"
+      ],
+      "max_items": 3
+    },
+    "loc.chapel": {
+      "name": "Village Chapel",
+      "description": "Candlelight flickers over worn wooden benches. A back door opens north onto the graveyard.",
+      "width": 8,
+      "height": 12,
+      "exits": {
+        "east": "loc.bakery",
+        "south": "loc.tavern",
+        "north": "loc.graveyard"
+      },
+      "items": [
+        "item.candle"
+      ],
+      "npcs": [
+        "npc.priest"
+      ],
+      "max_items": 3
+    },
+    "loc.graveyard": {
+      "name": "Old Graveyard",
+      "description": "Leaning tombstones and freshly disturbed earth. A stairway between two statues leads down into darkness.",
+      "width": 12,
+      "height": 12,
+      "exits": {
+        "south": "loc.chapel",
+        "down": "loc.crypt"
+      },
+      "items": [
+        "item.old_bone"
+      ],
+      "npcs": [
+        "npc.skeleton"
+      ],
+      "max_items": 3
+    },
+    "loc.crypt": {
+      "name": "Crypt",
+      "description": "Cold stone coffins line the walls. The air smells of dust and something worse.",
+      "width": 8,
+      "height": 8,
+      "exits": {
+        "up": "loc.graveyard"
+      },
+      "items": [
+        "item.silver_dagger"
+      ],
+      "npcs": [
+        "npc.ghoul"
+      ],
+      "max_items": 1
     },
     "loc.gate": {
       "name": "Village Gate",
-      "description": "A wooden gate marks the edge of the village. Beyond it, the wilds.",
+      "description": "A wooden gate marks the edge of the village. Fields lie to the west, the old road runs south.",
       "width": 8,
       "height": 4,
       "exits": {
@@ -80,61 +188,420 @@
     },
     "loc.meadow": {
       "name": "Sunny Meadow",
-      "description": "Tall grass sways in the wind. Healing herbs grow among the flowers.",
+      "description": "Tall grass sways in the wind. Healing herbs grow among the flowers. A farm lies to the west, a forest to the south.",
       "width": 15,
       "height": 15,
       "exits": {
         "east": "loc.gate",
+        "west": "loc.farm",
         "south": "loc.forest"
       },
       "items": [
         "item.herbs"
       ],
-      "npcs": []
+      "npcs": [],
+      "max_items": 4
+    },
+    "loc.farm": {
+      "name": "Hillside Farm",
+      "description": "Golden fields of wheat and a tired-looking farmhouse. A windmill turns slowly to the north, an orchard lies to the west.",
+      "width": 20,
+      "height": 15,
+      "exits": {
+        "east": "loc.meadow",
+        "north": "loc.windmill",
+        "west": "loc.orchard"
+      },
+      "items": [
+        "item.wheat"
+      ],
+      "npcs": [
+        "npc.farmer"
+      ],
+      "max_items": 4
+    },
+    "loc.windmill": {
+      "name": "Old Windmill",
+      "description": "The sails creak overhead. Flour dust covers everything.",
+      "width": 5,
+      "height": 5,
+      "exits": {
+        "south": "loc.farm"
+      },
+      "items": [],
+      "npcs": [
+        "npc.miller"
+      ]
+    },
+    "loc.orchard": {
+      "name": "Overgrown Orchard",
+      "description": "Apple trees heavy with fruit, and deep hoof marks in the mud.",
+      "width": 12,
+      "height": 12,
+      "exits": {
+        "east": "loc.farm"
+      },
+      "items": [
+        "item.apple"
+      ],
+      "npcs": [
+        "npc.wild_boar"
+      ],
+      "max_items": 4
     },
     "loc.forest": {
       "name": "Dark Forest",
-      "description": "Twisted trees block out the sun. Something green moves between the trunks.",
+      "description": "Twisted trees block out the sun. Something green moves between the trunks. Paths lead west to a clearing and south into thicker woods.",
       "width": 15,
       "height": 15,
       "exits": {
         "north": "loc.meadow",
-        "east": "loc.road"
+        "east": "loc.road",
+        "west": "loc.clearing",
+        "south": "loc.deep_forest"
       },
       "items": [
         "item.leather_boots"
       ],
       "npcs": [
         "npc.goblin_green"
+      ],
+      "max_items": 1
+    },
+    "loc.clearing": {
+      "name": "Hunter's Clearing",
+      "description": "A ring of tents around a smoking fire. Pelts dry on wooden racks. A lake shines to the west.",
+      "width": 10,
+      "height": 10,
+      "exits": {
+        "east": "loc.forest",
+        "west": "loc.lake",
+        "south": "loc.wolf_den"
+      },
+      "items": [],
+      "npcs": [
+        "npc.hunter"
       ]
+    },
+    "loc.lake": {
+      "name": "Mirror Lake",
+      "description": "Still, clear water reflects the sky. Fish jump near a small wooden pier.",
+      "width": 20,
+      "height": 12,
+      "exits": {
+        "east": "loc.clearing"
+      },
+      "items": [
+        "item.fish"
+      ],
+      "npcs": [
+        "npc.fisherman"
+      ],
+      "max_items": 4
+    },
+    "loc.wolf_den": {
+      "name": "Wolf Den",
+      "description": "A hollow under the roots of a huge oak, littered with gnawed bones. Yellow eyes watch from the dark.",
+      "width": 6,
+      "height": 6,
+      "exits": {
+        "north": "loc.clearing"
+      },
+      "items": [
+        "item.wolf_fang"
+      ],
+      "npcs": [
+        "npc.alpha_wolf"
+      ],
+      "max_items": 2
+    },
+    "loc.deep_forest": {
+      "name": "Webbed Thicket",
+      "description": "Thick white webs stretch between the trees. Wrapped shapes hang from the branches.",
+      "width": 10,
+      "height": 10,
+      "exits": {
+        "north": "loc.forest"
+      },
+      "items": [
+        "item.spider_silk"
+      ],
+      "npcs": [
+        "npc.giant_spider"
+      ],
+      "max_items": 3
     },
     "loc.road": {
       "name": "Old Road",
-      "description": "A cracked road. To the east, the mouth of a cave gapes in the hillside.",
+      "description": "A cracked road. To the east, the mouth of a cave gapes in the hillside; to the south, a stone bridge crosses the river.",
       "width": 20,
       "height": 3,
       "exits": {
-        "west": "loc.forest",
         "north": "loc.gate",
-        "east": "loc.cave"
+        "west": "loc.forest",
+        "east": "loc.cave",
+        "south": "loc.bridge"
       },
       "items": [],
       "npcs": []
     },
     "loc.cave": {
       "name": "Goblin Cave",
-      "description": "A damp cave that smells of smoke. Something glints among the bones in the corner.",
+      "description": "A damp cave that smells of smoke. Something glints among the bones in the corner. A tunnel leads deeper to the east.",
       "width": 8,
       "height": 8,
       "exits": {
-        "west": "loc.road"
+        "west": "loc.road",
+        "east": "loc.tunnels"
       },
       "items": [
         "item.lucky_ring"
       ],
       "npcs": [
         "npc.goblin_red"
+      ],
+      "max_items": 1
+    },
+    "loc.tunnels": {
+      "name": "Goblin Tunnels",
+      "description": "Narrow tunnels lit by sputtering torches. Crude drawings of goblins cover the walls.",
+      "width": 12,
+      "height": 3,
+      "exits": {
+        "west": "loc.cave",
+        "east": "loc.chief_hall"
+      },
+      "items": [
+        "item.torch"
+      ],
+      "npcs": [
+        "npc.goblin_scout"
+      ],
+      "max_items": 2
+    },
+    "loc.chief_hall": {
+      "name": "Chieftain's Hall",
+      "description": "A smoky hall with a throne made of stolen furniture. Trophies of past raids hang everywhere.",
+      "width": 10,
+      "height": 10,
+      "exits": {
+        "west": "loc.tunnels"
+      },
+      "items": [
+        "item.goblin_totem"
+      ],
+      "npcs": [
+        "npc.goblin_chief"
+      ],
+      "max_items": 1
+    },
+    "loc.bridge": {
+      "name": "Stone Bridge",
+      "description": "An old stone bridge over a fast river. Something large sleeps in the shadow underneath. The swamp lies south, the foothills east.",
+      "width": 4,
+      "height": 15,
+      "exits": {
+        "north": "loc.road",
+        "south": "loc.swamp",
+        "east": "loc.foothills"
+      },
+      "items": [],
+      "npcs": [
+        "npc.river_troll"
       ]
+    },
+    "loc.swamp": {
+      "name": "Misty Swamp",
+      "description": "Fog hangs over black water. Glowing mushrooms grow on rotten logs. A crooked hut stands to the west.",
+      "width": 18,
+      "height": 18,
+      "exits": {
+        "north": "loc.bridge",
+        "west": "loc.witch_hut",
+        "south": "loc.bog"
+      },
+      "items": [
+        "item.glowcap",
+        "item.herbs"
+      ],
+      "npcs": [],
+      "max_items": 4
+    },
+    "loc.witch_hut": {
+      "name": "Witch's Hut",
+      "description": "Herbs hang from the ceiling and a cauldron bubbles in the corner. A black cat watches you.",
+      "width": 5,
+      "height": 5,
+      "exits": {
+        "east": "loc.swamp"
+      },
+      "items": [],
+      "npcs": [
+        "npc.witch"
+      ]
+    },
+    "loc.bog": {
+      "name": "Sinking Bog",
+      "description": "The ground sucks at your boots. Bubbles rise from the mud, as if something below is breathing.",
+      "width": 12,
+      "height": 12,
+      "exits": {
+        "north": "loc.swamp"
+      },
+      "items": [
+        "item.glowcap"
+      ],
+      "npcs": [
+        "npc.bog_lurker"
+      ],
+      "max_items": 4
+    },
+    "loc.foothills": {
+      "name": "Rocky Foothills",
+      "description": "The land rises in grey steps. A mine entrance is cut into the hill to the north; a pass climbs to the east.",
+      "width": 15,
+      "height": 10,
+      "exits": {
+        "west": "loc.bridge",
+        "north": "loc.mine_entrance",
+        "east": "loc.mountain_pass"
+      },
+      "items": [],
+      "npcs": []
+    },
+    "loc.mine_entrance": {
+      "name": "Mine Entrance",
+      "description": "Wooden beams hold up the rock. Old carts and broken tools lie around. A ladder leads down.",
+      "width": 8,
+      "height": 6,
+      "exits": {
+        "south": "loc.foothills",
+        "down": "loc.mine_shafts"
+      },
+      "items": [
+        "item.pickaxe"
+      ],
+      "npcs": [
+        "npc.miner"
+      ],
+      "max_items": 1
+    },
+    "loc.mine_shafts": {
+      "name": "Mine Shafts",
+      "description": "Dark shafts crossing in every direction. Bats hang from the ceiling and ore glitters in the walls.",
+      "width": 10,
+      "height": 10,
+      "exits": {
+        "up": "loc.mine_entrance",
+        "down": "loc.deep_mine"
+      },
+      "items": [
+        "item.iron_ore"
+      ],
+      "npcs": [
+        "npc.cave_bat",
+        "npc.dwarf"
+      ],
+      "max_items": 4
+    },
+    "loc.deep_mine": {
+      "name": "Deep Mine",
+      "description": "A huge cavern full of glowing crystals. In the middle, a pile of rocks shaped like a giant slowly turns its head.",
+      "width": 15,
+      "height": 15,
+      "exits": {
+        "up": "loc.mine_shafts"
+      },
+      "items": [
+        "item.iron_ore",
+        "item.gemstone"
+      ],
+      "npcs": [
+        "npc.stone_golem"
+      ],
+      "max_items": 3
+    },
+    "loc.mountain_pass": {
+      "name": "Windy Pass",
+      "description": "A narrow path between cliffs, swept by icy wind. Shrieks echo from the rocks above. A watchtower stands to the north, ruins to the east.",
+      "width": 20,
+      "height": 4,
+      "exits": {
+        "west": "loc.foothills",
+        "north": "loc.watchtower",
+        "east": "loc.castle_gate"
+      },
+      "items": [
+        "item.eagle_feather"
+      ],
+      "npcs": [
+        "npc.harpy"
+      ],
+      "max_items": 3
+    },
+    "loc.watchtower": {
+      "name": "Old Watchtower",
+      "description": "A half-collapsed tower with a view over the whole valley. A rusty spear leans against the wall.",
+      "width": 4,
+      "height": 4,
+      "exits": {
+        "south": "loc.mountain_pass"
+      },
+      "items": [
+        "item.spear"
+      ],
+      "npcs": [
+        "npc.old_soldier"
+      ],
+      "max_items": 1
+    },
+    "loc.castle_gate": {
+      "name": "Ruined Castle Gate",
+      "description": "The broken gate of a forgotten castle. A pale figure waits between the pillars.",
+      "width": 10,
+      "height": 4,
+      "exits": {
+        "west": "loc.mountain_pass",
+        "north": "loc.courtyard"
+      },
+      "items": [],
+      "npcs": [
+        "npc.herald"
+      ]
+    },
+    "loc.courtyard": {
+      "name": "Castle Courtyard",
+      "description": "Weeds grow between the flagstones. An armored skeleton patrols in silence.",
+      "width": 16,
+      "height": 16,
+      "exits": {
+        "south": "loc.castle_gate",
+        "north": "loc.throne_room"
+      },
+      "items": [
+        "item.knight_helm"
+      ],
+      "npcs": [
+        "npc.skeleton_knight"
+      ],
+      "max_items": 1
+    },
+    "loc.throne_room": {
+      "name": "Throne Room",
+      "description": "A vast hall with a cracked throne. On it sits a crowned corpse, and its eyes are burning.",
+      "width": 20,
+      "height": 30,
+      "exits": {
+        "south": "loc.courtyard"
+      },
+      "items": [
+        "item.runeblade",
+        "item.old_coin"
+      ],
+      "npcs": [
+        "npc.fallen_king"
+      ],
+      "max_items": 3
     }
   },
   "items": {
@@ -152,11 +619,151 @@
       "stat": 10,
       "obtainable": true
     },
+    "item.apple": {
+      "name": "Red Apple",
+      "description": "Crisp and sweet.",
+      "category": "Consumable",
+      "stat": 5,
+      "obtainable": true
+    },
+    "item.ale": {
+      "name": "Mug of Ale",
+      "description": "Foamy, strong and a little warm.",
+      "category": "Consumable",
+      "stat": 5,
+      "obtainable": true
+    },
+    "item.cheese": {
+      "name": "Wedge of Cheese",
+      "description": "Something has already taken a bite.",
+      "category": "Consumable",
+      "stat": 8,
+      "obtainable": true
+    },
+    "item.fish": {
+      "name": "Silver Trout",
+      "description": "A fat, shiny fish from Mirror Lake.",
+      "category": "Consumable",
+      "stat": 12,
+      "obtainable": true
+    },
+    "item.glowcap": {
+      "name": "Glowcap Mushroom",
+      "description": "A mushroom that glows faint blue in the dark.",
+      "category": "Consumable",
+      "stat": 8,
+      "obtainable": true
+    },
+    "item.honey_cake": {
+      "name": "Honey Cake",
+      "description": "The baker's famous cake, sticky and golden.",
+      "category": "Consumable",
+      "stat": 25,
+      "obtainable": false
+    },
+    "item.wheat": {
+      "name": "Bundle of Wheat",
+      "description": "Freshly cut golden wheat.",
+      "category": "Collectible",
+      "stat": 0,
+      "obtainable": true
+    },
+    "item.candle": {
+      "name": "Wax Candle",
+      "description": "A plain chapel candle.",
+      "category": "Collectible",
+      "stat": 0,
+      "obtainable": true
+    },
+    "item.old_bone": {
+      "name": "Old Bone",
+      "description": "You would rather not know whose.",
+      "category": "Collectible",
+      "stat": 0,
+      "obtainable": true
+    },
+    "item.wolf_fang": {
+      "name": "Wolf Fang",
+      "description": "A long, sharp fang.",
+      "category": "Collectible",
+      "stat": 0,
+      "obtainable": true
+    },
+    "item.spider_silk": {
+      "name": "Spider Silk",
+      "description": "Strong, sticky threads from the Webbed Thicket.",
+      "category": "Collectible",
+      "stat": 0,
+      "obtainable": true
+    },
+    "item.torch": {
+      "name": "Goblin Torch",
+      "description": "A stick wrapped in greasy rags.",
+      "category": "Collectible",
+      "stat": 0,
+      "obtainable": true
+    },
+    "item.goblin_totem": {
+      "name": "Goblin Totem",
+      "description": "A carved idol covered in paint and feathers.",
+      "category": "Collectible",
+      "stat": 0,
+      "obtainable": true
+    },
+    "item.iron_ore": {
+      "name": "Iron Ore",
+      "description": "A heavy chunk of reddish rock.",
+      "category": "Collectible",
+      "stat": 0,
+      "obtainable": true
+    },
+    "item.gemstone": {
+      "name": "Glowing Gemstone",
+      "description": "A crystal that pulses with inner light.",
+      "category": "Collectible",
+      "stat": 0,
+      "obtainable": true
+    },
+    "item.eagle_feather": {
+      "name": "Eagle Feather",
+      "description": "A large grey feather from the mountain winds.",
+      "category": "Collectible",
+      "stat": 0,
+      "obtainable": true
+    },
+    "item.old_coin": {
+      "name": "Ancient Coin",
+      "description": "A gold coin stamped with a forgotten king's face.",
+      "category": "Collectible",
+      "stat": 0,
+      "obtainable": true
+    },
     "item.dagger": {
       "name": "Rusty Dagger",
       "description": "Light and quick, if not very sharp.",
       "category": "Weapon",
       "stat": 4,
+      "obtainable": true
+    },
+    "item.pickaxe": {
+      "name": "Miner's Pickaxe",
+      "description": "Made for rocks, but it works on heads too.",
+      "category": "Weapon",
+      "stat": 5,
+      "obtainable": true
+    },
+    "item.hunting_bow": {
+      "name": "Hunting Bow",
+      "description": "A well-made bow of yew wood.",
+      "category": "Weapon",
+      "stat": 6,
+      "obtainable": false
+    },
+    "item.silver_dagger": {
+      "name": "Silver Dagger",
+      "description": "A slim blade that shines even in the dark.",
+      "category": "Weapon",
+      "stat": 7,
       "obtainable": true
     },
     "item.sword": {
@@ -166,11 +773,53 @@
       "stat": 8,
       "obtainable": false
     },
+    "item.spear": {
+      "name": "Soldier's Spear",
+      "description": "Long reach, old but well balanced.",
+      "category": "Weapon",
+      "stat": 9,
+      "obtainable": true
+    },
+    "item.blessed_mace": {
+      "name": "Blessed Mace",
+      "description": "A heavy mace engraved with holy symbols.",
+      "category": "Weapon",
+      "stat": 10,
+      "obtainable": false
+    },
+    "item.steel_sword": {
+      "name": "Steel Sword",
+      "description": "A soldier's blade, sharp and reliable.",
+      "category": "Weapon",
+      "stat": 12,
+      "obtainable": false
+    },
+    "item.runeblade": {
+      "name": "Runeblade",
+      "description": "An ancient sword covered in glowing runes.",
+      "category": "Weapon",
+      "stat": 15,
+      "obtainable": true
+    },
     "item.leather_cap": {
       "name": "Leather Cap",
       "description": "Better than nothing.",
       "category": "Helmet",
       "stat": 1,
+      "obtainable": true
+    },
+    "item.iron_helm": {
+      "name": "Iron Helm",
+      "description": "A dented but solid helmet.",
+      "category": "Helmet",
+      "stat": 3,
+      "obtainable": false
+    },
+    "item.knight_helm": {
+      "name": "Knight's Helm",
+      "description": "A closed helmet with a faded crest.",
+      "category": "Helmet",
+      "stat": 5,
       "obtainable": true
     },
     "item.leather_armor": {
@@ -180,6 +829,20 @@
       "stat": 3,
       "obtainable": false
     },
+    "item.chainmail": {
+      "name": "Chainmail",
+      "description": "Thousands of tiny rings, heavy but strong.",
+      "category": "Chestplate",
+      "stat": 6,
+      "obtainable": false
+    },
+    "item.plate_armor": {
+      "name": "Dwarven Plate",
+      "description": "Thick plate armor forged by dwarves.",
+      "category": "Chestplate",
+      "stat": 9,
+      "obtainable": false
+    },
     "item.leather_boots": {
       "name": "Leather Boots",
       "description": "Soft boots for quiet steps.",
@@ -187,24 +850,59 @@
       "stat": 2,
       "obtainable": true
     },
+    "item.swift_boots": {
+      "name": "Swift Boots",
+      "description": "Light boots made of wolf leather.",
+      "category": "Boots",
+      "stat": 4,
+      "obtainable": false
+    },
+    "item.shadow_boots": {
+      "name": "Shadow Boots",
+      "description": "Boots woven from spider silk. They make no sound at all.",
+      "category": "Boots",
+      "stat": 6,
+      "obtainable": false
+    },
     "item.lucky_ring": {
       "name": "Lucky Ring",
       "description": "A small ring that seems to bend fortune your way.",
       "category": "Ring",
       "stat": 3,
       "obtainable": true
+    },
+    "item.pearl_ring": {
+      "name": "Pearl Ring",
+      "description": "A ring set with a pearl from Mirror Lake.",
+      "category": "Ring",
+      "stat": 4,
+      "obtainable": false
+    },
+    "item.silver_ring": {
+      "name": "Silver Ring",
+      "description": "A ring that smells faintly of herbs.",
+      "category": "Ring",
+      "stat": 5,
+      "obtainable": false
+    },
+    "item.kings_ring": {
+      "name": "Ring of the Fallen King",
+      "description": "A heavy gold ring. Fortune itself seems to bow to it.",
+      "category": "Ring",
+      "stat": 8,
+      "obtainable": false
     }
   },
   "npcs": {
-    "npc.guard": {
-      "name": "Village Guard",
-      "description": "A stern-looking guard watching the road.",
+    "npc.town_crier": {
+      "name": "Town Crier",
+      "description": "A loud man with a bell and a scroll.",
       "behaviour": "Passive",
-      "hp": 50,
+      "hp": 30,
       "dialogs": [
-        "Stay safe, traveler.",
-        "The roads south are dangerous at night.",
-        "Goblins have been seen in the forest."
+        "Hear ye! The baker needs wheat, the innkeeper has rats, and the priest cannot sleep!",
+        "Hear ye! Goblins in the forest, a troll under the bridge, and worse in the mountains!",
+        "Hear ye! They say a dead king still sits on his throne beyond the windy pass."
       ],
       "actions": [],
       "quest": ""
@@ -212,14 +910,26 @@
     "npc.baker": {
       "name": "Baker",
       "description": "A round, flour-covered man with a big smile.",
-      "behaviour": "Passive",
+      "behaviour": "QuestGiver",
       "hp": 30,
       "dialogs": [
         "Welcome to my bakery!",
-        "Bread is best eaten warm."
+        "I'm out of wheat. The farm west of the meadow grows the best."
       ],
       "actions": [],
-      "quest": ""
+      "quest": "q.wheat"
+    },
+    "npc.blacksmith": {
+      "name": "Blacksmith",
+      "description": "A broad-shouldered woman hammering a glowing blade.",
+      "behaviour": "QuestGiver",
+      "hp": 60,
+      "dialogs": [
+        "Mind the sparks.",
+        "A red goblin stole my best ore. Its cave is east of the old road."
+      ],
+      "actions": [],
+      "quest": "q.red_goblin"
     },
     "npc.merchant": {
       "name": "Merchant",
@@ -233,17 +943,263 @@
       "actions": [],
       "quest": "q.herbs"
     },
-    "npc.blacksmith": {
-      "name": "Blacksmith",
-      "description": "A broad-shouldered woman hammering a glowing blade.",
+    "npc.alchemist": {
+      "name": "Alchemist",
+      "description": "A thin woman with burnt eyebrows and green fingers.",
+      "behaviour": "QuestGiver",
+      "hp": 25,
+      "dialogs": [
+        "Don't touch anything. Especially the smoking one.",
+        "Glowcap mushrooms grow in the swamp south of the bridge. I need them for my work."
+      ],
+      "actions": [],
+      "quest": "q.glowcaps"
+    },
+    "npc.innkeeper": {
+      "name": "Innkeeper",
+      "description": "A cheerful woman drying a mug with a dirty cloth.",
+      "behaviour": "QuestGiver",
+      "hp": 40,
+      "dialogs": [
+        "Welcome to the Prancing Goat!",
+        "There's a rat the size of a dog in my cellar. Deal with it and you'll be rewarded."
+      ],
+      "actions": [],
+      "quest": "q.rats"
+    },
+    "npc.old_drunk": {
+      "name": "Old Drunk",
+      "description": "A grey-bearded man asleep on a table, most of the time.",
+      "behaviour": "Passive",
+      "hp": 20,
+      "dialogs": [
+        "Hic... I was an adventurer once, you know...",
+        "Never... hic... never fight the troll on an empty stomach.",
+        "The dead king... he's waiting... hic."
+      ],
+      "actions": [],
+      "quest": ""
+    },
+    "npc.priest": {
+      "name": "Priest",
+      "description": "A tired old priest with dark circles under his eyes.",
+      "behaviour": "QuestGiver",
+      "hp": 35,
+      "dialogs": [
+        "Peace be with you.",
+        "The dead walk in the graveyard at night. Please, put the skeleton back to rest."
+      ],
+      "actions": [],
+      "quest": "q.restless_dead"
+    },
+    "npc.guard": {
+      "name": "Village Guard",
+      "description": "A stern-looking guard watching the road.",
+      "behaviour": "Passive",
+      "hp": 50,
+      "dialogs": [
+        "Stay safe, traveler.",
+        "The roads south are dangerous at night.",
+        "Goblins have been seen in the forest."
+      ],
+      "actions": [],
+      "quest": ""
+    },
+    "npc.farmer": {
+      "name": "Farmer",
+      "description": "A sunburnt farmer leaning on a pitchfork.",
+      "behaviour": "QuestGiver",
+      "hp": 35,
+      "dialogs": [
+        "Good harvest this year, if the beasts leave it alone.",
+        "A wild boar is wrecking my orchard to the west. Chase it off for good!"
+      ],
+      "actions": [],
+      "quest": "q.boar"
+    },
+    "npc.miller": {
+      "name": "Miller",
+      "description": "A dusty man who hums along with the creaking sails.",
+      "behaviour": "Passive",
+      "hp": 30,
+      "dialogs": [
+        "Wind's good today.",
+        "The baker buys all my flour. When he has wheat, that is."
+      ],
+      "actions": [],
+      "quest": ""
+    },
+    "npc.hunter": {
+      "name": "Hunter",
+      "description": "A quiet woman with a bow on her back and a scar on her cheek.",
+      "behaviour": "QuestGiver",
+      "hp": 50,
+      "dialogs": [
+        "Walk softly in these woods.",
+        "The alpha wolf of the den south of here killed my dog. I want its pelt."
+      ],
+      "actions": [],
+      "quest": "q.wolf"
+    },
+    "npc.fisherman": {
+      "name": "Fisherman",
+      "description": "An old man with a pipe and endless patience.",
+      "behaviour": "QuestGiver",
+      "hp": 30,
+      "dialogs": [
+        "Fish are biting today.",
+        "Bring me a few trout and I'll give you something I found in the lake."
+      ],
+      "actions": [],
+      "quest": "q.fish"
+    },
+    "npc.witch": {
+      "name": "Swamp Witch",
+      "description": "A bent old woman with sharp, bright eyes.",
+      "behaviour": "QuestGiver",
+      "hp": 45,
+      "dialogs": [
+        "Ah, a visitor. How rare. How tasty... I mean, nice.",
+        "Bring me silk from the spiders of the thicket, and I'll weave you something special.",
+        "Help the alchemist with her mushrooms first. Then I might trust you."
+      ],
+      "actions": [],
+      "quest": "q.silk"
+    },
+    "npc.miner": {
+      "name": "Miner",
+      "description": "A coal-black man with a lamp on his helmet.",
+      "behaviour": "QuestGiver",
+      "hp": 45,
+      "dialogs": [
+        "Watch your head down there.",
+        "I left my ore in the shafts when the bats attacked. Bring some up and I'll pay you well."
+      ],
+      "actions": [],
+      "quest": "q.ore"
+    },
+    "npc.dwarf": {
+      "name": "Dwarf Prospector",
+      "description": "A short, very angry dwarf with a huge beard.",
       "behaviour": "QuestGiver",
       "hp": 60,
       "dialogs": [
-        "Mind the sparks.",
-        "A red goblin stole my best ore."
+        "This was a dwarven mine before you humans came!",
+        "A stone golem guards the deep mine. Smash it and my old armor is yours.",
+        "But first help the miner up top get his ore back. Then we talk."
       ],
       "actions": [],
-      "quest": "q.red_goblin"
+      "quest": "q.golem"
+    },
+    "npc.old_soldier": {
+      "name": "Old Soldier",
+      "description": "A one-eyed veteran looking out over the valley.",
+      "behaviour": "QuestGiver",
+      "hp": 55,
+      "dialogs": [
+        "I've seen things from this tower, friend.",
+        "The goblin chieftain sends raids every month. End him, and take my old sword.",
+        "Prove yourself first: the blacksmith says a red goblin still has her ore."
+      ],
+      "actions": [],
+      "quest": "q.chief"
+    },
+    "npc.herald": {
+      "name": "Ghostly Herald",
+      "description": "A transparent man in a herald's coat. His voice echoes.",
+      "behaviour": "QuestGiver",
+      "hp": 99,
+      "dialogs": [
+        "The king... still... rules...",
+        "Free us, traveler. Defeat the Fallen King in his throne room.",
+        "Only one who has ended the goblin chief, the stone golem and the restless dead may face the king."
+      ],
+      "actions": [],
+      "quest": "q.king"
+    },
+    "npc.giant_rat": {
+      "name": "Giant Rat",
+      "description": "A rat the size of a dog, with yellow teeth.",
+      "behaviour": "Aggressive",
+      "hp": 15,
+      "speed": 8,
+      "dialogs": [
+        "Squeak!"
+      ],
+      "actions": [
+        {
+          "damage": 2,
+          "sentence": "The Giant Rat bites at an ankle."
+        },
+        {
+          "damage": 4,
+          "sentence": "The Giant Rat leaps and scratches!"
+        }
+      ],
+      "quest": ""
+    },
+    "npc.skeleton": {
+      "name": "Restless Skeleton",
+      "description": "A rattling skeleton holding a rusty shovel.",
+      "behaviour": "Aggressive",
+      "hp": 30,
+      "speed": 7,
+      "dialogs": [
+        "*rattle*"
+      ],
+      "actions": [
+        {
+          "damage": 4,
+          "sentence": "The Skeleton swings its shovel."
+        },
+        {
+          "damage": 7,
+          "sentence": "The Skeleton strikes with bony fists!"
+        }
+      ],
+      "quest": ""
+    },
+    "npc.ghoul": {
+      "name": "Ghoul",
+      "description": "A grey, hunched creature with long claws.",
+      "behaviour": "Aggressive",
+      "hp": 50,
+      "speed": 6,
+      "dialogs": [
+        "Hhhhhh..."
+      ],
+      "actions": [
+        {
+          "damage": 6,
+          "sentence": "The Ghoul slashes with its claws."
+        },
+        {
+          "damage": 10,
+          "sentence": "The Ghoul sinks its teeth in!"
+        }
+      ],
+      "quest": ""
+    },
+    "npc.wild_boar": {
+      "name": "Wild Boar",
+      "description": "A huge boar with curved tusks.",
+      "behaviour": "Aggressive",
+      "hp": 25,
+      "speed": 9,
+      "dialogs": [
+        "*snort*"
+      ],
+      "actions": [
+        {
+          "damage": 3,
+          "sentence": "The Wild Boar shoves with its head."
+        },
+        {
+          "damage": 6,
+          "sentence": "The Wild Boar charges with its tusks!"
+        }
+      ],
+      "quest": ""
     },
     "npc.goblin_green": {
       "name": "Green Goblin",
@@ -257,11 +1213,53 @@
       "actions": [
         {
           "damage": 3,
-          "sentence": "The Green Goblin scratches you."
+          "sentence": "The Green Goblin scratches."
         },
         {
           "damage": 5,
-          "sentence": "The Green Goblin bites you!"
+          "sentence": "The Green Goblin bites!"
+        }
+      ],
+      "quest": ""
+    },
+    "npc.alpha_wolf": {
+      "name": "Alpha Wolf",
+      "description": "A huge grey wolf with a torn ear.",
+      "behaviour": "Aggressive",
+      "hp": 35,
+      "speed": 14,
+      "dialogs": [
+        "*growl*"
+      ],
+      "actions": [
+        {
+          "damage": 4,
+          "sentence": "The Alpha Wolf snaps its jaws."
+        },
+        {
+          "damage": 8,
+          "sentence": "The Alpha Wolf pounces!"
+        }
+      ],
+      "quest": ""
+    },
+    "npc.giant_spider": {
+      "name": "Giant Spider",
+      "description": "A spider as big as a cart, with eight shining eyes.",
+      "behaviour": "Aggressive",
+      "hp": 55,
+      "speed": 11,
+      "dialogs": [
+        "*click click*"
+      ],
+      "actions": [
+        {
+          "damage": 6,
+          "sentence": "The Giant Spider strikes with a hairy leg."
+        },
+        {
+          "damage": 11,
+          "sentence": "The Giant Spider delivers a poisonous bite!"
         }
       ],
       "quest": ""
@@ -282,7 +1280,200 @@
         },
         {
           "damage": 9,
-          "sentence": "The Red Goblin throws a burning torch at you!"
+          "sentence": "The Red Goblin throws a burning torch!"
+        }
+      ],
+      "quest": ""
+    },
+    "npc.goblin_scout": {
+      "name": "Goblin Scout",
+      "description": "A skinny goblin with a slingshot.",
+      "behaviour": "Aggressive",
+      "hp": 25,
+      "speed": 12,
+      "dialogs": [
+        "Intruder! Intruder!"
+      ],
+      "actions": [
+        {
+          "damage": 3,
+          "sentence": "The Goblin Scout fires a stone from its slingshot."
+        },
+        {
+          "damage": 5,
+          "sentence": "The Goblin Scout stabs with a pointy stick!"
+        }
+      ],
+      "quest": ""
+    },
+    "npc.goblin_chief": {
+      "name": "Goblin Chieftain",
+      "description": "A scarred goblin wearing a crown of bones.",
+      "behaviour": "Aggressive",
+      "hp": 95,
+      "speed": 9,
+      "dialogs": [
+        "Bow before your chief!"
+      ],
+      "actions": [
+        {
+          "damage": 10,
+          "sentence": "The Goblin Chieftain swings a spiked club."
+        },
+        {
+          "damage": 17,
+          "sentence": "The Goblin Chieftain smashes down with all its weight!"
+        }
+      ],
+      "quest": ""
+    },
+    "npc.river_troll": {
+      "name": "River Troll",
+      "description": "A moss-covered troll who does not like visitors.",
+      "behaviour": "Aggressive",
+      "hp": 110,
+      "speed": 5,
+      "dialogs": [
+        "TOLL! PAY TOLL!"
+      ],
+      "actions": [
+        {
+          "damage": 11,
+          "sentence": "The River Troll punches with a huge fist."
+        },
+        {
+          "damage": 19,
+          "sentence": "The River Troll swings a broken tree trunk!"
+        }
+      ],
+      "quest": ""
+    },
+    "npc.bog_lurker": {
+      "name": "Bog Lurker",
+      "description": "A slimy shape that rises out of the mud.",
+      "behaviour": "Aggressive",
+      "hp": 55,
+      "speed": 7,
+      "dialogs": [
+        "*glub*"
+      ],
+      "actions": [
+        {
+          "damage": 6,
+          "sentence": "The Bog Lurker lashes with a muddy tentacle."
+        },
+        {
+          "damage": 11,
+          "sentence": "The Bog Lurker pulls its prey under the mud!"
+        }
+      ],
+      "quest": ""
+    },
+    "npc.cave_bat": {
+      "name": "Cave Bat",
+      "description": "A big bat with leathery wings.",
+      "behaviour": "Aggressive",
+      "hp": 12,
+      "speed": 16,
+      "dialogs": [
+        "Screeech!"
+      ],
+      "actions": [
+        {
+          "damage": 2,
+          "sentence": "The Cave Bat nips."
+        },
+        {
+          "damage": 3,
+          "sentence": "The Cave Bat dives and bites!"
+        }
+      ],
+      "quest": ""
+    },
+    "npc.stone_golem": {
+      "name": "Stone Golem",
+      "description": "A giant made of rock and crystals.",
+      "behaviour": "Aggressive",
+      "hp": 160,
+      "speed": 4,
+      "dialogs": [
+        "...INTRUDER..."
+      ],
+      "actions": [
+        {
+          "damage": 15,
+          "sentence": "The Stone Golem slams a rocky fist."
+        },
+        {
+          "damage": 23,
+          "sentence": "The Stone Golem crushes with both arms!"
+        }
+      ],
+      "quest": ""
+    },
+    "npc.harpy": {
+      "name": "Harpy",
+      "description": "A screeching bird-woman with iron talons.",
+      "behaviour": "Aggressive",
+      "hp": 40,
+      "speed": 15,
+      "dialogs": [
+        "Screeeeee!"
+      ],
+      "actions": [
+        {
+          "damage": 5,
+          "sentence": "The Harpy rakes with its talons."
+        },
+        {
+          "damage": 9,
+          "sentence": "The Harpy dives from above!"
+        }
+      ],
+      "quest": ""
+    },
+    "npc.skeleton_knight": {
+      "name": "Skeleton Knight",
+      "description": "An armored skeleton that still remembers how to fight.",
+      "behaviour": "Aggressive",
+      "hp": 120,
+      "speed": 9,
+      "dialogs": [
+        "None shall pass."
+      ],
+      "actions": [
+        {
+          "damage": 14,
+          "sentence": "The Skeleton Knight swings a notched sword."
+        },
+        {
+          "damage": 21,
+          "sentence": "The Skeleton Knight bashes with its shield!"
+        }
+      ],
+      "quest": ""
+    },
+    "npc.fallen_king": {
+      "name": "Fallen King",
+      "description": "A crowned corpse wrapped in rotting royal robes, burning with cold fire.",
+      "behaviour": "Aggressive",
+      "hp": 240,
+      "speed": 11,
+      "dialogs": [
+        "Kneel before your king!"
+      ],
+      "actions": [
+        {
+          "damage": 16,
+          "sentence": "The Fallen King strikes with a black sword."
+        },
+        {
+          "damage": 24,
+          "sentence": "The Fallen King unleashes a wave of cold fire!"
+        },
+        {
+          "damage": 32,
+          "sentence": "The Fallen King raises the dead, and they claw at the living!"
         }
       ],
       "quest": ""
@@ -291,11 +1482,51 @@
   "quests": {
     "q.herbs": {
       "name": "Herbs for the Merchant",
-      "description": "Bring the Healing Herbs to the Merchant.",
+      "description": "Bring 2 Healing Herbs to the Merchant. They grow in the meadow west of the gate.",
       "type": "fetch",
       "target": "item.herbs",
-      "count": 1,
+      "count": 2,
       "reward": "item.leather_armor"
+    },
+    "q.wheat": {
+      "name": "Flour Power",
+      "description": "Bring 3 bundles of wheat from the farm to the Baker.",
+      "type": "fetch",
+      "target": "item.wheat",
+      "count": 3,
+      "reward": "item.honey_cake"
+    },
+    "q.rats": {
+      "name": "Rats in the Cellar",
+      "description": "Kill the Giant Rat in the tavern cellar, then return to the Innkeeper.",
+      "type": "kill",
+      "target": "npc.giant_rat",
+      "count": 1,
+      "reward": "item.iron_helm"
+    },
+    "q.boar": {
+      "name": "The Orchard Menace",
+      "description": "Kill the Wild Boar in the orchard west of the farm, then return to the Farmer.",
+      "type": "kill",
+      "target": "npc.wild_boar",
+      "count": 1,
+      "reward": "item.hunting_bow"
+    },
+    "q.fish": {
+      "name": "A Fisherman's Favour",
+      "description": "Catch 3 Silver Trout at Mirror Lake and give them to the Fisherman.",
+      "type": "fetch",
+      "target": "item.fish",
+      "count": 3,
+      "reward": "item.pearl_ring"
+    },
+    "q.wolf": {
+      "name": "The Alpha",
+      "description": "Kill the Alpha Wolf in the den south of the clearing, then return to the Hunter.",
+      "type": "kill",
+      "target": "npc.alpha_wolf",
+      "count": 1,
+      "reward": "item.swift_boots"
     },
     "q.red_goblin": {
       "name": "The Stolen Ore",
@@ -304,6 +1535,76 @@
       "target": "npc.goblin_red",
       "count": 1,
       "reward": "item.sword"
+    },
+    "q.glowcaps": {
+      "name": "Glowing Ingredients",
+      "description": "Bring 3 Glowcap Mushrooms from the swamp to the Alchemist.",
+      "type": "fetch",
+      "target": "item.glowcap",
+      "count": 3,
+      "reward": "item.silver_ring"
+    },
+    "q.restless_dead": {
+      "name": "Restless Dead",
+      "description": "Put the Restless Skeleton in the graveyard back to rest, then return to the Priest.",
+      "type": "kill",
+      "target": "npc.skeleton",
+      "count": 1,
+      "reward": "item.blessed_mace"
+    },
+    "q.silk": {
+      "name": "Threads of Shadow",
+      "description": "Bring 2 Spider Silk from the Webbed Thicket to the Swamp Witch.",
+      "type": "fetch",
+      "target": "item.spider_silk",
+      "count": 2,
+      "reward": "item.shadow_boots",
+      "requires": [
+        "q.glowcaps"
+      ]
+    },
+    "q.ore": {
+      "name": "Lost Ore",
+      "description": "Bring 3 Iron Ore from the mine shafts to the Miner.",
+      "type": "fetch",
+      "target": "item.iron_ore",
+      "count": 3,
+      "reward": "item.chainmail"
+    },
+    "q.golem": {
+      "name": "The Stone Guardian",
+      "description": "Destroy the Stone Golem in the deep mine, then return to the Dwarf Prospector.",
+      "type": "kill",
+      "target": "npc.stone_golem",
+      "count": 1,
+      "reward": "item.plate_armor",
+      "requires": [
+        "q.ore"
+      ]
+    },
+    "q.chief": {
+      "name": "End of the Raids",
+      "description": "Defeat the Goblin Chieftain at the end of the goblin tunnels, then return to the Old Soldier.",
+      "type": "kill",
+      "target": "npc.goblin_chief",
+      "count": 1,
+      "reward": "item.steel_sword",
+      "requires": [
+        "q.red_goblin"
+      ]
+    },
+    "q.king": {
+      "name": "The Fallen King",
+      "description": "Defeat the Fallen King in the castle throne room, then return to the Ghostly Herald.",
+      "type": "kill",
+      "target": "npc.fallen_king",
+      "count": 1,
+      "reward": "item.kings_ring",
+      "requires": [
+        "q.chief",
+        "q.golem",
+        "q.restless_dead"
+      ]
     }
   }
 }

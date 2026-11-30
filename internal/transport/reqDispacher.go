@@ -281,6 +281,17 @@ func DispatchRequest(conn net.Conn, line string, w *world.World) {
 
 			itemName := strings.ToLower(strings.Join(args, " "))
 			handlers.HandleUnequip(w, player, itemName)
+
+		case "USE":
+
+			if len(args) == 0 {
+				handlers.Send(player, "ERR 400 BAD_REQUEST")
+				return
+			}
+
+			itemName := strings.ToLower(strings.Join(args, " "))
+			handlers.HandleUse(w, player, itemName)
+
 		//scoinsciuto il comando in questo caso , o pure ne impetiamo dei nostri.
 		default:
 			handlers.Send(player, "ERR 400 UNKNOWN_COMMAND")

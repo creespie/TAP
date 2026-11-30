@@ -381,3 +381,737 @@
 {"time":"2026-11-30T15:33:55.008600239+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"ali\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.merchant\"]}"}
 {"time":"2026-11-30T15:34:39.581013519+01:00","level":"INFO","msg":"server_shutting_down"}
 {"time":"2026-11-30T15:34:39.581146313+01:00","level":"INFO","msg":"client_disconnected","conn_id":2,"addr":"127.0.0.1:60324"}
+{"time":"2026-11-30T15:37:30.285644763+01:00","level":"INFO","msg":"world_loaded","rooms":9,"items":8,"npcs":6,"quests":2,"seed":1796049450285620737}
+{"time":"2026-11-30T15:37:30.285847148+01:00","level":"INFO","msg":"server_listening","addr":"[::]:4242"}
+{"time":"2026-11-30T15:38:22.931390452+01:00","level":"INFO","msg":"client_connected","conn_id":1,"addr":"10.11.7.6:33682"}
+{"time":"2026-11-30T15:38:25.759399337+01:00","level":"INFO","msg":"command","conn_id":1,"player":"","cmd":"CONNECT","params":"lorenzo"}
+{"time":"2026-11-30T15:38:25.759498182+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK connected"}
+{"time":"2026-11-30T15:38:25.759520114+01:00","level":"INFO","msg":"client_logged","username":"lorenzo","addr":"10.11.7.6:33682"}
+{"time":"2026-11-30T15:38:29.56744256+01:00","level":"INFO","msg":"client_disconnected","conn_id":1,"addr":"10.11.7.6:33682"}
+{"time":"2026-11-30T15:42:14.22729156+01:00","level":"INFO","msg":"client_connected","conn_id":2,"addr":"10.11.7.6:44440"}
+{"time":"2026-11-30T15:42:20.385858493+01:00","level":"INFO","msg":"command","conn_id":2,"player":"","cmd":"CONNECT","params":"lorenzo"}
+{"time":"2026-11-30T15:42:20.385950581+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK connected"}
+{"time":"2026-11-30T15:42:20.38596756+01:00","level":"INFO","msg":"client_logged","username":"lorenzo","addr":"10.11.7.6:44440"}
+{"time":"2026-11-30T15:42:20.38976015+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:42:20.390011791+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:42:23.953180424+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T15:42:23.953223458+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.square","to":"loc.market"}
+{"time":"2026-11-30T15:42:23.953240033+01:00","level":"INFO","msg":"world_item_spawned","item":"item.leather_cap","room":"loc.market"}
+{"time":"2026-11-30T15:42:23.953249912+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.market"}
+{"time":"2026-11-30T15:42:23.956915066+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:42:23.957029856+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"lorenzo\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\"item.leather_cap\":2},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T15:42:24.457963102+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:42:24.458060118+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"lorenzo\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\"item.leather_cap\":2},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T15:42:25.888621777+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"TAKE","params":"item.leather_cap"}
+{"time":"2026-11-30T15:42:25.88867026+01:00","level":"INFO","msg":"world_item_taken","player":"lorenzo","item":"item.leather_cap","room":"loc.market"}
+{"time":"2026-11-30T15:42:25.888805019+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK taken=item.leather_cap"}
+{"time":"2026-11-30T15:42:25.892139659+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:42:25.89220466+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"lorenzo\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\"item.leather_cap\":1},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T15:42:26.624264326+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"TAKE","params":"item.leather_cap"}
+{"time":"2026-11-30T15:42:26.624311783+01:00","level":"INFO","msg":"world_item_taken","player":"lorenzo","item":"item.leather_cap","room":"loc.market"}
+{"time":"2026-11-30T15:42:26.62432269+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK taken=item.leather_cap"}
+{"time":"2026-11-30T15:42:26.627713493+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:42:26.627764061+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T15:42:27.432108387+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"TALK","params":"npc.merchant"}
+{"time":"2026-11-30T15:42:27.432151946+01:00","level":"INFO","msg":"world_npc_talk","player":"lorenzo","npc":"npc.merchant"}
+{"time":"2026-11-30T15:42:27.432161708+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK Fine goods for fine folk!"}
+{"time":"2026-11-30T15:42:28.752530811+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"QUEST","params":"npc.merchant"}
+{"time":"2026-11-30T15:42:28.752573916+01:00","level":"INFO","msg":"quest_accepted","player":"lorenzo","quest":"q.herbs"}
+{"time":"2026-11-30T15:42:28.752671797+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"quest_id\":\"q.herbs\",\"description\":\"Bring the Healing Herbs to the Merchant.\",\"reward\":\"item.leather_armor\",\"status\":\"active\",\"progress\":\"0/1\"}"}
+{"time":"2026-11-30T15:42:29.216099402+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"ATTACK","params":"npc.merchant"}
+{"time":"2026-11-30T15:42:29.216133509+01:00","level":"WARN","msg":"response_error","player":"lorenzo","code":"405","line":"ERR 405 NPC_NOT_HOSTILE"}
+{"time":"2026-11-30T15:42:29.905180386+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"ATTACK","params":"npc.merchant"}
+{"time":"2026-11-30T15:42:29.905215772+01:00","level":"WARN","msg":"response_error","player":"lorenzo","code":"405","line":"ERR 405 NPC_NOT_HOSTILE"}
+{"time":"2026-11-30T15:42:30.064220316+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"ATTACK","params":"npc.merchant"}
+{"time":"2026-11-30T15:42:30.064252239+01:00","level":"WARN","msg":"response_error","player":"lorenzo","code":"405","line":"ERR 405 NPC_NOT_HOSTILE"}
+{"time":"2026-11-30T15:42:30.216229164+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"ATTACK","params":"npc.merchant"}
+{"time":"2026-11-30T15:42:30.216263712+01:00","level":"WARN","msg":"response_error","player":"lorenzo","code":"405","line":"ERR 405 NPC_NOT_HOSTILE"}
+{"time":"2026-11-30T15:42:30.376045762+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"ATTACK","params":"npc.merchant"}
+{"time":"2026-11-30T15:42:30.376081226+01:00","level":"WARN","msg":"response_error","player":"lorenzo","code":"405","line":"ERR 405 NPC_NOT_HOSTILE"}
+{"time":"2026-11-30T15:42:30.519925011+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"ATTACK","params":"npc.merchant"}
+{"time":"2026-11-30T15:42:30.519999226+01:00","level":"WARN","msg":"response_error","player":"lorenzo","code":"405","line":"ERR 405 NPC_NOT_HOSTILE"}
+{"time":"2026-11-30T15:42:30.679460642+01:00","level":"WARN","msg":"command_flood","conn_id":2,"player":"lorenzo","limit_per_sec":5}
+{"time":"2026-11-30T15:42:32.312406961+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T15:42:32.312447981+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.market","to":"loc.square"}
+{"time":"2026-11-30T15:42:32.312462826+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.square"}
+{"time":"2026-11-30T15:42:32.315403343+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:42:32.315449199+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:42:32.447853473+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T15:42:32.447883789+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.square","to":"loc.bakery"}
+{"time":"2026-11-30T15:42:32.447891711+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.bakery"}
+{"time":"2026-11-30T15:42:32.450885202+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:42:32.450967778+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\"}},\"players\":[\"lorenzo\"],\"items\":[\"item.bread\"],\"item_counts\":{\"item.bread\":1},\"npcs\":[\"npc.baker\"]}"}
+{"time":"2026-11-30T15:42:32.599892802+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:42:32.599932127+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.bakery","to":"loc.square"}
+{"time":"2026-11-30T15:42:32.599944715+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.square"}
+{"time":"2026-11-30T15:42:32.60387127+01:00","level":"WARN","msg":"command_flood","conn_id":2,"player":"lorenzo","limit_per_sec":5}
+{"time":"2026-11-30T15:42:33.375792776+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:42:33.37580791+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.square","to":"loc.gate"}
+{"time":"2026-11-30T15:42:33.375812783+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.gate"}
+{"time":"2026-11-30T15:42:33.379016321+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:42:33.379049148+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.gate\",\"name\":\"Village Gate\",\"description\":\"A wooden gate marks the edge of the village. Beyond it, the wilds.\",\"exits\":{\"north\":\"loc.square\",\"south\":\"loc.road\",\"west\":\"loc.meadow\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.guard\"]}"}
+{"time":"2026-11-30T15:42:33.680071429+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:42:33.680108504+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.gate","to":"loc.road"}
+{"time":"2026-11-30T15:42:33.680129911+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.road"}
+{"time":"2026-11-30T15:42:33.682971059+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:42:33.683007283+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.road\",\"name\":\"Old Road\",\"description\":\"A cracked road. To the east, the mouth of a cave gapes in the hillside.\",\"exits\":{\"east\":\"loc.cave\",\"north\":\"loc.gate\",\"west\":\"loc.forest\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:42:33.816212883+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T15:42:33.816257606+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.road","to":"loc.gate"}
+{"time":"2026-11-30T15:42:33.816283561+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.gate"}
+{"time":"2026-11-30T15:42:33.819620649+01:00","level":"WARN","msg":"command_flood","conn_id":2,"player":"lorenzo","limit_per_sec":5}
+{"time":"2026-11-30T15:42:35.328314806+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T15:42:35.328356179+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.gate","to":"loc.square"}
+{"time":"2026-11-30T15:42:35.328369841+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.square"}
+{"time":"2026-11-30T15:42:35.332856919+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:42:35.332908658+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:42:35.51212914+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T15:42:35.512155235+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.square","to":"loc.bakery"}
+{"time":"2026-11-30T15:42:35.512168195+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.bakery"}
+{"time":"2026-11-30T15:42:35.515734611+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:42:35.515808594+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\"}},\"players\":[\"lorenzo\"],\"items\":[\"item.bread\"],\"item_counts\":{\"item.bread\":1},\"npcs\":[\"npc.baker\"]}"}
+{"time":"2026-11-30T15:42:35.680738825+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:42:35.680773212+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.bakery","to":"loc.square"}
+{"time":"2026-11-30T15:42:35.680784265+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.square"}
+{"time":"2026-11-30T15:42:35.684097714+01:00","level":"WARN","msg":"command_flood","conn_id":2,"player":"lorenzo","limit_per_sec":5}
+{"time":"2026-11-30T15:42:36.464281279+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:42:36.464317767+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.square","to":"loc.gate"}
+{"time":"2026-11-30T15:42:36.464340175+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.gate"}
+{"time":"2026-11-30T15:42:36.4681802+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:42:36.468236572+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.gate\",\"name\":\"Village Gate\",\"description\":\"A wooden gate marks the edge of the village. Beyond it, the wilds.\",\"exits\":{\"north\":\"loc.square\",\"south\":\"loc.road\",\"west\":\"loc.meadow\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.guard\"]}"}
+{"time":"2026-11-30T15:42:36.655948519+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:42:36.65596907+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.gate","to":"loc.road"}
+{"time":"2026-11-30T15:42:36.655974811+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.road"}
+{"time":"2026-11-30T15:42:36.659781677+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:42:36.659817385+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.road\",\"name\":\"Old Road\",\"description\":\"A cracked road. To the east, the mouth of a cave gapes in the hillside.\",\"exits\":{\"east\":\"loc.cave\",\"north\":\"loc.gate\",\"west\":\"loc.forest\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:42:36.824196559+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lorenzo","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T15:42:36.824245249+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.road","to":"loc.gate"}
+{"time":"2026-11-30T15:42:36.824261163+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.gate"}
+{"time":"2026-11-30T15:42:36.829043411+01:00","level":"WARN","msg":"command_flood","conn_id":2,"player":"lorenzo","limit_per_sec":5}
+{"time":"2026-11-30T15:42:46.272194761+01:00","level":"INFO","msg":"client_disconnected","conn_id":2,"addr":"10.11.7.6:44440"}
+{"time":"2026-11-30T15:43:28.307115102+01:00","level":"INFO","msg":"client_connected","conn_id":3,"addr":"10.11.7.6:44586"}
+{"time":"2026-11-30T15:43:31.565746041+01:00","level":"INFO","msg":"client_connected","conn_id":4,"addr":"10.11.7.6:56732"}
+{"time":"2026-11-30T15:43:58.48754171+01:00","level":"INFO","msg":"client_connected","conn_id":5,"addr":"10.11.7.6:35450"}
+{"time":"2026-11-30T15:44:05.954842613+01:00","level":"INFO","msg":"command","conn_id":5,"player":"","cmd":"CONNECT","params":"lorenzo"}
+{"time":"2026-11-30T15:44:05.954882921+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK connected"}
+{"time":"2026-11-30T15:44:05.954893787+01:00","level":"INFO","msg":"client_logged","username":"lorenzo","addr":"10.11.7.6:35450"}
+{"time":"2026-11-30T15:44:05.959228742+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:44:05.959298454+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:44:14.418252443+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"/CHAT","params":"ciao"}
+{"time":"2026-11-30T15:44:14.418287338+01:00","level":"WARN","msg":"response_error","player":"lorenzo","code":"400","line":"ERR 400 UNKNOWN_COMMAND"}
+{"time":"2026-11-30T15:44:30.945448041+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:44:30.945483171+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.square","to":"loc.gate"}
+{"time":"2026-11-30T15:44:30.945494689+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.gate"}
+{"time":"2026-11-30T15:44:30.949445317+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:44:30.949514802+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.gate\",\"name\":\"Village Gate\",\"description\":\"A wooden gate marks the edge of the village. Beyond it, the wilds.\",\"exits\":{\"north\":\"loc.square\",\"south\":\"loc.road\",\"west\":\"loc.meadow\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.guard\"]}"}
+{"time":"2026-11-30T15:44:33.105093144+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T15:44:33.10515397+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.gate","to":"loc.meadow"}
+{"time":"2026-11-30T15:44:33.105168182+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.meadow"}
+{"time":"2026-11-30T15:44:33.109508633+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:44:33.109568915+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.meadow\",\"name\":\"Sunny Meadow\",\"description\":\"Tall grass sways in the wind. Healing herbs grow among the flowers.\",\"exits\":{\"east\":\"loc.gate\",\"south\":\"loc.forest\"}},\"players\":[\"lorenzo\"],\"items\":[\"item.herbs\"],\"item_counts\":{\"item.herbs\":1},\"npcs\":[]}"}
+{"time":"2026-11-30T15:44:35.913667822+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"TAKE","params":"item.herbs"}
+{"time":"2026-11-30T15:44:35.913806981+01:00","level":"INFO","msg":"world_item_taken","player":"lorenzo","item":"item.herbs","room":"loc.meadow"}
+{"time":"2026-11-30T15:44:35.913833809+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK taken=item.herbs"}
+{"time":"2026-11-30T15:44:35.918421921+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:44:35.918475086+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.meadow\",\"name\":\"Sunny Meadow\",\"description\":\"Tall grass sways in the wind. Healing herbs grow among the flowers.\",\"exits\":{\"east\":\"loc.gate\",\"south\":\"loc.forest\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:44:36.505721519+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T15:44:36.505765752+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.meadow","to":"loc.gate"}
+{"time":"2026-11-30T15:44:36.505777061+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.gate"}
+{"time":"2026-11-30T15:44:36.511296117+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:44:36.511371593+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.gate\",\"name\":\"Village Gate\",\"description\":\"A wooden gate marks the edge of the village. Beyond it, the wilds.\",\"exits\":{\"north\":\"loc.square\",\"south\":\"loc.road\",\"west\":\"loc.meadow\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.guard\"]}"}
+{"time":"2026-11-30T15:44:37.913636843+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"TALK","params":"npc.guard"}
+{"time":"2026-11-30T15:44:37.913673482+01:00","level":"INFO","msg":"world_npc_talk","player":"lorenzo","npc":"npc.guard"}
+{"time":"2026-11-30T15:44:37.913681057+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK Stay safe, traveler."}
+{"time":"2026-11-30T15:44:40.849655531+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"TALK","params":"npc.guard"}
+{"time":"2026-11-30T15:44:40.849690096+01:00","level":"INFO","msg":"world_npc_talk","player":"lorenzo","npc":"npc.guard"}
+{"time":"2026-11-30T15:44:40.849697901+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK The roads south are dangerous at night."}
+{"time":"2026-11-30T15:44:42.330561614+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"TALK","params":"npc.guard"}
+{"time":"2026-11-30T15:44:42.330621278+01:00","level":"INFO","msg":"world_npc_talk","player":"lorenzo","npc":"npc.guard"}
+{"time":"2026-11-30T15:44:42.330629931+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK Goblins have been seen in the forest."}
+{"time":"2026-11-30T15:44:43.586134632+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"TALK","params":"npc.guard"}
+{"time":"2026-11-30T15:44:43.586178764+01:00","level":"INFO","msg":"world_npc_talk","player":"lorenzo","npc":"npc.guard"}
+{"time":"2026-11-30T15:44:43.586207779+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK Stay safe, traveler."}
+{"time":"2026-11-30T15:44:44.873982741+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"TALK","params":"npc.guard"}
+{"time":"2026-11-30T15:44:44.874024209+01:00","level":"INFO","msg":"world_npc_talk","player":"lorenzo","npc":"npc.guard"}
+{"time":"2026-11-30T15:44:44.874048067+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK The roads south are dangerous at night."}
+{"time":"2026-11-30T15:44:45.257536133+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"TALK","params":"npc.guard"}
+{"time":"2026-11-30T15:44:45.257576637+01:00","level":"INFO","msg":"world_npc_talk","player":"lorenzo","npc":"npc.guard"}
+{"time":"2026-11-30T15:44:45.257602596+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK Goblins have been seen in the forest."}
+{"time":"2026-11-30T15:44:45.657162925+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"TALK","params":"npc.guard"}
+{"time":"2026-11-30T15:44:45.657212224+01:00","level":"INFO","msg":"world_npc_talk","player":"lorenzo","npc":"npc.guard"}
+{"time":"2026-11-30T15:44:45.657220338+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK Stay safe, traveler."}
+{"time":"2026-11-30T15:44:46.025096863+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"TALK","params":"npc.guard"}
+{"time":"2026-11-30T15:44:46.025131849+01:00","level":"INFO","msg":"world_npc_talk","player":"lorenzo","npc":"npc.guard"}
+{"time":"2026-11-30T15:44:46.025140669+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK The roads south are dangerous at night."}
+{"time":"2026-11-30T15:44:48.978272551+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"ATTACK","params":"npc.guard"}
+{"time":"2026-11-30T15:44:48.97833063+01:00","level":"WARN","msg":"response_error","player":"lorenzo","code":"405","line":"ERR 405 NPC_NOT_HOSTILE"}
+{"time":"2026-11-30T15:44:52.92149622+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T15:44:52.921530693+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.gate","to":"loc.meadow"}
+{"time":"2026-11-30T15:44:52.921543758+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.meadow"}
+{"time":"2026-11-30T15:44:52.925561569+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:44:52.925645693+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.meadow\",\"name\":\"Sunny Meadow\",\"description\":\"Tall grass sways in the wind. Healing herbs grow among the flowers.\",\"exits\":{\"east\":\"loc.gate\",\"south\":\"loc.forest\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:44:55.361683511+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:44:55.361716757+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.meadow","to":"loc.forest"}
+{"time":"2026-11-30T15:44:55.361730857+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.forest"}
+{"time":"2026-11-30T15:44:55.366282667+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:44:55.366330125+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.forest\",\"name\":\"Dark Forest\",\"description\":\"Twisted trees block out the sun. Something green moves between the trunks.\",\"exits\":{\"east\":\"loc.road\",\"north\":\"loc.meadow\"}},\"players\":[\"lorenzo\"],\"items\":[\"item.leather_boots\"],\"item_counts\":{\"item.leather_boots\":1},\"npcs\":[\"npc.gob"}
+{"time":"2026-11-30T15:44:58.385328217+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"TAKE","params":"item.leather_boots"}
+{"time":"2026-11-30T15:44:58.385362909+01:00","level":"INFO","msg":"world_item_taken","player":"lorenzo","item":"item.leather_boots","room":"loc.forest"}
+{"time":"2026-11-30T15:44:58.385394536+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK taken=item.leather_boots"}
+{"time":"2026-11-30T15:44:58.389965189+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:44:58.390035171+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.forest\",\"name\":\"Dark Forest\",\"description\":\"Twisted trees block out the sun. Something green moves between the trunks.\",\"exits\":{\"east\":\"loc.road\",\"north\":\"loc.meadow\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.goblin_green\"]}"}
+{"time":"2026-11-30T15:45:03.145529129+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"ATTACK","params":"npc.goblin_green"}
+{"time":"2026-11-30T15:45:03.14556971+01:00","level":"INFO","msg":"world_combat","room":"loc.forest","event":"lorenzo hits Green Goblin for 10"}
+{"time":"2026-11-30T15:45:03.145581354+01:00","level":"INFO","msg":"world_combat","room":"loc.forest","event":"The Green Goblin bites you! lorenzo takes 5 damage"}
+{"time":"2026-11-30T15:45:03.145657284+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"attacker_hp\":95,\"target_hp\":10,\"damage\":10,\"status\":\"combat\"}"}
+{"time":"2026-11-30T15:45:06.689370768+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"ATTACK","params":"npc.goblin_green"}
+{"time":"2026-11-30T15:45:06.689415853+01:00","level":"INFO","msg":"world_combat","room":"loc.forest","event":"lorenzo hits Green Goblin for 10"}
+{"time":"2026-11-30T15:45:06.689448423+01:00","level":"INFO","msg":"world_combat","room":"loc.forest","event":"Green Goblin has been defeated by lorenzo"}
+{"time":"2026-11-30T15:45:06.689474093+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"attacker_hp\":95,\"target_hp\":0,\"damage\":10,\"status\":\"victory\"}"}
+{"time":"2026-11-30T15:45:06.816854342+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"ATTACK","params":"npc.goblin_green"}
+{"time":"2026-11-30T15:45:06.816881368+01:00","level":"WARN","msg":"response_error","player":"lorenzo","code":"404","line":"ERR 404 NPC_NOT_FOUND"}
+{"time":"2026-11-30T15:45:06.952757909+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"ATTACK","params":"npc.goblin_green"}
+{"time":"2026-11-30T15:45:06.952815517+01:00","level":"WARN","msg":"response_error","player":"lorenzo","code":"404","line":"ERR 404 NPC_NOT_FOUND"}
+{"time":"2026-11-30T15:45:07.097033884+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"ATTACK","params":"npc.goblin_green"}
+{"time":"2026-11-30T15:45:07.097070284+01:00","level":"WARN","msg":"response_error","player":"lorenzo","code":"404","line":"ERR 404 NPC_NOT_FOUND"}
+{"time":"2026-11-30T15:45:07.194967425+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:45:07.195071508+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.forest\",\"name\":\"Dark Forest\",\"description\":\"Twisted trees block out the sun. Something green moves between the trunks.\",\"exits\":{\"east\":\"loc.road\",\"north\":\"loc.meadow\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:45:24.178578159+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T15:45:24.178650863+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.forest","to":"loc.road"}
+{"time":"2026-11-30T15:45:24.178662117+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.road"}
+{"time":"2026-11-30T15:45:24.182978069+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:45:24.1830224+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.road\",\"name\":\"Old Road\",\"description\":\"A cracked road. To the east, the mouth of a cave gapes in the hillside.\",\"exits\":{\"east\":\"loc.cave\",\"north\":\"loc.gate\",\"west\":\"loc.forest\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:45:24.777848851+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T15:45:24.777899039+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.road","to":"loc.cave"}
+{"time":"2026-11-30T15:45:24.777921164+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.cave"}
+{"time":"2026-11-30T15:45:24.782998011+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:45:24.78304284+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.cave\",\"name\":\"Goblin Cave\",\"description\":\"A damp cave that smells of smoke. Something glints among the bones in the corner.\",\"exits\":{\"west\":\"loc.road\"}},\"players\":[\"lorenzo\"],\"items\":[\"item.lucky_ring\"],\"item_counts\":{\"item.lucky_ring\":1},\"npcs\":[\"npc.goblin_red\"]}"}
+{"time":"2026-11-30T15:45:25.321366592+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T15:45:25.321417257+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.cave","to":"loc.road"}
+{"time":"2026-11-30T15:45:25.321434792+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.road"}
+{"time":"2026-11-30T15:45:25.326220275+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:45:25.326267398+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.road\",\"name\":\"Old Road\",\"description\":\"A cracked road. To the east, the mouth of a cave gapes in the hillside.\",\"exits\":{\"east\":\"loc.cave\",\"north\":\"loc.gate\",\"west\":\"loc.forest\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:45:25.961028924+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T15:45:25.961073563+01:00","level":"INFO","msg":"world_player_moved","player":"lorenzo","from":"loc.road","to":"loc.cave"}
+{"time":"2026-11-30T15:45:25.961086225+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK room=loc.cave"}
+{"time":"2026-11-30T15:45:25.965718052+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:45:25.965767306+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.cave\",\"name\":\"Goblin Cave\",\"description\":\"A damp cave that smells of smoke. Something glints among the bones in the corner.\",\"exits\":{\"west\":\"loc.road\"}},\"players\":[\"lorenzo\"],\"items\":[\"item.lucky_ring\"],\"item_counts\":{\"item.lucky_ring\":1},\"npcs\":[\"npc.goblin_red\"]}"}
+{"time":"2026-11-30T15:45:28.953215665+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"TAKE","params":"item.lucky_ring"}
+{"time":"2026-11-30T15:45:28.953271787+01:00","level":"INFO","msg":"world_item_taken","player":"lorenzo","item":"item.lucky_ring","room":"loc.cave"}
+{"time":"2026-11-30T15:45:28.953280877+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK taken=item.lucky_ring"}
+{"time":"2026-11-30T15:45:28.95774179+01:00","level":"INFO","msg":"command","conn_id":5,"player":"lorenzo","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:45:28.957795628+01:00","level":"INFO","msg":"response","player":"lorenzo","line":"OK {\"room\":{\"id\":\"loc.cave\",\"name\":\"Goblin Cave\",\"description\":\"A damp cave that smells of smoke. Something glints among the bones in the corner.\",\"exits\":{\"west\":\"loc.road\"}},\"players\":[\"lorenzo\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.goblin_red\"]}"}
+{"time":"2026-11-30T15:45:59.113140838+01:00","level":"INFO","msg":"client_disconnected","conn_id":5,"addr":"10.11.7.6:35450"}
+{"time":"2026-11-30T15:46:01.743667597+01:00","level":"INFO","msg":"server_shutting_down"}
+{"time":"2026-11-30T15:46:01.743740681+01:00","level":"INFO","msg":"client_disconnected","conn_id":3,"addr":"10.11.7.6:44586"}
+{"time":"2026-11-30T15:46:01.74378546+01:00","level":"INFO","msg":"client_disconnected","conn_id":4,"addr":"10.11.7.6:56732"}
+{"time":"2026-11-30T16:15:59.931297248+01:00","level":"INFO","msg":"world_loaded","rooms":9,"items":8,"npcs":6,"quests":2,"seed":1796051759931258076}
+{"time":"2026-11-30T16:15:59.931673611+01:00","level":"INFO","msg":"server_listening","addr":"[::]:4242"}
+{"time":"2026-11-30T16:16:04.539698949+01:00","level":"INFO","msg":"client_connected","conn_id":1,"addr":"127.0.0.1:58006"}
+{"time":"2026-11-30T16:16:07.016470737+01:00","level":"INFO","msg":"client_disconnected","conn_id":1,"addr":"127.0.0.1:58006"}
+{"time":"2026-11-30T16:17:52.752393218+01:00","level":"INFO","msg":"client_connected","conn_id":2,"addr":"127.0.0.1:57510"}
+{"time":"2026-11-30T16:17:52.761667623+01:00","level":"INFO","msg":"command","conn_id":2,"player":"","cmd":"CONNECT","params":"anna"}
+{"time":"2026-11-30T16:17:52.761738945+01:00","level":"INFO","msg":"response","player":"anna","line":"OK connected"}
+{"time":"2026-11-30T16:17:52.761764672+01:00","level":"INFO","msg":"client_logged","username":"anna","addr":"127.0.0.1:57510"}
+{"time":"2026-11-30T16:17:53.022240036+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:17:53.022495884+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T16:17:53.281723016+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"STATUS","params":""}
+{"time":"2026-11-30T16:17:53.281875758+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"hp\":100,\"max_hp\":100,\"status\":\"healthy\",\"attack\":10,\"defense\":0,\"speed\":10,\"luck\":0,\"equipment\":{}}"}
+{"time":"2026-11-30T16:17:53.542157488+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:17:53.542203537+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:17:53.800721143+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:17:53.800785672+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:18:05.816855+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T16:18:05.816893105+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.square","to":"loc.market"}
+{"time":"2026-11-30T16:18:05.81690932+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.market"}
+{"time":"2026-11-30T16:18:06.076447529+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:18:06.076536937+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"anna\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\"item.leather_cap\":1},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T16:21:36.894817783+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T16:21:36.894856277+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.market","to":"loc.square"}
+{"time":"2026-11-30T16:21:36.894872538+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.square"}
+{"time":"2026-11-30T16:21:37.15839264+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:21:37.158487474+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T16:21:39.144555308+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T16:21:39.144610094+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.square","to":"loc.bakery"}
+{"time":"2026-11-30T16:21:39.144629814+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.bakery"}
+{"time":"2026-11-30T16:21:39.406518638+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:21:39.406580881+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\"}},\"players\":[\"anna\"],\"items\":[\"item.bread\"],\"item_counts\":{\"item.bread\":1},\"npcs\":[\"npc.baker\"]}"}
+{"time":"2026-11-30T16:21:44.15991015+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"TAKE","params":"item.bread"}
+{"time":"2026-11-30T16:21:44.159947718+01:00","level":"INFO","msg":"world_item_taken","player":"anna","item":"item.bread","room":"loc.bakery"}
+{"time":"2026-11-30T16:21:44.159958641+01:00","level":"INFO","msg":"response","player":"anna","line":"OK taken=item.bread"}
+{"time":"2026-11-30T16:21:44.420055562+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:21:44.420139682+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.baker\"]}"}
+{"time":"2026-11-30T16:21:44.679999844+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:21:44.68003846+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.bread\"]"}
+{"time":"2026-11-30T16:21:44.94014811+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:21:44.940191912+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:21:46.735379779+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"EQUIP","params":"item.bread"}
+{"time":"2026-11-30T16:21:46.735426297+01:00","level":"WARN","msg":"response_error","player":"anna","code":"408","line":"ERR 408 ITEM_NOT_EQUIPPABLE"}
+{"time":"2026-11-30T16:21:46.997508633+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:21:46.997557905+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.bread\"]"}
+{"time":"2026-11-30T16:21:50.290662282+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T16:21:50.290705345+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.bakery","to":"loc.square"}
+{"time":"2026-11-30T16:21:50.290718557+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.square"}
+{"time":"2026-11-30T16:21:50.549783514+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:21:50.549853282+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T16:21:52.698352743+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T16:21:52.698398249+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.square","to":"loc.market"}
+{"time":"2026-11-30T16:21:52.698415526+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.market"}
+{"time":"2026-11-30T16:21:52.957291444+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:21:52.957412159+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"anna\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\"item.leather_cap\":1},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T16:21:54.448354725+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T16:21:54.448394991+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.market","to":"loc.square"}
+{"time":"2026-11-30T16:21:54.44840696+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.square"}
+{"time":"2026-11-30T16:21:54.707846794+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:21:54.707903699+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T16:21:56.384036079+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T16:21:56.384070125+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.square","to":"loc.gate"}
+{"time":"2026-11-30T16:21:56.384082666+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.gate"}
+{"time":"2026-11-30T16:21:56.644192563+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:21:56.64429254+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.gate\",\"name\":\"Village Gate\",\"description\":\"A wooden gate marks the edge of the village. Beyond it, the wilds.\",\"exits\":{\"north\":\"loc.square\",\"south\":\"loc.road\",\"west\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.guard\"]}"}
+{"time":"2026-11-30T16:21:59.792357329+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T16:21:59.792392776+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.gate","to":"loc.road"}
+{"time":"2026-11-30T16:21:59.792417573+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.road"}
+{"time":"2026-11-30T16:22:00.054041654+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:22:00.054130043+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.road\",\"name\":\"Old Road\",\"description\":\"A cracked road. To the east, the mouth of a cave gapes in the hillside.\",\"exits\":{\"east\":\"loc.cave\",\"north\":\"loc.gate\",\"west\":\"loc.forest\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T16:22:02.80020223+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T16:22:02.800247329+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.road","to":"loc.forest"}
+{"time":"2026-11-30T16:22:02.800295507+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.forest"}
+{"time":"2026-11-30T16:22:03.064474861+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:22:03.06455933+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.forest\",\"name\":\"Dark Forest\",\"description\":\"Twisted trees block out the sun. Something green moves between the trunks.\",\"exits\":{\"east\":\"loc.road\",\"north\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[\"item.leather_boots\"],\"item_counts\":{\"item.leather_boots\":1},\"npcs\":[\"npc.goblin"}
+{"time":"2026-11-30T16:22:05.657178258+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"TAKE","params":"item.leather_boots"}
+{"time":"2026-11-30T16:22:05.657219959+01:00","level":"INFO","msg":"world_item_taken","player":"anna","item":"item.leather_boots","room":"loc.forest"}
+{"time":"2026-11-30T16:22:05.657229065+01:00","level":"INFO","msg":"response","player":"anna","line":"OK taken=item.leather_boots"}
+{"time":"2026-11-30T16:22:05.917134855+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:22:05.917211288+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.forest\",\"name\":\"Dark Forest\",\"description\":\"Twisted trees block out the sun. Something green moves between the trunks.\",\"exits\":{\"east\":\"loc.road\",\"north\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.goblin_green\"]}"}
+{"time":"2026-11-30T16:22:06.206569789+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:22:06.206652939+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.bread\",\"item.leather_boots\"]"}
+{"time":"2026-11-30T16:22:06.46684954+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:22:06.466908198+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:22:06.903941944+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"EQUIP","params":"item.leather_boots"}
+{"time":"2026-11-30T16:22:06.903979301+01:00","level":"INFO","msg":"world_item_equipped","player":"anna","item":"item.leather_boots"}
+{"time":"2026-11-30T16:22:06.903987027+01:00","level":"INFO","msg":"response","player":"anna","line":"OK equipped=item.leather_boots"}
+{"time":"2026-11-30T16:22:07.164808934+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"STATUS","params":""}
+{"time":"2026-11-30T16:22:07.16487665+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"hp\":100,\"max_hp\":100,\"status\":\"healthy\",\"attack\":10,\"defense\":0,\"speed\":12,\"luck\":0,\"equipment\":{\"Boots\":\"item.leather_boots\"}}"}
+{"time":"2026-11-30T16:22:07.426403795+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:22:07.426443258+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.bread\"]"}
+{"time":"2026-11-30T16:22:17.255510752+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"TALK","params":"npc.goblin_green"}
+{"time":"2026-11-30T16:22:17.255562116+01:00","level":"INFO","msg":"world_npc_talk","player":"anna","npc":"npc.goblin_green"}
+{"time":"2026-11-30T16:22:17.255569667+01:00","level":"INFO","msg":"response","player":"anna","line":"OK Grr!"}
+{"time":"2026-11-30T16:22:18.663466778+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"TALK","params":"npc.goblin_green"}
+{"time":"2026-11-30T16:22:18.663511912+01:00","level":"INFO","msg":"world_npc_talk","player":"anna","npc":"npc.goblin_green"}
+{"time":"2026-11-30T16:22:18.663522069+01:00","level":"INFO","msg":"response","player":"anna","line":"OK Grr!"}
+{"time":"2026-11-30T16:22:19.951934859+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"QUEST","params":"npc.goblin_green"}
+{"time":"2026-11-30T16:22:19.951981239+01:00","level":"WARN","msg":"response_error","player":"anna","code":"406","line":"ERR 406 NO_QUEST_AVAILABLE"}
+{"time":"2026-11-30T16:22:20.840382488+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"ATTACK","params":"npc.goblin_green"}
+{"time":"2026-11-30T16:22:20.840426659+01:00","level":"INFO","msg":"world_combat","room":"loc.forest","event":"anna hits Green Goblin for 10"}
+{"time":"2026-11-30T16:22:20.840439663+01:00","level":"INFO","msg":"world_combat","room":"loc.forest","event":"The Green Goblin bites you! anna takes 5 damage"}
+{"time":"2026-11-30T16:22:20.840497461+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"attacker_hp\":95,\"target_hp\":10,\"damage\":10,\"status\":\"combat\"}"}
+{"time":"2026-11-30T16:22:21.100728832+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"STATUS","params":""}
+{"time":"2026-11-30T16:22:21.100835758+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"hp\":95,\"max_hp\":100,\"status\":\"combat\",\"attack\":10,\"defense\":0,\"speed\":12,\"luck\":0,\"equipment\":{\"Boots\":\"item.leather_boots\"},\"target\":\"npc.goblin_green\"}"}
+{"time":"2026-11-30T16:22:27.744802732+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"ATTACK","params":"npc.goblin_green"}
+{"time":"2026-11-30T16:22:27.744856244+01:00","level":"INFO","msg":"world_combat","room":"loc.forest","event":"anna hits Green Goblin for 10"}
+{"time":"2026-11-30T16:22:27.744867868+01:00","level":"INFO","msg":"world_combat","room":"loc.forest","event":"Green Goblin has been defeated by anna"}
+{"time":"2026-11-30T16:22:27.744893818+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"attacker_hp\":95,\"target_hp\":0,\"damage\":10,\"status\":\"victory\"}"}
+{"time":"2026-11-30T16:22:28.004446946+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"STATUS","params":""}
+{"time":"2026-11-30T16:22:28.004523168+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"hp\":95,\"max_hp\":100,\"status\":\"healthy\",\"attack\":10,\"defense\":0,\"speed\":12,\"luck\":0,\"equipment\":{\"Boots\":\"item.leather_boots\"}}"}
+{"time":"2026-11-30T16:22:28.264711373+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:22:28.264754102+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:22:28.525333476+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:22:28.525415785+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.forest\",\"name\":\"Dark Forest\",\"description\":\"Twisted trees block out the sun. Something green moves between the trunks.\",\"exits\":{\"east\":\"loc.road\",\"north\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T16:24:17.458905537+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"DROP","params":"item.bread"}
+{"time":"2026-11-30T16:24:17.458947719+01:00","level":"INFO","msg":"world_item_dropped","player":"anna","item":"item.bread","room":"loc.forest"}
+{"time":"2026-11-30T16:24:17.458958393+01:00","level":"INFO","msg":"response","player":"anna","line":"OK dropped=item.bread"}
+{"time":"2026-11-30T16:24:17.718453264+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:24:17.718508043+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.forest\",\"name\":\"Dark Forest\",\"description\":\"Twisted trees block out the sun. Something green moves between the trunks.\",\"exits\":{\"east\":\"loc.road\",\"north\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[\"item.bread\"],\"item_counts\":{\"item.bread\":1},\"npcs\":[]}"}
+{"time":"2026-11-30T16:24:17.978634358+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:24:17.97868314+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:24:18.255923559+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:24:18.255997482+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:24:20.473287455+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T16:24:20.473340075+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.forest","to":"loc.meadow"}
+{"time":"2026-11-30T16:24:20.473357657+01:00","level":"INFO","msg":"world_item_spawned","item":"item.herbs","room":"loc.meadow"}
+{"time":"2026-11-30T16:24:20.473379491+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.meadow"}
+{"time":"2026-11-30T16:24:20.732817856+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:24:20.732887013+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.meadow\",\"name\":\"Sunny Meadow\",\"description\":\"Tall grass sways in the wind. Healing herbs grow among the flowers.\",\"exits\":{\"east\":\"loc.gate\",\"south\":\"loc.forest\"}},\"players\":[\"anna\"],\"items\":[\"item.herbs\"],\"item_counts\":{\"item.herbs\":2},\"npcs\":[]}"}
+{"time":"2026-11-30T16:24:20.993062517+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:24:20.99313396+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.meadow\",\"name\":\"Sunny Meadow\",\"description\":\"Tall grass sways in the wind. Healing herbs grow among the flowers.\",\"exits\":{\"east\":\"loc.gate\",\"south\":\"loc.forest\"}},\"players\":[\"anna\"],\"items\":[\"item.herbs\"],\"item_counts\":{\"item.herbs\":2},\"npcs\":[]}"}
+{"time":"2026-11-30T16:24:23.801390568+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"TAKE","params":"item.herbs"}
+{"time":"2026-11-30T16:24:23.801434332+01:00","level":"INFO","msg":"world_item_taken","player":"anna","item":"item.herbs","room":"loc.meadow"}
+{"time":"2026-11-30T16:24:23.801444752+01:00","level":"INFO","msg":"response","player":"anna","line":"OK taken=item.herbs"}
+{"time":"2026-11-30T16:24:24.060674005+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:24:24.060758633+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.meadow\",\"name\":\"Sunny Meadow\",\"description\":\"Tall grass sways in the wind. Healing herbs grow among the flowers.\",\"exits\":{\"east\":\"loc.gate\",\"south\":\"loc.forest\"}},\"players\":[\"anna\"],\"items\":[\"item.herbs\"],\"item_counts\":{\"item.herbs\":1},\"npcs\":[]}"}
+{"time":"2026-11-30T16:24:24.321102321+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:24:24.321147035+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.herbs\"]"}
+{"time":"2026-11-30T16:24:24.599780605+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:24:24.599823901+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:24:30.464539802+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T16:24:30.464583212+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.meadow","to":"loc.forest"}
+{"time":"2026-11-30T16:24:30.464617897+01:00","level":"INFO","msg":"world_item_spawned","item":"item.leather_boots","room":"loc.forest"}
+{"time":"2026-11-30T16:24:30.46462753+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.forest"}
+{"time":"2026-11-30T16:24:30.724367365+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:24:30.724429165+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.forest\",\"name\":\"Dark Forest\",\"description\":\"Twisted trees block out the sun. Something green moves between the trunks.\",\"exits\":{\"east\":\"loc.road\",\"north\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[\"item.bread\",\"item.leather_boots\"],\"item_counts\":{\"item.bread\":1,\"item.leather_b"}
+{"time":"2026-11-30T16:24:30.985738583+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:24:30.985807104+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.forest\",\"name\":\"Dark Forest\",\"description\":\"Twisted trees block out the sun. Something green moves between the trunks.\",\"exits\":{\"east\":\"loc.road\",\"north\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[\"item.bread\",\"item.leather_boots\"],\"item_counts\":{\"item.bread\":1,\"item.leather_b"}
+{"time":"2026-11-30T16:24:34.928572533+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"TAKE","params":"item.leather_boots"}
+{"time":"2026-11-30T16:24:34.928641018+01:00","level":"INFO","msg":"world_item_taken","player":"anna","item":"item.leather_boots","room":"loc.forest"}
+{"time":"2026-11-30T16:24:34.928652359+01:00","level":"INFO","msg":"response","player":"anna","line":"OK taken=item.leather_boots"}
+{"time":"2026-11-30T16:24:35.188287225+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:24:35.18836279+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.forest\",\"name\":\"Dark Forest\",\"description\":\"Twisted trees block out the sun. Something green moves between the trunks.\",\"exits\":{\"east\":\"loc.road\",\"north\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[\"item.bread\"],\"item_counts\":{\"item.bread\":1},\"npcs\":[]}"}
+{"time":"2026-11-30T16:24:35.447556231+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:24:35.447628557+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.herbs\",\"item.leather_boots\"]"}
+{"time":"2026-11-30T16:24:35.709066529+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:24:35.709131427+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:24:36.896832631+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"EQUIP","params":"item.leather_boots"}
+{"time":"2026-11-30T16:24:36.896902236+01:00","level":"INFO","msg":"world_item_equipped","player":"anna","item":"item.leather_boots"}
+{"time":"2026-11-30T16:24:36.896912916+01:00","level":"INFO","msg":"response","player":"anna","line":"OK equipped=item.leather_boots"}
+{"time":"2026-11-30T16:24:37.158161307+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"STATUS","params":""}
+{"time":"2026-11-30T16:24:37.158246397+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"hp\":95,\"max_hp\":100,\"status\":\"healthy\",\"attack\":10,\"defense\":0,\"speed\":12,\"luck\":0,\"equipment\":{\"Boots\":\"item.leather_boots\"}}"}
+{"time":"2026-11-30T16:24:37.41777557+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:24:37.417843007+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.herbs\",\"item.leather_boots\"]"}
+{"time":"2026-11-30T16:24:39.367689184+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"EQUIP","params":"item.leather_boots"}
+{"time":"2026-11-30T16:24:39.367748687+01:00","level":"INFO","msg":"world_item_equipped","player":"anna","item":"item.leather_boots"}
+{"time":"2026-11-30T16:24:39.367757986+01:00","level":"INFO","msg":"response","player":"anna","line":"OK equipped=item.leather_boots"}
+{"time":"2026-11-30T16:24:39.669659987+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"STATUS","params":""}
+{"time":"2026-11-30T16:24:39.669722801+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"hp\":95,\"max_hp\":100,\"status\":\"healthy\",\"attack\":10,\"defense\":0,\"speed\":12,\"luck\":0,\"equipment\":{\"Boots\":\"item.leather_boots\"}}"}
+{"time":"2026-11-30T16:24:39.886698208+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:24:39.886748568+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.herbs\",\"item.leather_boots\"]"}
+{"time":"2026-11-30T16:24:40.384711124+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"EQUIP","params":"item.leather_boots"}
+{"time":"2026-11-30T16:24:40.384752837+01:00","level":"INFO","msg":"world_item_equipped","player":"anna","item":"item.leather_boots"}
+{"time":"2026-11-30T16:24:40.384762306+01:00","level":"INFO","msg":"response","player":"anna","line":"OK equipped=item.leather_boots"}
+{"time":"2026-11-30T16:24:40.646291858+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"STATUS","params":""}
+{"time":"2026-11-30T16:24:40.646354352+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"hp\":95,\"max_hp\":100,\"status\":\"healthy\",\"attack\":10,\"defense\":0,\"speed\":12,\"luck\":0,\"equipment\":{\"Boots\":\"item.leather_boots\"}}"}
+{"time":"2026-11-30T16:24:40.90474538+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:24:40.904784062+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.herbs\",\"item.leather_boots\"]"}
+{"time":"2026-11-30T16:24:41.166730725+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"EQUIP","params":"item.leather_boots"}
+{"time":"2026-11-30T16:24:41.166772261+01:00","level":"INFO","msg":"world_item_equipped","player":"anna","item":"item.leather_boots"}
+{"time":"2026-11-30T16:24:41.166780524+01:00","level":"INFO","msg":"response","player":"anna","line":"OK equipped=item.leather_boots"}
+{"time":"2026-11-30T16:24:41.427893755+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"EQUIP","params":"item.leather_boots"}
+{"time":"2026-11-30T16:24:41.427958047+01:00","level":"INFO","msg":"world_item_equipped","player":"anna","item":"item.leather_boots"}
+{"time":"2026-11-30T16:24:41.427965974+01:00","level":"INFO","msg":"response","player":"anna","line":"OK equipped=item.leather_boots"}
+{"time":"2026-11-30T16:24:41.687760145+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"EQUIP","params":"item.leather_boots"}
+{"time":"2026-11-30T16:24:41.687826952+01:00","level":"INFO","msg":"world_item_equipped","player":"anna","item":"item.leather_boots"}
+{"time":"2026-11-30T16:24:41.687837039+01:00","level":"INFO","msg":"response","player":"anna","line":"OK equipped=item.leather_boots"}
+{"time":"2026-11-30T16:24:41.966399176+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"STATUS","params":""}
+{"time":"2026-11-30T16:24:41.966458969+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"hp\":95,\"max_hp\":100,\"status\":\"healthy\",\"attack\":10,\"defense\":0,\"speed\":12,\"luck\":0,\"equipment\":{\"Boots\":\"item.leather_boots\"}}"}
+{"time":"2026-11-30T16:24:42.227111004+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:24:42.227180005+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.herbs\",\"item.leather_boots\"]"}
+{"time":"2026-11-30T16:24:45.560423927+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"DROP","params":"item.herbs"}
+{"time":"2026-11-30T16:24:45.560466007+01:00","level":"INFO","msg":"world_item_dropped","player":"anna","item":"item.herbs","room":"loc.forest"}
+{"time":"2026-11-30T16:24:45.560476722+01:00","level":"INFO","msg":"response","player":"anna","line":"OK dropped=item.herbs"}
+{"time":"2026-11-30T16:24:45.822237052+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:24:45.822314587+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.forest\",\"name\":\"Dark Forest\",\"description\":\"Twisted trees block out the sun. Something green moves between the trunks.\",\"exits\":{\"east\":\"loc.road\",\"north\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[\"item.bread\",\"item.herbs\"],\"item_counts\":{\"item.bread\":1,\"item.herbs\":1},\"npcs\":"}
+{"time":"2026-11-30T16:24:46.094504479+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:24:46.094569945+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.leather_boots\"]"}
+{"time":"2026-11-30T16:24:46.354539474+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:24:46.354607476+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:24:47.376432893+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"EQUIP","params":"item.leather_boots"}
+{"time":"2026-11-30T16:24:47.376484736+01:00","level":"INFO","msg":"world_item_equipped","player":"anna","item":"item.leather_boots"}
+{"time":"2026-11-30T16:24:47.376494885+01:00","level":"INFO","msg":"response","player":"anna","line":"OK equipped=item.leather_boots"}
+{"time":"2026-11-30T16:24:47.636676895+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"STATUS","params":""}
+{"time":"2026-11-30T16:24:47.636737277+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"hp\":95,\"max_hp\":100,\"status\":\"healthy\",\"attack\":10,\"defense\":0,\"speed\":12,\"luck\":0,\"equipment\":{\"Boots\":\"item.leather_boots\"}}"}
+{"time":"2026-11-30T16:24:47.897827098+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:24:47.897875662+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.leather_boots\"]"}
+{"time":"2026-11-30T16:24:52.935947593+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"UNEQUIP","params":"item.leather_boots"}
+{"time":"2026-11-30T16:24:52.935993927+01:00","level":"INFO","msg":"world_item_unequipped","player":"anna","item":"item.leather_boots"}
+{"time":"2026-11-30T16:24:52.936002584+01:00","level":"INFO","msg":"response","player":"anna","line":"OK unequipped=item.leather_boots"}
+{"time":"2026-11-30T16:24:53.194890892+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"STATUS","params":""}
+{"time":"2026-11-30T16:24:53.194948332+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"hp\":95,\"max_hp\":100,\"status\":\"healthy\",\"attack\":10,\"defense\":0,\"speed\":10,\"luck\":0,\"equipment\":{}}"}
+{"time":"2026-11-30T16:24:53.457779668+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:24:53.45783087+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.leather_boots\",\"item.leather_boots\"]"}
+{"time":"2026-11-30T16:24:54.439082765+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"EQUIP","params":"item.leather_boots"}
+{"time":"2026-11-30T16:24:54.439173711+01:00","level":"INFO","msg":"world_item_equipped","player":"anna","item":"item.leather_boots"}
+{"time":"2026-11-30T16:24:54.439182741+01:00","level":"INFO","msg":"response","player":"anna","line":"OK equipped=item.leather_boots"}
+{"time":"2026-11-30T16:24:54.700247513+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"STATUS","params":""}
+{"time":"2026-11-30T16:24:54.700318584+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"hp\":95,\"max_hp\":100,\"status\":\"healthy\",\"attack\":10,\"defense\":0,\"speed\":12,\"luck\":0,\"equipment\":{\"Boots\":\"item.leather_boots\"}}"}
+{"time":"2026-11-30T16:24:54.961312955+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:24:54.961358025+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.leather_boots\"]"}
+{"time":"2026-11-30T16:24:57.527439097+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T16:24:57.527491585+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.forest","to":"loc.road"}
+{"time":"2026-11-30T16:24:57.527503116+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.road"}
+{"time":"2026-11-30T16:24:57.787644802+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:24:57.787739674+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.road\",\"name\":\"Old Road\",\"description\":\"A cracked road. To the east, the mouth of a cave gapes in the hillside.\",\"exits\":{\"east\":\"loc.cave\",\"north\":\"loc.gate\",\"west\":\"loc.forest\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T16:25:00.528028163+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T16:25:00.528274128+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.road","to":"loc.forest"}
+{"time":"2026-11-30T16:25:00.528295094+01:00","level":"INFO","msg":"world_item_spawned","item":"item.leather_boots","room":"loc.forest"}
+{"time":"2026-11-30T16:25:00.528306222+01:00","level":"INFO","msg":"world_npc_respawned","npc":"npc.goblin_green","room":"loc.forest"}
+{"time":"2026-11-30T16:25:00.52831572+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.forest"}
+{"time":"2026-11-30T16:25:00.789254515+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:00.789317309+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.forest\",\"name\":\"Dark Forest\",\"description\":\"Twisted trees block out the sun. Something green moves between the trunks.\",\"exits\":{\"east\":\"loc.road\",\"north\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[\"item.bread\",\"item.herbs\",\"item.leather_boots\"],\"item_counts\":{\"item.bread\":1,\"i"}
+{"time":"2026-11-30T16:25:01.049209486+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:01.049313713+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.forest\",\"name\":\"Dark Forest\",\"description\":\"Twisted trees block out the sun. Something green moves between the trunks.\",\"exits\":{\"east\":\"loc.road\",\"north\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[\"item.bread\",\"item.herbs\",\"item.leather_boots\"],\"item_counts\":{\"item.bread\":1,\"i"}
+{"time":"2026-11-30T16:25:02.399482405+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"TAKE","params":"item.herbs"}
+{"time":"2026-11-30T16:25:02.399531738+01:00","level":"INFO","msg":"world_item_taken","player":"anna","item":"item.herbs","room":"loc.forest"}
+{"time":"2026-11-30T16:25:02.399542583+01:00","level":"INFO","msg":"response","player":"anna","line":"OK taken=item.herbs"}
+{"time":"2026-11-30T16:25:02.659221027+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:02.659313918+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.forest\",\"name\":\"Dark Forest\",\"description\":\"Twisted trees block out the sun. Something green moves between the trunks.\",\"exits\":{\"east\":\"loc.road\",\"north\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[\"item.bread\",\"item.leather_boots\"],\"item_counts\":{\"item.bread\":1,\"item.leather_b"}
+{"time":"2026-11-30T16:25:02.919895481+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:25:02.919964442+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.herbs\",\"item.leather_boots\"]"}
+{"time":"2026-11-30T16:25:03.179749221+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:25:03.179787409+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:25:03.439125348+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"TAKE","params":"item.bread"}
+{"time":"2026-11-30T16:25:03.439164648+01:00","level":"INFO","msg":"world_item_taken","player":"anna","item":"item.bread","room":"loc.forest"}
+{"time":"2026-11-30T16:25:03.439173949+01:00","level":"INFO","msg":"response","player":"anna","line":"OK taken=item.bread"}
+{"time":"2026-11-30T16:25:03.700715485+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:03.70080297+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.forest\",\"name\":\"Dark Forest\",\"description\":\"Twisted trees block out the sun. Something green moves between the trunks.\",\"exits\":{\"east\":\"loc.road\",\"north\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[\"item.leather_boots\"],\"item_counts\":{\"item.leather_boots\":1},\"npcs\":[\"npc.goblin"}
+{"time":"2026-11-30T16:25:03.961409921+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:25:03.961451852+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.bread\",\"item.herbs\",\"item.leather_boots\"]"}
+{"time":"2026-11-30T16:25:04.220932854+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:25:04.220971383+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:25:04.824238621+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T16:25:04.824292376+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.forest","to":"loc.meadow"}
+{"time":"2026-11-30T16:25:04.824311057+01:00","level":"INFO","msg":"world_item_spawned","item":"item.herbs","room":"loc.meadow"}
+{"time":"2026-11-30T16:25:04.824320342+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.meadow"}
+{"time":"2026-11-30T16:25:05.093239214+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:05.093307911+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.meadow\",\"name\":\"Sunny Meadow\",\"description\":\"Tall grass sways in the wind. Healing herbs grow among the flowers.\",\"exits\":{\"east\":\"loc.gate\",\"south\":\"loc.forest\"}},\"players\":[\"anna\"],\"items\":[\"item.herbs\"],\"item_counts\":{\"item.herbs\":2},\"npcs\":[]}"}
+{"time":"2026-11-30T16:25:05.352916453+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:05.352984905+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.meadow\",\"name\":\"Sunny Meadow\",\"description\":\"Tall grass sways in the wind. Healing herbs grow among the flowers.\",\"exits\":{\"east\":\"loc.gate\",\"south\":\"loc.forest\"}},\"players\":[\"anna\"],\"items\":[\"item.herbs\"],\"item_counts\":{\"item.herbs\":2},\"npcs\":[]}"}
+{"time":"2026-11-30T16:25:06.391578259+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T16:25:06.391639107+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.meadow","to":"loc.forest"}
+{"time":"2026-11-30T16:25:06.391651479+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.forest"}
+{"time":"2026-11-30T16:25:06.651523713+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:06.65160227+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.forest\",\"name\":\"Dark Forest\",\"description\":\"Twisted trees block out the sun. Something green moves between the trunks.\",\"exits\":{\"east\":\"loc.road\",\"north\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[\"item.leather_boots\"],\"item_counts\":{\"item.leather_boots\":1},\"npcs\":[\"npc.goblin"}
+{"time":"2026-11-30T16:25:07.503625116+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T16:25:07.503671441+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.forest","to":"loc.meadow"}
+{"time":"2026-11-30T16:25:07.503684902+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.meadow"}
+{"time":"2026-11-30T16:25:07.761983087+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:07.762012764+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.meadow\",\"name\":\"Sunny Meadow\",\"description\":\"Tall grass sways in the wind. Healing herbs grow among the flowers.\",\"exits\":{\"east\":\"loc.gate\",\"south\":\"loc.forest\"}},\"players\":[\"anna\"],\"items\":[\"item.herbs\"],\"item_counts\":{\"item.herbs\":2},\"npcs\":[]}"}
+{"time":"2026-11-30T16:25:08.887835824+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T16:25:08.887872786+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.meadow","to":"loc.gate"}
+{"time":"2026-11-30T16:25:08.887885676+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.gate"}
+{"time":"2026-11-30T16:25:09.147739354+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:09.147814776+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.gate\",\"name\":\"Village Gate\",\"description\":\"A wooden gate marks the edge of the village. Beyond it, the wilds.\",\"exits\":{\"north\":\"loc.square\",\"south\":\"loc.road\",\"west\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.guard\"]}"}
+{"time":"2026-11-30T16:25:09.768333255+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T16:25:09.768600942+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.gate","to":"loc.square"}
+{"time":"2026-11-30T16:25:09.768654664+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.square"}
+{"time":"2026-11-30T16:25:10.029824808+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:10.029889407+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T16:25:13.192264743+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"DROP","params":"item.bread"}
+{"time":"2026-11-30T16:25:13.192308956+01:00","level":"INFO","msg":"world_item_dropped","player":"anna","item":"item.bread","room":"loc.square"}
+{"time":"2026-11-30T16:25:13.192334507+01:00","level":"INFO","msg":"response","player":"anna","line":"OK dropped=item.bread"}
+{"time":"2026-11-30T16:25:13.454549595+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:13.454640533+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"anna\"],\"items\":[\"item.bread\"],\"item_counts\":{\"item.bread\":1},\"n"}
+{"time":"2026-11-30T16:25:13.714029619+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:25:13.714101048+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.herbs\",\"item.leather_boots\"]"}
+{"time":"2026-11-30T16:25:13.974992667+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:25:13.975030058+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:25:15.039305057+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"EQUIP","params":"item.herbs"}
+{"time":"2026-11-30T16:25:15.039379445+01:00","level":"WARN","msg":"response_error","player":"anna","code":"408","line":"ERR 408 ITEM_NOT_EQUIPPABLE"}
+{"time":"2026-11-30T16:25:15.299119554+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:25:15.299164818+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.herbs\",\"item.leather_boots\"]"}
+{"time":"2026-11-30T16:25:16.72065424+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T16:25:16.720690928+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.square","to":"loc.market"}
+{"time":"2026-11-30T16:25:16.720705918+01:00","level":"INFO","msg":"world_item_spawned","item":"item.leather_cap","room":"loc.market"}
+{"time":"2026-11-30T16:25:16.720714491+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.market"}
+{"time":"2026-11-30T16:25:16.982385183+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:16.982442722+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"anna\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\"item.leather_cap\":2},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T16:25:17.242915187+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:17.242995752+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"anna\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\"item.leather_cap\":2},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T16:25:17.527246378+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T16:25:17.527279786+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.market","to":"loc.forge"}
+{"time":"2026-11-30T16:25:17.527295155+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.forge"}
+{"time":"2026-11-30T16:25:17.788437775+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:17.788509622+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.forge\",\"name\":\"Blacksmith's Forge\",\"description\":\"Heat rolls off the anvil. Tools and half-finished blades hang on the walls.\",\"exits\":{\"south\":\"loc.market\",\"west\":\"loc.bakery\"}},\"players\":[\"anna\"],\"items\":[\"item.dagger\"],\"item_counts\":{\"item.dagger\":1},\"npcs\":[\"npc.blacksmith\""}
+{"time":"2026-11-30T16:25:22.272699894+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T16:25:22.272755614+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.forge","to":"loc.market"}
+{"time":"2026-11-30T16:25:22.272769648+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.market"}
+{"time":"2026-11-30T16:25:22.535083905+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:22.535170862+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"anna\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\"item.leather_cap\":2},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T16:25:24.105862768+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T16:25:24.105898861+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.market","to":"loc.square"}
+{"time":"2026-11-30T16:25:24.105924932+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.square"}
+{"time":"2026-11-30T16:25:24.36671767+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:24.366811297+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"anna\"],\"items\":[\"item.bread\"],\"item_counts\":{\"item.bread\":1},\"n"}
+{"time":"2026-11-30T16:25:25.400769745+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T16:25:25.400829115+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.square","to":"loc.gate"}
+{"time":"2026-11-30T16:25:25.400845874+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.gate"}
+{"time":"2026-11-30T16:25:25.66148579+01:00","level":"INFO","msg":"command","conn_id":2,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:25:25.661580727+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.gate\",\"name\":\"Village Gate\",\"description\":\"A wooden gate marks the edge of the village. Beyond it, the wilds.\",\"exits\":{\"north\":\"loc.square\",\"south\":\"loc.road\",\"west\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.guard\"]}"}
+{"time":"2026-11-30T16:37:41.870433016+01:00","level":"INFO","msg":"server_shutting_down"}
+{"time":"2026-11-30T16:37:41.870498073+01:00","level":"INFO","msg":"client_disconnected","conn_id":2,"addr":"127.0.0.1:57510"}
+{"time":"2026-11-30T16:37:43.905155265+01:00","level":"INFO","msg":"world_loaded","rooms":37,"items":41,"npcs":35,"quests":14,"seed":1796053063905140175}
+{"time":"2026-11-30T16:37:43.905316731+01:00","level":"INFO","msg":"server_listening","addr":"[::]:4242"}
+{"time":"2026-11-30T16:38:34.808922521+01:00","level":"INFO","msg":"client_connected","conn_id":1,"addr":"127.0.0.1:60568"}
+{"time":"2026-11-30T16:38:34.818372375+01:00","level":"INFO","msg":"command","conn_id":1,"player":"","cmd":"CONNECT","params":"anna"}
+{"time":"2026-11-30T16:38:34.818461692+01:00","level":"INFO","msg":"response","player":"anna","line":"OK connected"}
+{"time":"2026-11-30T16:38:34.818487252+01:00","level":"INFO","msg":"client_logged","username":"anna","addr":"127.0.0.1:60568"}
+{"time":"2026-11-30T16:38:35.078999373+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:38:35.079286907+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. The bakery is to the north, the market to the east, the tavern to the west and the village gate to the south.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate"}
+{"time":"2026-11-30T16:38:35.339207606+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"STATUS","params":""}
+{"time":"2026-11-30T16:38:35.339375338+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"hp\":100,\"max_hp\":100,\"status\":\"healthy\",\"attack\":10,\"defense\":0,\"speed\":10,\"luck\":0,\"equipment\":{}}"}
+{"time":"2026-11-30T16:38:35.598735017+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:38:35.598785942+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:38:35.860520937+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:38:35.860637109+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:38:38.34921539+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T16:38:38.349250728+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.square","to":"loc.tavern"}
+{"time":"2026-11-30T16:38:38.349267935+01:00","level":"INFO","msg":"world_item_spawned","item":"item.ale","room":"loc.tavern"}
+{"time":"2026-11-30T16:38:38.349295192+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.tavern"}
+{"time":"2026-11-30T16:38:38.608696194+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:38:38.608795096+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.tavern\",\"name\":\"The Prancing Goat\",\"description\":\"A noisy tavern with sticky tables and a roaring fire. Stairs lead down to the cellar, a side door opens north toward the chapel.\",\"exits\":{\"down\":\"loc.cellar\",\"east\":\"loc.square\",\"north\":\"loc.chapel\"}},\"players\":[\"anna\"],\"items\""}
+{"time":"2026-11-30T16:38:38.870801418+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:38:38.870903641+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.tavern\",\"name\":\"The Prancing Goat\",\"description\":\"A noisy tavern with sticky tables and a roaring fire. Stairs lead down to the cellar, a side door opens north toward the chapel.\",\"exits\":{\"down\":\"loc.cellar\",\"east\":\"loc.square\",\"north\":\"loc.chapel\"}},\"players\":[\"anna\"],\"items\""}
+{"time":"2026-11-30T16:38:41.678474333+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"TALK","params":"npc.innkeeper"}
+{"time":"2026-11-30T16:38:41.678516859+01:00","level":"INFO","msg":"world_npc_talk","player":"anna","npc":"npc.innkeeper"}
+{"time":"2026-11-30T16:38:41.678527193+01:00","level":"INFO","msg":"response","player":"anna","line":"OK Welcome to the Prancing Goat!"}
+{"time":"2026-11-30T16:38:43.580374709+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"TALK","params":"npc.old_drunk"}
+{"time":"2026-11-30T16:38:43.580429224+01:00","level":"INFO","msg":"world_npc_talk","player":"anna","npc":"npc.old_drunk"}
+{"time":"2026-11-30T16:38:43.580437545+01:00","level":"INFO","msg":"response","player":"anna","line":"OK Hic... I was an adventurer once, you know..."}
+{"time":"2026-11-30T16:38:45.478240783+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"TALK","params":"npc.innkeeper"}
+{"time":"2026-11-30T16:38:45.478280422+01:00","level":"INFO","msg":"world_npc_talk","player":"anna","npc":"npc.innkeeper"}
+{"time":"2026-11-30T16:38:45.478291163+01:00","level":"INFO","msg":"response","player":"anna","line":"OK There's a rat the size of a dog in my cellar. Deal with it and you'll be rewarded."}
+{"time":"2026-11-30T16:38:46.885078503+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"TALK","params":"npc.old_drunk"}
+{"time":"2026-11-30T16:38:46.88513007+01:00","level":"INFO","msg":"world_npc_talk","player":"anna","npc":"npc.old_drunk"}
+{"time":"2026-11-30T16:38:46.885157428+01:00","level":"INFO","msg":"response","player":"anna","line":"OK Never... hic... never fight the troll on an empty stomach."}
+{"time":"2026-11-30T16:38:49.508474051+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"TALK","params":"npc.innkeeper"}
+{"time":"2026-11-30T16:38:49.508507693+01:00","level":"INFO","msg":"world_npc_talk","player":"anna","npc":"npc.innkeeper"}
+{"time":"2026-11-30T16:38:49.508515854+01:00","level":"INFO","msg":"response","player":"anna","line":"OK Welcome to the Prancing Goat!"}
+{"time":"2026-11-30T16:38:51.917680762+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"TALK","params":"npc.old_drunk"}
+{"time":"2026-11-30T16:38:51.917734685+01:00","level":"INFO","msg":"world_npc_talk","player":"anna","npc":"npc.old_drunk"}
+{"time":"2026-11-30T16:38:51.917771492+01:00","level":"INFO","msg":"response","player":"anna","line":"OK The dead king... he's waiting... hic."}
+{"time":"2026-11-30T16:38:54.677250402+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUEST","params":"npc.innkeeper"}
+{"time":"2026-11-30T16:38:54.677320576+01:00","level":"INFO","msg":"quest_accepted","player":"anna","quest":"q.rats"}
+{"time":"2026-11-30T16:38:54.6773979+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"quest_id\":\"q.rats\",\"description\":\"Kill the Giant Rat in the tavern cellar, then return to the Innkeeper.\",\"reward\":\"item.iron_helm\",\"status\":\"active\",\"progress\":\"0/1\"}"}
+{"time":"2026-11-30T16:38:54.937290544+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:38:54.937338334+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [{\"quest_id\":\"q.rats\",\"status\":\"active\",\"progress\":\"0/1\"}]"}
+{"time":"2026-11-30T16:38:55.197400809+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:38:55.197445916+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:38:59.053987352+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"MOVE","params":"down"}
+{"time":"2026-11-30T16:38:59.05403147+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.tavern","to":"loc.cellar"}
+{"time":"2026-11-30T16:38:59.054048373+01:00","level":"INFO","msg":"world_item_spawned","item":"item.cheese","room":"loc.cellar"}
+{"time":"2026-11-30T16:38:59.054058946+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.cellar"}
+{"time":"2026-11-30T16:38:59.315657525+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:38:59.31575838+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.cellar\",\"name\":\"Tavern Cellar\",\"description\":\"Barrels, cobwebs and the sound of tiny claws. Something has been chewing on the cheese.\",\"exits\":{\"up\":\"loc.tavern\"}},\"players\":[\"anna\"],\"items\":[\"item.cheese\"],\"item_counts\":{\"item.cheese\":2},\"npcs\":[\"npc.giant_rat\"]}"}
+{"time":"2026-11-30T16:38:59.575343123+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:38:59.575409389+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.cellar\",\"name\":\"Tavern Cellar\",\"description\":\"Barrels, cobwebs and the sound of tiny claws. Something has been chewing on the cheese.\",\"exits\":{\"up\":\"loc.tavern\"}},\"players\":[\"anna\"],\"items\":[\"item.cheese\"],\"item_counts\":{\"item.cheese\":2},\"npcs\":[\"npc.giant_rat\"]}"}
+{"time":"2026-11-30T16:39:06.076248471+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"TALK","params":"npc.giant_rat"}
+{"time":"2026-11-30T16:39:06.076303208+01:00","level":"INFO","msg":"world_npc_talk","player":"anna","npc":"npc.giant_rat"}
+{"time":"2026-11-30T16:39:06.076310303+01:00","level":"INFO","msg":"response","player":"anna","line":"OK Squeak!"}
+{"time":"2026-11-30T16:39:08.053842045+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUEST","params":"npc.giant_rat"}
+{"time":"2026-11-30T16:39:08.053879488+01:00","level":"WARN","msg":"response_error","player":"anna","code":"406","line":"ERR 406 NO_QUEST_AVAILABLE"}
+{"time":"2026-11-30T16:39:09.197042291+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"ATTACK","params":"npc.giant_rat"}
+{"time":"2026-11-30T16:39:09.19709298+01:00","level":"INFO","msg":"world_combat","room":"loc.cellar","event":"anna hits Giant Rat for 10"}
+{"time":"2026-11-30T16:39:09.19710606+01:00","level":"INFO","msg":"world_combat","room":"loc.cellar","event":"The Giant Rat leaps and scratches! anna takes 4 damage"}
+{"time":"2026-11-30T16:39:09.19716603+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"attacker_hp\":96,\"target_hp\":5,\"damage\":10,\"status\":\"combat\"}"}
+{"time":"2026-11-30T16:39:09.457213809+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"STATUS","params":""}
+{"time":"2026-11-30T16:39:09.457268581+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"hp\":96,\"max_hp\":100,\"status\":\"combat\",\"attack\":10,\"defense\":0,\"speed\":10,\"luck\":0,\"equipment\":{},\"target\":\"npc.giant_rat\"}"}
+{"time":"2026-11-30T16:39:15.878112991+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"ATTACK","params":"npc.giant_rat"}
+{"time":"2026-11-30T16:39:15.878154761+01:00","level":"INFO","msg":"world_combat","room":"loc.cellar","event":"The Giant Rat bites at an ankle. anna takes 2 damage"}
+{"time":"2026-11-30T16:39:15.878165761+01:00","level":"INFO","msg":"world_combat","room":"loc.cellar","event":"anna hits Giant Rat for 10"}
+{"time":"2026-11-30T16:39:15.87817411+01:00","level":"INFO","msg":"world_combat","room":"loc.cellar","event":"Giant Rat has been defeated by anna"}
+{"time":"2026-11-30T16:39:15.878200174+01:00","level":"INFO","msg":"quest_progress","player":"anna","quest":"q.rats","progress":"1/1"}
+{"time":"2026-11-30T16:39:15.878220733+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"attacker_hp\":94,\"target_hp\":0,\"damage\":10,\"status\":\"victory\"}"}
+{"time":"2026-11-30T16:39:16.137203513+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:39:16.137261126+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [{\"quest_id\":\"q.rats\",\"status\":\"active\",\"progress\":\"1/1\"}]"}
+{"time":"2026-11-30T16:39:16.397672119+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"STATUS","params":""}
+{"time":"2026-11-30T16:39:16.397742365+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"hp\":94,\"max_hp\":100,\"status\":\"healthy\",\"attack\":10,\"defense\":0,\"speed\":10,\"luck\":0,\"equipment\":{}}"}
+{"time":"2026-11-30T16:39:16.65715822+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:39:16.657215768+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.cellar\",\"name\":\"Tavern Cellar\",\"description\":\"Barrels, cobwebs and the sound of tiny claws. Something has been chewing on the cheese.\",\"exits\":{\"up\":\"loc.tavern\"}},\"players\":[\"anna\"],\"items\":[\"item.cheese\"],\"item_counts\":{\"item.cheese\":2},\"npcs\":[]}"}
+{"time":"2026-11-30T16:39:20.974065541+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"TAKE","params":"item.cheese"}
+{"time":"2026-11-30T16:39:20.974104839+01:00","level":"INFO","msg":"world_item_taken","player":"anna","item":"item.cheese","room":"loc.cellar"}
+{"time":"2026-11-30T16:39:20.974114077+01:00","level":"INFO","msg":"response","player":"anna","line":"OK taken=item.cheese"}
+{"time":"2026-11-30T16:39:21.23523039+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:39:21.235283499+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.cellar\",\"name\":\"Tavern Cellar\",\"description\":\"Barrels, cobwebs and the sound of tiny claws. Something has been chewing on the cheese.\",\"exits\":{\"up\":\"loc.tavern\"}},\"players\":[\"anna\"],\"items\":[\"item.cheese\"],\"item_counts\":{\"item.cheese\":1},\"npcs\":[]}"}
+{"time":"2026-11-30T16:39:21.495365349+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:39:21.495415112+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.cheese\"]"}
+{"time":"2026-11-30T16:39:21.756048641+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:39:21.75610934+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [{\"quest_id\":\"q.rats\",\"status\":\"active\",\"progress\":\"1/1\"}]"}
+{"time":"2026-11-30T16:39:24.213927426+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"TAKE","params":"item.cheese"}
+{"time":"2026-11-30T16:39:24.213973545+01:00","level":"INFO","msg":"world_item_taken","player":"anna","item":"item.cheese","room":"loc.cellar"}
+{"time":"2026-11-30T16:39:24.213982538+01:00","level":"INFO","msg":"response","player":"anna","line":"OK taken=item.cheese"}
+{"time":"2026-11-30T16:39:24.474026396+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:39:24.474110083+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.cellar\",\"name\":\"Tavern Cellar\",\"description\":\"Barrels, cobwebs and the sound of tiny claws. Something has been chewing on the cheese.\",\"exits\":{\"up\":\"loc.tavern\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T16:39:24.733931043+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:39:24.733971994+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.cheese\",\"item.cheese\"]"}
+{"time":"2026-11-30T16:39:25.016695174+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:39:25.016747253+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [{\"quest_id\":\"q.rats\",\"status\":\"active\",\"progress\":\"1/1\"}]"}
+{"time":"2026-11-30T16:39:25.957065052+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"EQUIP","params":"item.cheese"}
+{"time":"2026-11-30T16:39:25.957120278+01:00","level":"WARN","msg":"response_error","player":"anna","code":"408","line":"ERR 408 ITEM_NOT_EQUIPPABLE"}
+{"time":"2026-11-30T16:39:26.218246752+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:39:26.218296531+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.cheese\",\"item.cheese\"]"}
+{"time":"2026-11-30T16:39:27.031168298+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"DROP","params":"item.cheese"}
+{"time":"2026-11-30T16:39:27.031237308+01:00","level":"INFO","msg":"world_item_dropped","player":"anna","item":"item.cheese","room":"loc.cellar"}
+{"time":"2026-11-30T16:39:27.031248747+01:00","level":"INFO","msg":"response","player":"anna","line":"OK dropped=item.cheese"}
+{"time":"2026-11-30T16:39:27.29096733+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:39:27.291050442+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.cellar\",\"name\":\"Tavern Cellar\",\"description\":\"Barrels, cobwebs and the sound of tiny claws. Something has been chewing on the cheese.\",\"exits\":{\"up\":\"loc.tavern\"}},\"players\":[\"anna\"],\"items\":[\"item.cheese\"],\"item_counts\":{\"item.cheese\":1},\"npcs\":[]}"}
+{"time":"2026-11-30T16:39:27.551273807+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:39:27.551316782+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.cheese\"]"}
+{"time":"2026-11-30T16:39:27.810310075+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:39:27.810363915+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [{\"quest_id\":\"q.rats\",\"status\":\"active\",\"progress\":\"1/1\"}]"}
+{"time":"2026-11-30T16:39:28.340870872+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"DROP","params":"item.cheese"}
+{"time":"2026-11-30T16:39:28.340914949+01:00","level":"INFO","msg":"world_item_dropped","player":"anna","item":"item.cheese","room":"loc.cellar"}
+{"time":"2026-11-30T16:39:28.340923961+01:00","level":"INFO","msg":"response","player":"anna","line":"OK dropped=item.cheese"}
+{"time":"2026-11-30T16:39:28.601694488+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:39:28.601767292+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.cellar\",\"name\":\"Tavern Cellar\",\"description\":\"Barrels, cobwebs and the sound of tiny claws. Something has been chewing on the cheese.\",\"exits\":{\"up\":\"loc.tavern\"}},\"players\":[\"anna\"],\"items\":[\"item.cheese\"],\"item_counts\":{\"item.cheese\":2},\"npcs\":[]}"}
+{"time":"2026-11-30T16:39:28.862084202+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:39:28.862122677+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:39:29.12211394+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:39:29.12215527+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [{\"quest_id\":\"q.rats\",\"status\":\"active\",\"progress\":\"1/1\"}]"}
+{"time":"2026-11-30T16:39:41.109556066+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"MOVE","params":"up"}
+{"time":"2026-11-30T16:39:41.109614426+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.cellar","to":"loc.tavern"}
+{"time":"2026-11-30T16:39:41.10963326+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.tavern"}
+{"time":"2026-11-30T16:39:41.371516288+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:39:41.371573869+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.tavern\",\"name\":\"The Prancing Goat\",\"description\":\"A noisy tavern with sticky tables and a roaring fire. Stairs lead down to the cellar, a side door opens north toward the chapel.\",\"exits\":{\"down\":\"loc.cellar\",\"east\":\"loc.square\",\"north\":\"loc.chapel\"}},\"players\":[\"anna\"],\"items\""}
+{"time":"2026-11-30T16:39:45.325745419+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUEST","params":"npc.old_drunk"}
+{"time":"2026-11-30T16:39:45.325780513+01:00","level":"WARN","msg":"response_error","player":"anna","code":"406","line":"ERR 406 NO_QUEST_AVAILABLE"}
+{"time":"2026-11-30T16:39:48.268707783+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUEST","params":"npc.innkeeper"}
+{"time":"2026-11-30T16:39:48.268764842+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"quest_id\":\"q.rats\",\"description\":\"Kill the Giant Rat in the tavern cellar, then return to the Innkeeper.\",\"reward\":\"item.iron_helm\",\"status\":\"completed\"}"}
+{"time":"2026-11-30T16:39:48.530452001+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:39:48.530505903+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [{\"quest_id\":\"q.rats\",\"status\":\"completed\"}]"}
+{"time":"2026-11-30T16:39:48.790605125+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:39:48.790652801+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.iron_helm\"]"}
+{"time":"2026-11-30T16:39:50.695775472+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:39:50.695826995+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [{\"quest_id\":\"q.rats\",\"status\":\"completed\"}]"}
+{"time":"2026-11-30T16:40:12.950189235+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"ABANDON_QUEST","params":"rats"}
+{"time":"2026-11-30T16:40:12.950236767+01:00","level":"INFO","msg":"quest_abandoned","player":"anna","quest":"q.rats"}
+{"time":"2026-11-30T16:40:12.95024373+01:00","level":"INFO","msg":"response","player":"anna","line":"OK"}
+{"time":"2026-11-30T16:40:13.210311084+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:40:13.21035632+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:40:16.837799047+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUEST","params":"npc.innkeeper"}
+{"time":"2026-11-30T16:40:16.837843209+01:00","level":"INFO","msg":"quest_accepted","player":"anna","quest":"q.rats"}
+{"time":"2026-11-30T16:40:16.837859215+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"quest_id\":\"q.rats\",\"description\":\"Kill the Giant Rat in the tavern cellar, then return to the Innkeeper.\",\"reward\":\"item.iron_helm\",\"status\":\"active\",\"progress\":\"0/1\"}"}
+{"time":"2026-11-30T16:40:17.105330632+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:40:17.105375711+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [{\"quest_id\":\"q.rats\",\"status\":\"active\",\"progress\":\"0/1\"}]"}
+{"time":"2026-11-30T16:40:17.366572956+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:40:17.366637812+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.iron_helm\"]"}
+{"time":"2026-11-30T16:40:20.045092772+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:40:20.045141813+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [{\"quest_id\":\"q.rats\",\"status\":\"active\",\"progress\":\"0/1\"}]"}
+{"time":"2026-11-30T16:40:21.076974627+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"QUESTS","params":""}
+{"time":"2026-11-30T16:40:21.077020997+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [{\"quest_id\":\"q.rats\",\"status\":\"active\",\"progress\":\"0/1\"}]"}
+{"time":"2026-11-30T16:40:33.053499098+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"GROUP","params":"CREATE"}
+{"time":"2026-11-30T16:40:33.053539785+01:00","level":"INFO","msg":"response","player":"anna","line":"OK group=35"}
+{"time":"2026-11-30T16:40:33.315098738+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:40:33.315196171+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.tavern\",\"name\":\"The Prancing Goat\",\"description\":\"A noisy tavern with sticky tables and a roaring fire. Stairs lead down to the cellar, a side door opens north toward the chapel.\",\"exits\":{\"down\":\"loc.cellar\",\"east\":\"loc.square\",\"north\":\"loc.chapel\"}},\"players\":[\"anna\"],\"items\""}
+{"time":"2026-11-30T16:40:38.777915978+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"CHAT","params":"GROUP ci"}
+{"time":"2026-11-30T16:40:38.777950784+01:00","level":"INFO","msg":"response","player":"anna","line":"OK"}
+{"time":"2026-11-30T16:40:41.550512502+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"GROUP","params":"LEAVE"}
+{"time":"2026-11-30T16:40:41.550555323+01:00","level":"INFO","msg":"response","player":"anna","line":"OK"}
+{"time":"2026-11-30T16:40:41.8110415+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:40:41.811104164+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.tavern\",\"name\":\"The Prancing Goat\",\"description\":\"A noisy tavern with sticky tables and a roaring fire. Stairs lead down to the cellar, a side door opens north toward the chapel.\",\"exits\":{\"down\":\"loc.cellar\",\"east\":\"loc.square\",\"north\":\"loc.chapel\"}},\"players\":[\"anna\"],\"items\""}
+{"time":"2026-11-30T16:40:44.157984867+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"CHAT","params":"GROUP ci"}
+{"time":"2026-11-30T16:40:44.1580222+01:00","level":"WARN","msg":"response_error","player":"anna","code":"401","line":"ERR 401 NOT_IN_GROUP"}
+{"time":"2026-11-30T16:40:48.438121739+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"GROUP","params":"CREATE"}
+{"time":"2026-11-30T16:40:48.438165464+01:00","level":"INFO","msg":"response","player":"anna","line":"OK group=36"}
+{"time":"2026-11-30T16:40:48.696757066+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:40:48.696814604+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.tavern\",\"name\":\"The Prancing Goat\",\"description\":\"A noisy tavern with sticky tables and a roaring fire. Stairs lead down to the cellar, a side door opens north toward the chapel.\",\"exits\":{\"down\":\"loc.cellar\",\"east\":\"loc.square\",\"north\":\"loc.chapel\"}},\"players\":[\"anna\"],\"items\""}
+{"time":"2026-11-30T16:40:51.973150222+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T16:40:51.973201556+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.tavern","to":"loc.square"}
+{"time":"2026-11-30T16:40:51.973216175+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.square"}
+{"time":"2026-11-30T16:40:52.232943805+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:40:52.233019695+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. The bakery is to the north, the market to the east, the tavern to the west and the village gate to the south.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate"}
+{"time":"2026-11-30T16:40:54.621634535+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T16:40:54.621666626+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.square","to":"loc.bakery"}
+{"time":"2026-11-30T16:40:54.621683563+01:00","level":"INFO","msg":"world_item_spawned","item":"item.bread","room":"loc.bakery"}
+{"time":"2026-11-30T16:40:54.621691757+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.bakery"}
+{"time":"2026-11-30T16:40:54.88128703+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:40:54.881418448+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread. A doorway to the west leads to the chapel, the forge glows to the east.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\",\"west\":\"loc.chapel\"}},\"players\":[\"anna\"],\"items\":[\"item.b"}
+{"time":"2026-11-30T16:40:55.142072119+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T16:40:55.142129984+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread. A doorway to the west leads to the chapel, the forge glows to the east.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\",\"west\":\"loc.chapel\"}},\"players\":[\"anna\"],\"items\":[\"item.b"}
+{"time":"2026-11-30T16:41:06.933987241+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"EQUIP","params":"item.iron_helm"}
+{"time":"2026-11-30T16:41:06.934057757+01:00","level":"INFO","msg":"world_item_equipped","player":"anna","item":"item.iron_helm"}
+{"time":"2026-11-30T16:41:06.934066335+01:00","level":"INFO","msg":"response","player":"anna","line":"OK equipped=item.iron_helm"}
+{"time":"2026-11-30T16:41:07.194510232+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"STATUS","params":""}
+{"time":"2026-11-30T16:41:07.194568293+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"hp\":94,\"max_hp\":100,\"status\":\"healthy\",\"attack\":10,\"defense\":3,\"speed\":10,\"luck\":0,\"equipment\":{\"Helmet\":\"item.iron_helm\"}}"}
+{"time":"2026-11-30T16:41:07.455409514+01:00","level":"INFO","msg":"command","conn_id":1,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T16:41:07.455454189+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
+{"time":"2026-11-30T16:59:41.398273839+01:00","level":"INFO","msg":"server_shutting_down"}
+{"time":"2026-11-30T16:59:41.398448108+01:00","level":"INFO","msg":"client_disconnected","conn_id":1,"addr":"127.0.0.1:60568"}

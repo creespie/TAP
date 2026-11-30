@@ -1,173 +1,1151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>TAP</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAP</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #14161b;
+    --panel: #1d2027;
+    --panel-2: #252932;
+    --line: #333845;
+    --text: #e4e6eb;
+    --muted: #9097a5;
+    --accent: #d9a94e;
+    --good: #6cc28a;
+    --bad: #e2645c;
+    --info: #6ea8e0;
+    --combat: #e09a5c;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  h1, h2, h3 { margin: 0; font-weight: 600; }
+  h2 {
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  button {
+    font: inherit;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 3px 10px;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; border-color: var(--line); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #1a1408; font-weight: 600; }
+  button.danger:hover { border-color: var(--bad); color: var(--bad); }
+  input {
+    font: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 9px;
+    min-width: 0;
+  }
+  input:focus { outline: none; border-color: var(--accent); }
+  .muted { color: var(--muted); }
+  .empty { color: var(--muted); font-style: italic; }
+
+  /* ---------- login ---------- */
+  #login {
+    min-height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+  .login-card {
+    width: 100%;
+    max-width: 360px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .login-card h1 { font-size: 28px; color: var(--accent); }
+  .login-card p.sub { margin: 2px 0 20px; color: var(--muted); }
+  .login-card label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 4px; }
+  .login-card input { width: 100%; }
+  .login-card button { width: 100%; margin-top: 18px; padding: 8px; }
+  #login-msg { min-height: 1.5em; margin: 12px 0 0; font-size: 13px; }
+  #login-msg.error { color: var(--bad); }
+
+  /* ---------- game layout ---------- */
+  #game { height: 100%; display: flex; flex-direction: column; }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+  }
+  header h1 { font-size: 20px; color: var(--accent); }
+  header .info { color: var(--muted); font-size: 13px; }
+  header .info b { color: var(--text); font-weight: 600; }
+  header .spacer { flex: 1; }
+  .grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr) 330px;
+    gap: 12px;
+    padding: 12px;
+  }
+  .column { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .row + .row { margin-top: 6px; }
+  .row .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .count { color: var(--muted); font-size: 12px; }
+
+  /* ---------- character ---------- */
+  .hpbar { height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden; margin: 6px 0 4px; }
+  .hpbar > div { height: 100%; width: 0; background: var(--good); transition: width .3s; }
+  .hpbar.low > div { background: var(--bad); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; text-align: center; }
+  .stats div { background: var(--panel-2); border-radius: 6px; padding: 4px 0; }
+  .stats span { display: block; font-size: 11px; color: var(--muted); }
+  .slot { font-size: 12px; color: var(--muted); width: 74px; flex: none; }
+  #combat {
+    margin-top: 12px;
+    border: 1px solid var(--combat);
+    border-radius: 8px;
+    padding: 10px;
+    background: rgba(224, 154, 92, .08);
+  }
+  #combat h3 { font-size: 14px; color: var(--combat); margin-bottom: 4px; }
+  #combat .row { margin-top: 8px; }
+
+  /* ---------- room ---------- */
+  #room-name { font-size: 22px; }
+  #room-desc { margin: 4px 0 12px; color: #c9ccd3; }
+  .room-section { margin-top: 10px; }
+  .room-section h3 { font-size: 12px; color: var(--muted); font-weight: 500; margin-bottom: 4px; }
+  .exits { display: flex; flex-wrap: wrap; gap: 6px; }
+  .exits button { padding: 5px 12px; }
+  .exits button .dir { font-weight: 600; text-transform: capitalize; }
+  .exits button .dest { color: var(--muted); }
+  .tag { font-size: 12px; background: var(--panel-2); border-radius: 10px; padding: 1px 8px; }
+  .tag.me { color: var(--accent); }
+
+  /* ---------- log ---------- */
+  .log-panel { flex: 1; min-height: 220px; display: flex; flex-direction: column; }
+  .log-head { display: flex; align-items: center; justify-content: space-between; }
+  .log-head label { font-size: 12px; color: var(--muted); cursor: pointer; }
+  #log {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    margin: 0;
+    padding: 8px;
+    background: var(--bg);
+    border-radius: 6px;
+    font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  #log.hide-raw .raw { display: none; }
+  #log div.cmd { color: var(--accent); }
+  #log div.err { color: var(--bad); }
+  #log div.good { color: var(--good); }
+  #log div.combat { color: var(--combat); }
+  #log div.event { color: var(--info); }
+  #log div.raw { color: #6b7180; }
+  #log div.room { color: var(--text); font-weight: 600; margin-top: 6px; }
+  .cmdline { display: flex; gap: 6px; margin-top: 8px; }
+  .cmdline input { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  /* ---------- chat ---------- */
+  .chat-panel { display: flex; flex-direction: column; min-height: 300px; flex: 1; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+  .tabs button { flex: 1; border-radius: 6px 6px 0 0; }
+  .tabs button.active { border-color: var(--accent); color: var(--accent); }
+  .badge { background: var(--bad); color: #fff; border-radius: 8px; font-size: 11px; padding: 0 5px; margin-left: 4px; }
+  #chat-messages {
+    flex: 1;
+    min-height: 120px;
+    overflow-y: auto;
+    background: var(--bg);
+    border-radius: 6px;
+    padding: 8px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  #chat-messages .who { color: var(--accent); font-weight: 600; }
+  #chat-messages .system { color: var(--bad); font-style: italic; }
+  #chat-form { display: flex; gap: 6px; margin-top: 8px; }
+  #chat-form input { flex: 1; }
+
+  /* ---------- quests ---------- */
+  .quest { padding: 8px 0; border-top: 1px solid var(--line); }
+  .quest:first-of-type { border-top: 0; padding-top: 0; }
+  .quest .desc { font-size: 13px; color: #c9ccd3; margin-top: 2px; }
+  .status { font-size: 11px; border-radius: 10px; padding: 1px 8px; }
+  .status.active { background: rgba(110, 168, 224, .18); color: var(--info); }
+  .status.completed { background: rgba(108, 194, 138, .18); color: var(--good); }
+
+  @media (max-width: 1100px) {
+    #game { height: auto; }
+    .grid { grid-template-columns: 1fr; }
+    .column { overflow: visible; }
+  }
+</style>
 </head>
 <body>
-  <h1>TAP</h1>
 
-  <section id="room">
-    <h2 id="room-name">—</h2>
-    <p id="room-desc"></p>
-    <div>Exits: <span id="room-exits"></span></div>
-    <div>Items: <span id="room-items"></span></div>
-    <div>NPCs: <span id="room-npcs"></span></div>
-    <div>Players here: <span id="room-players"></span></div>
-    <div>Players online: <span id="online">?</span></div>
-  </section>
-
-  <pre id="log"></pre>
-
-  <form id="cmdform">
-    <input id="cmd" autocomplete="off" autofocus>
-    <button>Send</button>
+<!-- ================= LOGIN ================= -->
+<section id="login">
+  <form class="login-card" id="login-form" autocomplete="off">
+    <h1>TAP</h1>
+    <p class="sub">The Answer Protocol</p>
+    <label for="login-server">Server (host:port)</label>
+    <input id="login-server" placeholder="localhost:4242">
+    <label for="login-name">Player name</label>
+    <input id="login-name" maxlength="32" autofocus>
+    <button class="primary" id="login-button">Connect</button>
+    <p id="login-msg"></p>
   </form>
+</section>
 
-  <script>
-    const log = document.getElementById("log");
-    const events = new EventSource("/events");
-    const pending = []; // commands sent and still waiting for their OK/ERR
+<!-- ================= GAME ================= -->
+<div id="game" hidden>
+  <header>
+    <h1>TAP</h1>
+    <span class="info">Player <b id="hdr-name"></b></span>
+    <span class="info">Server <b id="hdr-server"></b></span>
+    <span class="info">Online <b id="hdr-online">?</b></span>
+    <span class="spacer"></span>
+    <button class="danger" id="quit-button">Quit</button>
+  </header>
 
-    // ---------- sending ----------
+  <div class="grid">
+    <!-- left column -->
+    <div class="column">
+      <section class="panel">
+        <h2>Character</h2>
+        <div class="row"><span class="name">Health</span><span id="hp-text">–</span></div>
+        <div class="hpbar" id="hp-bar"><div></div></div>
+        <div class="stats">
+          <div><span>ATK</span><b id="st-attack">–</b></div>
+          <div><span>DEF</span><b id="st-defense">–</b></div>
+          <div><span>SPD</span><b id="st-speed">–</b></div>
+          <div><span>LUCK</span><b id="st-luck">–</b></div>
+        </div>
+        <h2>Equipment</h2>
+        <div id="equipment"></div>
+        <div id="combat" hidden>
+          <h3>In combat with <span id="combat-target"></span></h3>
+          <div class="muted" id="combat-info"></div>
+          <div class="row">
+            <button id="btn-attack">Attack</button>
+            <button id="btn-defend">Defend</button>
+            <button id="btn-flee">Flee</button>
+          </div>
+        </div>
+      </section>
 
-    // send sends a command to the game server and remembers it,
-    // so that the next OK/ERR can be matched to it.
-    function send(command) {
-      const name = command.split(" ")[0].toUpperCase(); // "move north" -> "MOVE"
-      pending.push({ name: name, text: command });
-      logLine("> " + command);
-      fetch("/send", { method: "POST", body: command });
+      <section class="panel">
+        <h2>Inventory</h2>
+        <div id="inventory"></div>
+      </section>
+    </div>
+
+    <!-- center column -->
+    <div class="column">
+      <section class="panel">
+        <h2>Location</h2>
+        <h3 id="room-name">–</h3>
+        <p id="room-desc"></p>
+        <div class="room-section">
+          <h3>Exits</h3>
+          <div class="exits" id="room-exits"></div>
+        </div>
+        <div class="room-section">
+          <h3>Items on the ground</h3>
+          <div id="room-items"></div>
+        </div>
+        <div class="room-section">
+          <h3>Characters</h3>
+          <div id="room-npcs"></div>
+        </div>
+        <div class="room-section">
+          <h3>Players here</h3>
+          <div class="row" id="room-players"></div>
+        </div>
+      </section>
+
+      <section class="panel log-panel">
+        <div class="log-head">
+          <h2>Game log</h2>
+          <label><input type="checkbox" id="show-raw"> show protocol lines</label>
+        </div>
+        <div id="log" class="hide-raw"></div>
+        <form class="cmdline" id="cmd-form" autocomplete="off">
+          <input id="cmd" placeholder="Type a command, e.g. LOOK or MOVE north">
+          <button>Send</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- right column -->
+    <div class="column">
+      <section class="panel chat-panel">
+        <h2>Chat</h2>
+        <div class="tabs" id="chat-tabs">
+          <button data-scope="GLOBAL">Global</button>
+          <button data-scope="ROOM">Room</button>
+          <button data-scope="GROUP">Group</button>
+        </div>
+        <div id="chat-messages"></div>
+        <form id="chat-form" autocomplete="off">
+          <input id="chat-input" placeholder="Message">
+          <button>Send</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Group</h2>
+        <div class="row"><span class="name" id="group-status">Not in a group</span>
+          <button id="group-create">Create</button>
+          <button id="group-leave" hidden>Leave</button>
+        </div>
+        <form class="row" id="group-invite-form" hidden autocomplete="off">
+          <input id="group-invite-name" placeholder="Player name" style="flex:1">
+          <button>Invite</button>
+        </form>
+        <div id="group-invites"></div>
+      </section>
+
+      <section class="panel">
+        <div class="row"><h2 class="name" style="margin:0">Quests</h2><button id="quests-refresh">Refresh</button></div>
+        <div id="quests" style="margin-top:8px"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+// ====================================================================
+// Small helpers
+// ====================================================================
+
+const $ = (id) => document.getElementById(id);
+
+// el("button", "text", "class") creates an element. Text is always set with
+// textContent, never innerHTML, so nothing the server sends can become HTML.
+function el(tag, text, className) {
+  const e = document.createElement(tag);
+  if (text !== undefined && text !== null) { e.textContent = text; }
+  if (className) { e.className = className; }
+  return e;
+}
+
+function button(label, command, quiet) {
+  const b = el("button", label);
+  b.type = "button";
+  b.onclick = () => send(command, quiet);
+  return b;
+}
+
+// "item.leather_cap" -> "leather cap". Ids are still used in commands; this
+// is only what the player reads.
+function pretty(id) {
+  const dot = id.indexOf(".");
+  const short = dot >= 0 ? id.slice(dot + 1) : id;
+  return short.replace(/_/g, " ");
+}
+
+function countDuplicates(list) {
+  const counts = {};
+  for (const x of list) { counts[x] = (counts[x] || 0) + 1; }
+  return counts;
+}
+
+function parseJSON(line) {
+  const space = line.indexOf(" ");
+  if (space < 0) { return null; }
+  try { return JSON.parse(line.slice(space + 1)); } catch (err) { return null; }
+}
+
+// value after "key=" in lines like "OK taken=item.herbs"
+function valueOf(line, key) {
+  const m = line.match(new RegExp("\\b" + key + "=(\\S+)"));
+  return m ? m[1] : null;
+}
+
+function load(key) {
+  try { return localStorage.getItem(key); } catch (err) { return null; }
+}
+function store(key, value) {
+  try { localStorage.setItem(key, value); } catch (err) { /* not available */ }
+}
+
+// ====================================================================
+// State
+// ====================================================================
+
+const state = {
+  events: null,        // EventSource of the current session
+  session: null,       // session id given by the bridge
+  server: "",          // server address of the current session
+  helloSeen: false,    // greeting line received
+  wantName: "",        // name to send with CONNECT
+  name: "",            // logged in as
+  loggedIn: false,
+  roomId: null,
+  roomNames: {},       // room id -> name, filled as rooms are visited
+  maxHp: 0,
+  status: null,        // last STATUS reply
+  group: null,         // group id, or null
+  invites: [],         // group ids we were invited to
+  quests: [],          // last QUESTS reply
+  questInfo: {},       // quest id -> {description, reward} from QUEST replies
+  notEquippable: {},   // item ids the server refused to equip
+  chat: { GLOBAL: [], ROOM: [], GROUP: [] },
+  unread: { GLOBAL: 0, ROOM: 0, GROUP: 0 },
+  chatTab: "GLOBAL",
+};
+
+// ====================================================================
+// Sending commands
+//
+// The server allows 5 commands per second, and the answers (OK/ERR) come
+// back in the same order as the commands. So commands go through a queue:
+// one at a time, at least SEND_INTERVAL ms apart. When a command is really
+// sent it is added to `pending`; every OK/ERR line takes the first one.
+// ====================================================================
+
+const SEND_INTERVAL = 260; // ms: at most 4 commands per second
+let queue = [];
+let pending = [];
+let pumping = false;
+
+// send queues a command. A quiet command is not shown in the log.
+function send(text, quiet) {
+  text = text.trim();
+  if (!state.session || text === "") { return; }
+  queue.push({ name: text.split(/\s+/)[0].toUpperCase(), text: text, quiet: !!quiet });
+  pump();
+}
+
+// refresh queues automatic, quiet commands (LOOK, STATUS, ...), skipping
+// those already waiting in the queue.
+function refresh(...commands) {
+  for (const c of commands) {
+    if (!queue.some((q) => q.text === c)) { send(c, true); }
+  }
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function pump() {
+  if (pumping) { return; }
+  pumping = true;
+  while (queue.length > 0 && state.session) {
+    const cmd = queue.shift();
+    const session = state.session;
+    pending.push(cmd);
+    if (!cmd.quiet) { logLine("> " + cmd.text, "cmd"); }
+    const started = Date.now();
+    let ok = false;
+    try {
+      const res = await fetch("/send?session=" + encodeURIComponent(session), { method: "POST", body: cmd.text });
+      ok = res.ok;
+    } catch (err) { ok = false; }
+    if (!ok) {
+      // the command never reached the server: no answer will come for it
+      const i = pending.indexOf(cmd);
+      if (i >= 0) { pending.splice(i, 1); }
+      if (session === state.session) { logLine("could not send: " + cmd.text, "err"); }
     }
+    const wait = SEND_INTERVAL - (Date.now() - started);
+    if (wait > 0) { await sleep(wait); }
+  }
+  pumping = false;
+}
 
-    document.getElementById("cmdform").onsubmit = (e) => {
-      e.preventDefault(); // a form would reload the page: we do not want that
-      const input = document.getElementById("cmd");
-      if (input.value.trim() !== "") {
-        send(input.value);
-      }
-      input.value = "";
-    };
+// LOOK after a short quiet time: many events in a row give one LOOK
+let lookTimer = null;
+function scheduleLook() {
+  clearTimeout(lookTimer);
+  lookTimer = setTimeout(() => refresh("LOOK"), 400);
+}
 
-    // button returns a button that sends command when clicked.
-    function button(label, command) {
-      const b = document.createElement("button");
-      b.textContent = label;
-      b.onclick = () => send(command);
-      return b;
+// ====================================================================
+// Connection
+// ====================================================================
+
+function openConnection(server) {
+  closeConnection();
+  state.server = server;
+  setLoginMessage("Connecting to " + server + "…");
+  const events = new EventSource("/events?server=" + encodeURIComponent(server));
+  state.events = events;
+
+  events.addEventListener("session", (e) => {
+    if (events === state.events) { state.session = e.data; }
+  });
+  events.addEventListener("failure", (e) => {
+    if (events !== state.events) { return; }
+    closeConnection();
+    setLoginMessage(e.data, true);
+  });
+  events.onmessage = (e) => {
+    if (events === state.events) { onLine(e.data); }
+  };
+  events.onerror = () => {
+    if (events !== state.events) { return; }
+    const wasPlaying = state.loggedIn;
+    closeConnection();
+    setLoginMessage(wasPlaying ? "Connection to the server was lost." : "Cannot connect. Is the GUI program running?", true);
+  };
+}
+
+// closeConnection forgets everything about the current session and shows
+// the login screen.
+function closeConnection() {
+  if (state.events) { state.events.close(); }
+  state.events = null;
+  state.session = null;
+  state.helloSeen = false;
+  state.loggedIn = false;
+  queue = [];
+  pending = [];
+  clearTimeout(lookTimer);
+  showGame(false);
+}
+
+function showGame(yes) {
+  $("game").hidden = !yes;
+  $("login").hidden = yes;
+  if (!yes) { $("login-name").focus(); }
+}
+
+function setLoginMessage(text, isError) {
+  const p = $("login-msg");
+  p.textContent = text;
+  p.className = isError ? "error" : "";
+}
+
+// a fresh game screen for a new login
+function resetGame() {
+  state.roomId = null;
+  state.roomNames = {};
+  state.maxHp = 0;
+  state.status = null;
+  state.group = null;
+  state.invites = [];
+  state.quests = [];
+  state.questInfo = {};
+  state.notEquippable = {};
+  state.chat = { GLOBAL: [], ROOM: [], GROUP: [] };
+  state.unread = { GLOBAL: 0, ROOM: 0, GROUP: 0 };
+  $("log").replaceChildren();
+  $("hdr-online").textContent = "?";
+  renderRoom(null);
+  renderStatus(null);
+  renderInventory([]);
+  renderGroup();
+  renderQuests();
+  renderChat();
+}
+
+// ====================================================================
+// Incoming lines
+// ====================================================================
+
+function onLine(line) {
+  logLine(line, "raw");
+  if (!state.helloSeen) {          // the first line is the greeting
+    state.helloSeen = true;
+    if (state.wantName) { send("CONNECT " + state.wantName); }
+    return;
+  }
+  if (line.startsWith("EVT ")) {
+    handleEvent(line);
+  } else if (/^(OK|ERR)( |$)/.test(line) || /^\d{3} /.test(line)) {
+    // "404 X" without ERR is also an error answer (some servers send it)
+    handleResponse(pending.shift(), line);
+  } else {
+    handleOther(line);
+  }
+}
+
+// ---------- answers to our commands ----------
+
+function handleResponse(cmd, line) {
+  const ok = line === "OK" || line.startsWith("OK ");
+  if (!cmd) { logLine(line, ok ? "" : "err"); return; }
+
+  if (cmd.name === "CONNECT") {
+    if (ok) {
+      state.name = state.wantName;
+      state.loggedIn = true;
+      resetGame();
+      $("hdr-name").textContent = state.name;
+      $("hdr-server").textContent = state.server;
+      showGame(true);
+      setLoginMessage("");
+      logLine("Welcome, " + state.name + "!", "good");
+      refresh("LOOK", "STATUS", "INVENTORY", "QUESTS");
+      $("cmd").focus();
+    } else {
+      const reason = line.includes("NAME_IN_USE") ? "This name is already in use." : "Login refused: " + line;
+      setLoginMessage(reason, true);
     }
+    return;
+  }
 
-    // ---------- receiving ----------
+  if (!ok) {
+    handleError(cmd, line);
+    return;
+  }
 
-    events.onmessage = (e) => {
-      const line = e.data;
-      if (line.startsWith("EVT ")) {
-        handleEvent(line);
-      } else if (line.startsWith("OK hello")) {
-        logLine(line); // the greeting answers no command
-      } else if (line.startsWith("OK") || line.startsWith("ERR")) {
-        const cmd = pending.shift(); // the oldest command still waiting
-        handleResponse(cmd, line);
-      } else {
-        logLine(line); // unknown line: just show it
-      }
-    };
-
-    function logLine(text) {
-      log.textContent += text + "\n";
+  switch (cmd.name) {
+    case "LOOK": {
+      const moved = renderRoom(parseJSON(line));
+      if (!cmd.quiet || moved) { logRoom(); }
+      break;
     }
-
-    function handleEvent(line) {
-      logLine(line);
-      if (line.startsWith("EVT STATS players=")) {
-        document.getElementById("online").textContent = line.slice("EVT STATS players=".length);
-      } else if (line.startsWith("EVT ROOM PRESENCE ") ||
-                 line.startsWith("EVT ROOM ITEM ") ||
-                 line.startsWith("EVT ROOM NPC ")) {
-        scheduleLook(); // something changed in the room: refresh it
-      }
+    case "MOVE":
+      refresh("LOOK");
+      break;
+    case "STATUS":
+      renderStatus(parseJSON(line));
+      break;
+    case "INVENTORY":
+      renderInventory(parseJSON(line) || []);
+      break;
+    case "QUESTS":
+      state.quests = parseJSON(line) || [];
+      renderQuests();
+      break;
+    case "TAKE":
+      logLine("You take the " + pretty(valueOf(line, "taken") || cmd.text.slice(5)) + ".", "good");
+      refresh("LOOK", "INVENTORY", "QUESTS");
+      break;
+    case "DROP":
+      logLine("You drop the " + pretty(valueOf(line, "dropped") || cmd.text.slice(5)) + ".");
+      refresh("LOOK", "INVENTORY", "QUESTS");
+      break;
+    case "EQUIP":
+      logLine("You equip the " + pretty(valueOf(line, "equipped") || cmd.text.slice(6)) + ".", "good");
+      refresh("STATUS", "INVENTORY");
+      break;
+    case "UNEQUIP":
+      logLine("You unequip the " + pretty(valueOf(line, "unequipped") || cmd.text.slice(8)) + ".");
+      refresh("STATUS", "INVENTORY");
+      break;
+    case "TALK":
+      logLine(pretty(cmd.text.slice(5)) + ": " + line.slice(3), "event");
+      break;
+    case "QUEST":
+      handleQuestAnswer(parseJSON(line));
+      refresh("QUESTS", "INVENTORY");
+      break;
+    case "ABANDON_QUEST":
+      logLine("Quest abandoned.");
+      refresh("QUESTS");
+      break;
+    case "ATTACK":
+    case "DEFEND":
+    case "FLEE":
+      handleCombatAnswer(parseJSON(line));
+      break;
+    case "WHO": {
+      const n = valueOf(line, "players");
+      if (n !== null) { $("hdr-online").textContent = n; }
+      logLine("Players online: " + (n !== null ? n : line.slice(3)));
+      break;
     }
+    case "GROUP":
+      handleGroupAnswer(cmd, line);
+      break;
+    case "CHAT":
+      break; // our message comes back as an EVT ... CHAT event
+    case "QUIT":
+      closeConnection();
+      setLoginMessage("You left the game.");
+      break;
+    default:
+      if (!cmd.quiet) { logLine(line); }
+  }
+}
 
-    // scheduleLook sends one LOOK after half a second of quiet. Many events in a
-    // row (a fight, several players arriving) produce a single LOOK, so the
-    // server's command rate limit is never hit.
-    let lookTimer = null;
-    function scheduleLook() {
-      clearTimeout(lookTimer);
-      lookTimer = setTimeout(() => send("LOOK"), 500);
+function handleError(cmd, line) {
+  logLine(line, "err");
+  if (cmd.name === "EQUIP" && /\b408\b/.test(line)) {
+    state.notEquippable[cmd.text.slice(6).trim()] = true;
+    refresh("INVENTORY");
+  }
+  if (cmd.name === "CHAT") {
+    const scope = (cmd.text.split(/\s+/)[1] || "").toUpperCase();
+    if (state.chat[scope]) {
+      state.chat[scope].push({ system: line });
+      renderChat();
     }
+  }
+  if (cmd.name === "ATTACK" || cmd.name === "DEFEND" || cmd.name === "FLEE") {
+    refresh("STATUS");
+  }
+}
 
-    function handleResponse(cmd, line) {
-      logLine(line);
-      if (!cmd || !line.startsWith("OK")) {
-        return; // errors: for now it is enough to show them
-      }
-      switch (cmd.name) {
-        case "CONNECT":
-        case "MOVE":
-        case "TAKE":
-        case "DROP":
-          send("LOOK"); // the room changed: ask what it looks like now
-          break;
-        case "LOOK":
-          renderRoom(parseJSON(line));
-          break;
-      }
+function handleQuestAnswer(q) {
+  if (!q || !q.quest_id) { return; }
+  state.questInfo[q.quest_id] = { description: q.description, reward: q.reward };
+  if (q.status === "completed") {
+    logLine("Quest completed: " + pretty(q.quest_id) + (q.reward ? " — reward: " + pretty(q.reward) : ""), "good");
+  } else {
+    logLine("Quest " + pretty(q.quest_id) + (q.progress ? " (" + q.progress + ")" : "") + ": " + q.description, "event");
+  }
+}
+
+function handleCombatAnswer(r) {
+  if (!r) { refresh("STATUS"); return; }
+  if (state.status) {
+    state.status.hp = r.attacker_hp;
+    renderHp();
+  }
+  $("combat-info").textContent = "Enemy HP: " + r.target_hp + " · last damage dealt: " + r.damage;
+  switch (r.status) {
+    case "victory":
+      logLine("Victory!", "good");
+      refresh("STATUS", "QUESTS");
+      break;
+    case "defeated":
+      logLine("You have been defeated…", "err");
+      refresh("STATUS", "LOOK", "INVENTORY");
+      break;
+    case "fled":
+      logLine("You escaped.");
+      refresh("STATUS");
+      break;
+    default:
+      refresh("STATUS");
+  }
+}
+
+function handleGroupAnswer(cmd, line) {
+  const sub = (cmd.text.split(/\s+/)[1] || "").toUpperCase();
+  const id = valueOf(line, "group");
+  if ((sub === "CREATE" || sub === "JOIN") && id !== null) {
+    state.group = id;
+    state.invites = state.invites.filter((g) => g !== id);
+    logLine("You are now in group " + id + ".", "good");
+  } else if (sub === "LEAVE") {
+    state.group = null;
+    logLine("You left the group.");
+  } else if (sub === "INVITE") {
+    logLine("Invite sent to " + (cmd.text.split(/\s+/)[2] || "") + ".");
+  }
+  renderGroup();
+  refresh("LOOK"); // the "invite" buttons next to players depend on the group
+}
+
+// ---------- events ----------
+
+function handleEvent(line) {
+  const p = line.split(" ");
+  const rest = (n) => p.slice(n).join(" ");
+
+  // EVT <GLOBAL|ROOM|GROUP> CHAT <name> <message>
+  const chat = line.match(/^EVT (GLOBAL|ROOM|GROUP) CHAT (\S+) (.*)$/);
+  if (chat) {
+    addChat(chat[1], chat[2], chat[3]);
+    return;
+  }
+  if (p[1] === "STATS") {
+    const n = valueOf(line, "players");
+    if (n !== null) { $("hdr-online").textContent = n; }
+    return;
+  }
+  if (p[1] === "ROOM" && p[2] === "COMBAT") {
+    logLine(rest(3), "combat");
+    return;
+  }
+  if (p[1] === "ROOM" && p[2] === "PRESENCE") {
+    if (p[4] !== state.name) {
+      logLine(p[4] + (p[3] === "ENTER" ? " arrives." : " leaves."), "event");
     }
+    scheduleLook();
+    return;
+  }
+  if (p[1] === "ROOM" && p[2] === "ITEM") {
+    if (p[3] === "SPAWN") { logLine("A " + pretty(p[4] || "") + " appears.", "event"); }
+    else if (p[3] === "DROP") { logLine(p[4] + " dropped the " + pretty(p[5] || "") + ".", "event"); }
+    else { logLine(line, "event"); }
+    scheduleLook();
+    return;
+  }
+  if (p[1] === "ROOM" && p[2] === "NPC") {
+    if (p[3] === "DEATH") { logLine(pretty(p[4] || "") + " dies.", "event"); }
+    else if (p[3] === "SPAWN") { logLine(pretty(p[4] || "") + " appears.", "event"); }
+    else { logLine(line, "event"); }
+    scheduleLook();
+    return;
+  }
+  if (p[1] === "QUEST" && p[2] === "PROGRESS") {
+    logLine("Quest " + pretty(p[3] || "") + ": " + (p[4] || ""), "good");
+    refresh("QUESTS");
+    return;
+  }
+  if (p[1] === "GROUP" && p[2] === "INVITE") {
+    addInvite(p[p.length - 1]);
+    return;
+  }
+  logLine(line, "event");
+}
 
-    // parseJSON reads the JSON after "OK ", or returns null if it is not valid JSON.
-    function parseJSON(line) {
-      try {
-        return JSON.parse(line.slice(3));
-      } catch (err) {
-        return null;
-      }
+// lines that are neither answers nor events
+function handleOther(line) {
+  const invite = line.match(/invited to group (\S+)/i);
+  if (invite) {
+    addInvite(invite[1]);
+    return;
+  }
+  logLine(line, "event");
+}
+
+function addInvite(groupId) {
+  if (!state.invites.includes(groupId)) { state.invites.push(groupId); }
+  logLine("You have been invited to group " + groupId + ".", "good");
+  renderGroup();
+}
+
+// ====================================================================
+// Rendering
+// ====================================================================
+
+function logLine(text, className) {
+  const log = $("log");
+  const atBottom = log.scrollTop + log.clientHeight >= log.scrollHeight - 30;
+  log.append(el("div", text, className));
+  while (log.childElementCount > 1000) { log.firstChild.remove(); }
+  if (atBottom) { log.scrollTop = log.scrollHeight; }
+}
+
+function logRoom() {
+  logLine($("room-name").textContent, "room");
+  logLine($("room-desc").textContent);
+}
+
+// renderRoom shows a LOOK reply and returns true if the room changed.
+function renderRoom(data) {
+  const exits = $("room-exits");
+  const items = $("room-items");
+  const npcs = $("room-npcs");
+  const players = $("room-players");
+  exits.replaceChildren();
+  items.replaceChildren();
+  npcs.replaceChildren();
+  players.replaceChildren();
+
+  if (!data || !data.room) {
+    $("room-name").textContent = "–";
+    $("room-desc").textContent = "";
+    return false;
+  }
+  const room = data.room;
+  const moved = room.id !== state.roomId;
+  state.roomId = room.id;
+  state.roomNames[room.id] = room.name;
+  $("room-name").textContent = room.name;
+  $("room-desc").textContent = room.description;
+
+  // exits: "North → Bakery" (room name if visited, otherwise its id)
+  const exitMap = room.exits || {};
+  for (const dir of Object.keys(exitMap).sort()) {
+    const dest = exitMap[dir];
+    const b = button("", "MOVE " + dir);
+    b.append(el("span", dir, "dir"), el("span", " → " + (state.roomNames[dest] || pretty(dest)), "dest"));
+    b.title = dest;
+    exits.append(b);
+  }
+  if (exits.childElementCount === 0) { exits.append(el("span", "none", "empty")); }
+
+  const counts = data.item_counts || countDuplicates(data.items || []);
+  for (const id of Object.keys(counts).sort()) {
+    const row = el("div", null, "row");
+    row.append(el("span", pretty(id), "name"), el("span", "×" + counts[id], "count"), button("Take", "TAKE " + id));
+    row.title = id;
+    items.append(row);
+  }
+  if (items.childElementCount === 0) { items.append(el("div", "nothing here", "empty")); }
+
+  for (const id of data.npcs || []) {
+    const row = el("div", null, "row");
+    row.append(el("span", pretty(id), "name"),
+      button("Talk", "TALK " + id), button("Quest", "QUEST " + id), button("Attack", "ATTACK " + id));
+    row.title = id;
+    npcs.append(row);
+  }
+  if (npcs.childElementCount === 0) { npcs.append(el("div", "nobody", "empty")); }
+
+  for (const name of data.players || []) {
+    const me = name === state.name;
+    players.append(el("span", me ? name + " (you)" : name, me ? "tag me" : "tag"));
+    if (!me && state.group !== null) {
+      players.append(button("invite", "GROUP INVITE " + name));
     }
+  }
+  if (players.childElementCount === 0) { players.append(el("span", "nobody", "empty")); }
 
-    // ---------- room panel ----------
+  if (moved && state.chat.ROOM.length > 0) {
+    state.chat.ROOM.push({ system: "— you are now in " + room.name + " —" });
+    renderChat();
+  }
+  return moved;
+}
 
-    function renderRoom(data) {
-      if (!data || !data.room) {
-        return;
-      }
-      document.getElementById("room-name").textContent = data.room.name;
-      document.getElementById("room-desc").textContent = data.room.description;
+function renderHp() {
+  const s = state.status;
+  if (!s) {
+    $("hp-text").textContent = "–";
+    $("hp-bar").firstElementChild.style.width = "0";
+    return;
+  }
+  const max = s.max_hp || state.maxHp || s.hp || 1;
+  const pct = Math.max(0, Math.min(100, Math.round(100 * s.hp / max)));
+  $("hp-text").textContent = s.hp + " / " + max;
+  $("hp-bar").firstElementChild.style.width = pct + "%";
+  $("hp-bar").classList.toggle("low", pct <= 30);
+}
 
-      // exits: one button per direction
-      const exits = document.getElementById("room-exits");
-      exits.replaceChildren();
-      for (const dir of Object.keys(data.room.exits)) {
-        exits.append(button(dir + " → " + data.room.exits[dir], "MOVE " + dir), " ");
-      }
+const SLOTS = ["Weapon", "Helmet", "Chestplate", "Boots", "Ring"];
 
-      // items: one entry per type, with how many there are
-      const counts = data.item_counts || countDuplicates(data.items);
-      const items = document.getElementById("room-items");
-      items.replaceChildren();
-      for (const id of Object.keys(counts)) {
-        items.append(id + " ×" + counts[id] + " ", button("take", "TAKE " + id), " ");
-      }
+function renderStatus(s) {
+  state.status = s;
+  if (s && s.max_hp) { state.maxHp = s.max_hp; }
+  renderHp();
+  for (const k of ["attack", "defense", "speed", "luck"]) {
+    $("st-" + k).textContent = s && s[k] !== undefined ? s[k] : "–";
+  }
 
-      // npcs: talk, quest, attack
-      const npcs = document.getElementById("room-npcs");
-      npcs.replaceChildren();
-      for (const id of data.npcs) {
-        npcs.append(id + " ", button("talk", "TALK " + id), button("quest", "QUEST " + id),
-          button("attack", "ATTACK " + id), " ");
-      }
-
-      document.getElementById("room-players").textContent =
-        data.players.length + " (" + data.players.join(", ") + ")";
+  const eq = $("equipment");
+  eq.replaceChildren();
+  const equipment = (s && s.equipment) || {};
+  const slots = SLOTS.concat(Object.keys(equipment).filter((k) => !SLOTS.includes(k)));
+  for (const slot of slots) {
+    const row = el("div", null, "row");
+    row.append(el("span", slot, "slot"));
+    const id = equipment[slot];
+    if (id) {
+      row.append(el("span", pretty(id), "name"), button("Unequip", "UNEQUIP " + id));
+      row.title = id;
+    } else {
+      row.append(el("span", "—", "name empty"));
     }
+    eq.append(row);
+  }
 
-    // countDuplicates turns ["a","a","b"] into {a: 2, b: 1}.
-    function countDuplicates(list) {
-      const counts = {};
-      for (const x of list) {
-        counts[x] = (counts[x] || 0) + 1;
-      }
-      return counts;
+  const fighting = !!(s && s.status === "combat");
+  $("combat").hidden = !fighting;
+  if (fighting) {
+    const target = s.target || "";
+    $("combat-target").textContent = target ? pretty(target) : "an enemy";
+    $("btn-attack").onclick = () => send(target ? "ATTACK " + target : "ATTACK");
+  } else {
+    $("combat-info").textContent = "";
+  }
+}
+
+function renderInventory(list) {
+  const inv = $("inventory");
+  inv.replaceChildren();
+  const counts = Array.isArray(list) ? countDuplicates(list) : {};
+  for (const id of Object.keys(counts).sort()) {
+    const row = el("div", null, "row");
+    row.title = id;
+    row.append(el("span", pretty(id), "name"), el("span", "×" + counts[id], "count"));
+    if (!state.notEquippable[id]) { row.append(button("Equip", "EQUIP " + id)); }
+    row.append(button("Drop", "DROP " + id));
+    inv.append(row);
+  }
+  if (inv.childElementCount === 0) { inv.append(el("div", "empty", "empty")); }
+}
+
+function renderQuests() {
+  const box = $("quests");
+  box.replaceChildren();
+  const list = Array.isArray(state.quests) ? state.quests.slice() : [];
+  list.sort((a, b) => (a.status === b.status ? String(a.quest_id).localeCompare(String(b.quest_id)) : a.status === "active" ? -1 : 1));
+  for (const q of list) {
+    const div = el("div", null, "quest");
+    const head = el("div", null, "row");
+    head.append(el("b", pretty(q.quest_id), "name"), el("span", q.status, "status " + q.status));
+    if (q.progress) { head.append(el("span", q.progress, "count")); }
+    if (q.status === "active") { head.append(button("Abandon", "ABANDON_QUEST " + q.quest_id)); }
+    div.append(head);
+    const info = state.questInfo[q.quest_id];
+    if (info) {
+      div.append(el("div", info.description + (info.reward ? " — reward: " + pretty(info.reward) : ""), "desc"));
     }
-  </script>
+    box.append(div);
+  }
+  if (box.childElementCount === 0) {
+    box.append(el("div", "No quests yet. Use “Quest” on a character.", "empty"));
+  }
+}
+
+function renderGroup() {
+  const inGroup = state.group !== null;
+  $("group-status").textContent = inGroup ? "Group " + state.group : "Not in a group";
+  $("group-create").hidden = inGroup;
+  $("group-leave").hidden = !inGroup;
+  $("group-invite-form").hidden = !inGroup;
+  const box = $("group-invites");
+  box.replaceChildren();
+  for (const id of state.invites) {
+    const row = el("div", null, "row");
+    row.append(el("span", "Invite to group " + id, "name"), button("Join", "GROUP JOIN " + id));
+    box.append(row);
+  }
+}
+
+function addChat(scope, who, message) {
+  state.chat[scope].push({ who: who, message: message });
+  if (state.chat[scope].length > 300) { state.chat[scope].shift(); }
+  if (scope !== state.chatTab) { state.unread[scope]++; }
+  renderChat();
+}
+
+function renderChat() {
+  for (const b of $("chat-tabs").children) {
+    const scope = b.dataset.scope;
+    b.className = scope === state.chatTab ? "active" : "";
+    b.replaceChildren(scope.charAt(0) + scope.slice(1).toLowerCase());
+    if (state.unread[scope] > 0) { b.append(el("span", String(state.unread[scope]), "badge")); }
+  }
+  const box = $("chat-messages");
+  box.replaceChildren();
+  for (const m of state.chat[state.chatTab]) {
+    const div = el("div");
+    if (m.system) {
+      div.append(el("span", m.system, "system"));
+    } else {
+      div.append(el("span", m.who, "who"), ": " + m.message);
+    }
+    box.append(div);
+  }
+  if (box.childElementCount === 0) { box.append(el("div", "No messages.", "empty")); }
+  box.scrollTop = box.scrollHeight;
+}
+
+// ====================================================================
+// User input
+// ====================================================================
+
+$("login-form").onsubmit = (e) => {
+  e.preventDefault();
+  const server = $("login-server").value.trim() || $("login-server").placeholder;
+  const name = $("login-name").value.trim();
+  if (name === "") { setLoginMessage("Enter a player name.", true); return; }
+  if (/\s/.test(name)) { setLoginMessage("The name cannot contain spaces.", true); return; }
+  store("tap.server", server);
+  store("tap.name", name);
+  state.wantName = name;
+  if (state.events && state.helloSeen && server === state.server) {
+    send("CONNECT " + name);   // already connected: just try the new name
+  } else {
+    openConnection(server);
+  }
+};
+
+// command line, with history (arrow up / down)
+const cmdHistory = [];
+let historyPos = 0;
+$("cmd-form").onsubmit = (e) => {
+  e.preventDefault();
+  const input = $("cmd");
+  const text = input.value.trim();
+  if (text !== "") {
+    send(text);
+    if (cmdHistory[cmdHistory.length - 1] !== text) { cmdHistory.push(text); }
+  }
+  historyPos = cmdHistory.length;
+  input.value = "";
+};
+$("cmd").onkeydown = (e) => {
+  if (e.key === "ArrowUp" && historyPos > 0) {
+    historyPos--;
+  } else if (e.key === "ArrowDown" && historyPos < cmdHistory.length) {
+    historyPos++;
+  } else {
+    return;
+  }
+  e.preventDefault();
+  $("cmd").value = cmdHistory[historyPos] || "";
+};
+
+$("show-raw").onchange = (e) => { $("log").classList.toggle("hide-raw", !e.target.checked); };
+$("quit-button").onclick = () => send("QUIT");
+$("btn-defend").onclick = () => send("DEFEND");
+$("btn-flee").onclick = () => send("FLEE");
+$("quests-refresh").onclick = () => send("QUESTS");
+$("group-create").onclick = () => send("GROUP CREATE");
+$("group-leave").onclick = () => send("GROUP LEAVE");
+$("group-invite-form").onsubmit = (e) => {
+  e.preventDefault();
+  const name = $("group-invite-name").value.trim();
+  if (name !== "" && !/\s/.test(name)) { send("GROUP INVITE " + name); }
+  $("group-invite-name").value = "";
+};
+
+for (const b of $("chat-tabs").children) {
+  b.onclick = () => {
+    state.chatTab = b.dataset.scope;
+    state.unread[state.chatTab] = 0;
+    renderChat();
+    $("chat-input").focus();
+  };
+}
+$("chat-form").onsubmit = (e) => {
+  e.preventDefault();
+  const input = $("chat-input");
+  const text = input.value.trim();
+  if (text !== "") { send("CHAT " + state.chatTab + " " + text, true); }
+  input.value = "";
+};
+
+// ====================================================================
+// Start
+// ====================================================================
+
+$("login-name").value = load("tap.name") || "";
+const savedServer = load("tap.server");
+if (savedServer) { $("login-server").value = savedServer; }
+fetch("/config")
+  .then((r) => r.text())
+  .then((addr) => {
+    if (addr) { $("login-server").placeholder = addr; }
+    if (!savedServer) { $("login-server").value = addr; }
+  })
+  .catch(() => {});
+resetGame();
+showGame(false);
+</script>
 </body>
 </html>

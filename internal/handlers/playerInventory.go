@@ -7,6 +7,7 @@ import (
 	"sort"
 	"tap/internal/log"
 	"tap/internal/world"
+	"strconv"
 )
 
 func HandleInventory(w *world.World, player *world.Player) {
@@ -71,4 +72,27 @@ func HandleUnequip(w *world.World, player *world.Player, arg string) {
 	player.Inventory[item.ItemNumber] = item
 	logger.World("item_unequipped", "player", player.Name, "item", item.Id)
 	Send(player, "OK unequipped="+item.Id)
+}
+
+func HandleUse(w *world.World, player *world.Player, itemId string) {
+	item := FindItem(player.Inventory, itemId)
+	if item == nil {
+		Send(player, "ERR 404 ITEM_NOT_FOUND")
+		return
+	}
+	if item.Category != world.Consumable {
+		Send(player, "ERR 411 ITEM_NOT_CONSUMABLE")
+		return
+	}
+	if player.Stats.Health == player.Stats.MaxHealth {
+		Send(player, "ERR 412 HEALTH_ALREADY_AT_MAX")
+		return
+	}
+	delete(player.Inventory, item.ItemNumber)
+	player.Stats.Health += item.Stat
+	if player.Stats.Health > player.Stats.MaxHealth {
+		player.Stats.Health = player.Stats.MaxHealth
+	}
+	logger.World("item_consumed", "player", player.Name, "item", item.Id)
+	Send(player, "OK hp="+strconv.Itoa(player.Stats.Health))
 }

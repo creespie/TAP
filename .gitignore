@@ -7,8 +7,12 @@
 *.dll
 *.so
 *.dylib
-server
-main
+# binari nella cartella principale (con "/" davanti: senza, "server"
+# ignorerebbe anche la cartella cmd/server, e "gui" la cartella cmd/gui)
+/server
+/client
+/gui
+/main
 server.log
 # Test binary, built with `go test -c`
 *.test

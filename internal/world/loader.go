@@ -57,13 +57,14 @@ type fileAction struct {
 }
 
 type fileQst struct {
-	Name        string `json:"name"`
-	Description string `json:"description"`
-	Type        string `json:"type"`   // "fetch" or "kill"
-	Target      string `json:"target"` // item id (fetch) or npc id (kill)
-	Count       int    `json:"count"`  // how many items / kills are needed
-	Reward      string `json:"reward"` // item id, optional
-	Unique      bool   `json:"unique"`
+	Name        string   `json:"name"`
+	Description string   `json:"description"`
+	Type        string   `json:"type"`   // "fetch" or "kill"
+	Target      string   `json:"target"` // item id (fetch) or npc id (kill)
+	Count       int      `json:"count"`  // how many items / kills are needed
+	Reward      string   `json:"reward"` // item id, optional
+	Unique      bool     `json:"unique"`
+	Requires    []string `json:"requires"`
 }
 
 var validCategories = map[Category]bool{
@@ -150,6 +151,19 @@ func validate(fw *fileWorld) []string {
 			if _, ok := fw.Items[q.Reward]; !ok {
 				add("quest %q: reward item %q does not exist", id, q.Reward)
 			}
+		}
+		// fw already holds every quest of the file, so the order does not matter
+		for _, req := range q.Requires {
+			if req == id {
+				add("quest %q: requires itself", id)
+			} else if _, ok := fw.Quests[req]; !ok {
+				add("quest %q: required quest %q does not exist", id, req)
+			}
+		}
+	}
+	for _, id := range sortedKeys(fw.Quests) {
+		if requiresItself(fw, id, id, map[string]bool{}) {
+			add("quest %q: circular requirements, it can never be started", id)
 		}
 	}
 
@@ -273,6 +287,7 @@ func build(fw *fileWorld) *World {
 			Count:       q.Count,
 			Reward:      q.Reward,
 			Unique:      q.Unique,
+			Requires:    q.Requires, // only ids: no need to wait for the other quests
 		}
 	}
 
@@ -339,6 +354,24 @@ func build(fw *fileWorld) *World {
 	w.StartRoom = w.Rooms[fw.StartRoom]
 	w.RespawnRoom = w.Rooms[fw.RespawnRoom]
 	return w
+}
+
+// requiresItself reports whether quest start is found again while following
+// the requirements of quest cur (for example A requires B, B requires A).
+// visited avoids walking the same quest twice.
+func requiresItself(fw *fileWorld, start, cur string, visited map[string]bool) bool {
+	for _, req := range fw.Quests[cur].Requires {
+		if req == start {
+			return true
+		}
+		if !visited[req] {
+			visited[req] = true
+			if requiresItself(fw, start, req, visited) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func sortedKeys[V any](m map[string]V) []string {

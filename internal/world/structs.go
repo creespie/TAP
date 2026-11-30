@@ -73,6 +73,7 @@ type Quest struct {
 	Progress    int
 	Completed   bool
 	Unique      bool
+	Requires    []string
 }
 
 type Object struct {
