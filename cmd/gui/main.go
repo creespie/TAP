@@ -5,12 +5,12 @@ import (
 	_ "embed"
 	"flag"
 	"fmt"
+	"io"
 	"net"
 	"net/http"
 	"os"
 	"strings"
 	"sync"
-	"io"
 )
 
 //go:embed index.html

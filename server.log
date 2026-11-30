@@ -1,0 +1,383 @@
+{"time":"2026-11-30T14:24:12.850872423+01:00","level":"INFO","msg":"world_loaded","rooms":9,"items":8,"npcs":6,"quests":2,"seed":1796045052850858378}
+{"time":"2026-11-30T14:24:12.851116618+01:00","level":"INFO","msg":"server_listening","addr":"[::]:4242"}
+{"time":"2026-11-30T14:24:28.597964939+01:00","level":"INFO","msg":"client_connected","conn_id":1,"addr":"127.0.0.1:60564"}
+{"time":"2026-11-30T14:24:48.867609861+01:00","level":"INFO","msg":"client_connected","conn_id":2,"addr":"127.0.0.1:45494"}
+{"time":"2026-11-30T14:24:51.379028122+01:00","level":"INFO","msg":"command","conn_id":2,"player":"","cmd":"CONNECT","params":"lore"}
+{"time":"2026-11-30T14:24:51.37911542+01:00","level":"INFO","msg":"response","player":"lore","line":"OK connected"}
+{"time":"2026-11-30T14:24:51.379142068+01:00","level":"INFO","msg":"client_logged","username":"lore","addr":"127.0.0.1:45494"}
+{"time":"2026-11-30T14:24:54.146852032+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lore","cmd":"CIAO","params":""}
+{"time":"2026-11-30T14:24:54.146888577+01:00","level":"WARN","msg":"response_error","player":"lore","code":"400","line":"ERR 400 UNKNOWN_COMMAND"}
+{"time":"2026-11-30T14:24:55.762903719+01:00","level":"INFO","msg":"command","conn_id":2,"player":"lore","cmd":"LOOK","params":""}
+{"time":"2026-11-30T14:24:55.763166733+01:00","level":"INFO","msg":"response","player":"lore","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"lore\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T14:24:58.531574708+01:00","level":"INFO","msg":"client_disconnected","conn_id":2,"addr":"127.0.0.1:45494"}
+{"time":"2026-11-30T14:25:00.420023812+01:00","level":"INFO","msg":"client_disconnected","conn_id":1,"addr":"127.0.0.1:60564"}
+{"time":"2026-11-30T14:26:38.901246642+01:00","level":"INFO","msg":"server_shutting_down"}
+{"time":"2026-11-30T14:30:38.19723618+01:00","level":"INFO","msg":"world_loaded","rooms":9,"items":8,"npcs":6,"quests":2,"seed":1796045438197220776}
+{"time":"2026-11-30T14:30:38.197391177+01:00","level":"INFO","msg":"server_listening","addr":"[::]:4242"}
+{"time":"2026-11-30T14:30:42.659081232+01:00","level":"INFO","msg":"client_connected","conn_id":1,"addr":"127.0.0.1:43992"}
+{"time":"2026-11-30T14:30:47.550882271+01:00","level":"INFO","msg":"command","conn_id":1,"player":"","cmd":"CONNECT","params":"alice"}
+{"time":"2026-11-30T14:30:47.550907661+01:00","level":"INFO","msg":"response","player":"alice","line":"OK connected"}
+{"time":"2026-11-30T14:30:47.550917383+01:00","level":"INFO","msg":"client_logged","username":"alice","addr":"127.0.0.1:43992"}
+{"time":"2026-11-30T14:30:47.558111325+01:00","level":"INFO","msg":"command","conn_id":1,"player":"alice","cmd":"LOOK","params":""}
+{"time":"2026-11-30T14:30:47.558403193+01:00","level":"INFO","msg":"response","player":"alice","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"alice\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T14:36:04.919763704+01:00","level":"INFO","msg":"client_disconnected","conn_id":1,"addr":"127.0.0.1:43992"}
+{"time":"2026-11-30T14:36:10.346211179+01:00","level":"INFO","msg":"client_connected","conn_id":2,"addr":"127.0.0.1:51330"}
+{"time":"2026-11-30T14:36:10.715877908+01:00","level":"INFO","msg":"client_disconnected","conn_id":2,"addr":"127.0.0.1:51330"}
+{"time":"2026-11-30T14:36:10.744318871+01:00","level":"INFO","msg":"client_connected","conn_id":3,"addr":"127.0.0.1:51342"}
+{"time":"2026-11-30T14:36:13.901583299+01:00","level":"INFO","msg":"command","conn_id":3,"player":"","cmd":"LOOK","params":""}
+{"time":"2026-11-30T14:36:18.753493211+01:00","level":"INFO","msg":"command","conn_id":3,"player":"","cmd":"CONNECT","params":"alice"}
+{"time":"2026-11-30T14:36:18.753565016+01:00","level":"INFO","msg":"response","player":"alice","line":"OK connected"}
+{"time":"2026-11-30T14:36:18.753594963+01:00","level":"INFO","msg":"client_logged","username":"alice","addr":"127.0.0.1:51342"}
+{"time":"2026-11-30T14:36:21.133459058+01:00","level":"INFO","msg":"command","conn_id":3,"player":"alice","cmd":"LOOK","params":""}
+{"time":"2026-11-30T14:36:21.133594721+01:00","level":"INFO","msg":"response","player":"alice","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"alice\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T14:36:27.165834729+01:00","level":"INFO","msg":"command","conn_id":3,"player":"alice","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T14:36:27.16587472+01:00","level":"INFO","msg":"world_player_moved","player":"alice","from":"loc.square","to":"loc.market"}
+{"time":"2026-11-30T14:36:27.165890557+01:00","level":"INFO","msg":"response","player":"alice","line":"OK room=loc.market"}
+{"time":"2026-11-30T14:36:31.709147868+01:00","level":"INFO","msg":"command","conn_id":3,"player":"alice","cmd":"LOOK","params":""}
+{"time":"2026-11-30T14:36:31.709235908+01:00","level":"INFO","msg":"response","player":"alice","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"alice\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\"item.leather_cap\":1},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T14:49:28.091202633+01:00","level":"INFO","msg":"server_shutting_down"}
+{"time":"2026-11-30T14:49:28.091565838+01:00","level":"INFO","msg":"client_disconnected","conn_id":3,"addr":"127.0.0.1:51342"}
+{"time":"2026-11-30T15:14:31.747958903+01:00","level":"INFO","msg":"world_loaded","rooms":9,"items":8,"npcs":6,"quests":2,"seed":1796048071747943428}
+{"time":"2026-11-30T15:14:31.748116532+01:00","level":"INFO","msg":"server_listening","addr":"[::]:4242"}
+{"time":"2026-11-30T15:14:39.386819097+01:00","level":"INFO","msg":"client_connected","conn_id":1,"addr":"127.0.0.1:53268"}
+{"time":"2026-11-30T15:14:42.569705558+01:00","level":"INFO","msg":"command","conn_id":1,"player":"","cmd":"CONNECT","params":"anna"}
+{"time":"2026-11-30T15:14:42.569811022+01:00","level":"INFO","msg":"response","player":"anna","line":"OK connected"}
+{"time":"2026-11-30T15:14:42.569836941+01:00","level":"INFO","msg":"client_logged","username":"anna","addr":"127.0.0.1:53268"}
+{"time":"2026-11-30T15:15:20.836707554+01:00","level":"INFO","msg":"client_disconnected","conn_id":1,"addr":"127.0.0.1:53268"}
+{"time":"2026-11-30T15:15:26.262687489+01:00","level":"INFO","msg":"client_connected","conn_id":2,"addr":"127.0.0.1:53454"}
+{"time":"2026-11-30T15:15:26.838375257+01:00","level":"INFO","msg":"client_disconnected","conn_id":2,"addr":"127.0.0.1:53454"}
+{"time":"2026-11-30T15:15:26.878778673+01:00","level":"INFO","msg":"client_connected","conn_id":3,"addr":"127.0.0.1:53462"}
+{"time":"2026-11-30T15:15:31.770209438+01:00","level":"INFO","msg":"command","conn_id":3,"player":"","cmd":"CONNECT","params":"anna"}
+{"time":"2026-11-30T15:15:31.770277334+01:00","level":"INFO","msg":"response","player":"anna","line":"OK connected"}
+{"time":"2026-11-30T15:15:31.770289467+01:00","level":"INFO","msg":"client_logged","username":"anna","addr":"127.0.0.1:53462"}
+{"time":"2026-11-30T15:16:17.114349073+01:00","level":"INFO","msg":"command","conn_id":3,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:16:17.114514722+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:16:21.27380323+01:00","level":"INFO","msg":"command","conn_id":3,"player":"anna","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T15:16:21.273836999+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.square","to":"loc.market"}
+{"time":"2026-11-30T15:16:21.27385132+01:00","level":"INFO","msg":"world_item_spawned","item":"item.leather_cap","room":"loc.market"}
+{"time":"2026-11-30T15:16:21.273859824+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.market"}
+{"time":"2026-11-30T15:16:32.314945962+01:00","level":"INFO","msg":"command","conn_id":3,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:16:32.315064436+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"anna\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\"item.leather_cap\":2},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T15:19:40.246925909+01:00","level":"INFO","msg":"client_disconnected","conn_id":3,"addr":"127.0.0.1:53462"}
+{"time":"2026-11-30T15:19:44.35667195+01:00","level":"INFO","msg":"client_connected","conn_id":4,"addr":"127.0.0.1:37846"}
+{"time":"2026-11-30T15:19:48.460344767+01:00","level":"INFO","msg":"command","conn_id":4,"player":"","cmd":"CONNECT","params":"anna"}
+{"time":"2026-11-30T15:19:48.460391633+01:00","level":"INFO","msg":"response","player":"anna","line":"OK connected"}
+{"time":"2026-11-30T15:19:48.460405895+01:00","level":"INFO","msg":"client_logged","username":"anna","addr":"127.0.0.1:37846"}
+{"time":"2026-11-30T15:19:48.467271572+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:19:48.467407433+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:19:51.372728533+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T15:19:51.372778637+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.square","to":"loc.market"}
+{"time":"2026-11-30T15:19:51.372796687+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.market"}
+{"time":"2026-11-30T15:19:51.378579683+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:19:51.378654257+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"anna\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\"item.leather_cap\":2},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T15:19:53.651419419+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T15:19:53.651462553+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.market","to":"loc.square"}
+{"time":"2026-11-30T15:19:53.651476502+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.square"}
+{"time":"2026-11-30T15:19:53.656767439+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:19:53.656832286+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:19:55.076810537+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T15:19:55.07686269+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.square","to":"loc.market"}
+{"time":"2026-11-30T15:19:55.076877371+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.market"}
+{"time":"2026-11-30T15:19:55.083240517+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:19:55.083305551+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"anna\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\"item.leather_cap\":2},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T15:19:57.388182129+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"TAKE","params":"item.leather_cap"}
+{"time":"2026-11-30T15:19:57.388222576+01:00","level":"INFO","msg":"world_item_taken","player":"anna","item":"item.leather_cap","room":"loc.market"}
+{"time":"2026-11-30T15:19:57.388231935+01:00","level":"INFO","msg":"response","player":"anna","line":"OK taken=item.leather_cap"}
+{"time":"2026-11-30T15:20:04.769360159+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"INVENTORY","params":""}
+{"time":"2026-11-30T15:20:04.769405704+01:00","level":"INFO","msg":"response","player":"anna","line":"OK [\"item.leather_cap\"]"}
+{"time":"2026-11-30T15:20:11.348969701+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"ATTACK","params":"npc.merchant"}
+{"time":"2026-11-30T15:20:11.34901063+01:00","level":"WARN","msg":"response_error","player":"anna","code":"405","line":"ERR 405 NPC_NOT_HOSTILE"}
+{"time":"2026-11-30T15:20:13.319063377+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"TALK","params":"npc.merchant"}
+{"time":"2026-11-30T15:20:13.319103082+01:00","level":"INFO","msg":"world_npc_talk","player":"anna","npc":"npc.merchant"}
+{"time":"2026-11-30T15:20:13.319111531+01:00","level":"INFO","msg":"response","player":"anna","line":"OK Fine goods for fine folk!"}
+{"time":"2026-11-30T15:20:14.49296185+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"TALK","params":"npc.merchant"}
+{"time":"2026-11-30T15:20:14.493008766+01:00","level":"INFO","msg":"world_npc_talk","player":"anna","npc":"npc.merchant"}
+{"time":"2026-11-30T15:20:14.493020037+01:00","level":"INFO","msg":"response","player":"anna","line":"OK I could use some healing herbs from the meadow."}
+{"time":"2026-11-30T15:20:16.782285348+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"TAKE","params":"item.leather_cap"}
+{"time":"2026-11-30T15:20:16.782349261+01:00","level":"INFO","msg":"world_item_taken","player":"anna","item":"item.leather_cap","room":"loc.market"}
+{"time":"2026-11-30T15:20:16.782367329+01:00","level":"INFO","msg":"response","player":"anna","line":"OK taken=item.leather_cap"}
+{"time":"2026-11-30T15:20:18.428749062+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"TAKE","params":"item.leather_cap"}
+{"time":"2026-11-30T15:20:18.428787098+01:00","level":"WARN","msg":"response_error","player":"anna","code":"404","line":"ERR 404 ITEM_NOT_FOUND"}
+{"time":"2026-11-30T15:20:21.196078861+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T15:20:21.196121631+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.market","to":"loc.square"}
+{"time":"2026-11-30T15:20:21.196135997+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.square"}
+{"time":"2026-11-30T15:20:21.203306101+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:20:21.203385525+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:20:22.90170027+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T15:20:22.901753625+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.square","to":"loc.bakery"}
+{"time":"2026-11-30T15:20:22.901772525+01:00","level":"INFO","msg":"world_item_spawned","item":"item.bread","room":"loc.bakery"}
+{"time":"2026-11-30T15:20:22.901781187+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.bakery"}
+{"time":"2026-11-30T15:20:22.90957793+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:20:22.909658811+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\"}},\"players\":[\"anna\"],\"items\":[\"item.bread\"],\"item_counts\":{\"item.bread\":2},\"npcs\":[\"npc.baker\"]}"}
+{"time":"2026-11-30T15:20:25.812012875+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"TALK","params":"npc.baker"}
+{"time":"2026-11-30T15:20:25.81204533+01:00","level":"INFO","msg":"world_npc_talk","player":"anna","npc":"npc.baker"}
+{"time":"2026-11-30T15:20:25.81206346+01:00","level":"INFO","msg":"response","player":"anna","line":"OK Welcome to my bakery!"}
+{"time":"2026-11-30T15:20:27.10855494+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"QUEST","params":"npc.baker"}
+{"time":"2026-11-30T15:20:27.108614225+01:00","level":"WARN","msg":"response_error","player":"anna","code":"406","line":"ERR 406 NO_QUEST_AVAILABLE"}
+{"time":"2026-11-30T15:20:28.764188368+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"TALK","params":"npc.baker"}
+{"time":"2026-11-30T15:20:28.764235908+01:00","level":"INFO","msg":"world_npc_talk","player":"anna","npc":"npc.baker"}
+{"time":"2026-11-30T15:20:28.764244009+01:00","level":"INFO","msg":"response","player":"anna","line":"OK Bread is best eaten warm."}
+{"time":"2026-11-30T15:20:30.091834547+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"QUEST","params":"npc.baker"}
+{"time":"2026-11-30T15:20:30.09187324+01:00","level":"WARN","msg":"response_error","player":"anna","code":"406","line":"ERR 406 NO_QUEST_AVAILABLE"}
+{"time":"2026-11-30T15:20:30.683273571+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"ATTACK","params":"npc.baker"}
+{"time":"2026-11-30T15:20:30.683326743+01:00","level":"WARN","msg":"response_error","player":"anna","code":"405","line":"ERR 405 NPC_NOT_HOSTILE"}
+{"time":"2026-11-30T15:20:31.164130498+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"QUEST","params":"npc.baker"}
+{"time":"2026-11-30T15:20:31.164208032+01:00","level":"WARN","msg":"response_error","player":"anna","code":"406","line":"ERR 406 NO_QUEST_AVAILABLE"}
+{"time":"2026-11-30T15:20:31.868065293+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"QUEST","params":"npc.baker"}
+{"time":"2026-11-30T15:20:31.868117839+01:00","level":"WARN","msg":"response_error","player":"anna","code":"406","line":"ERR 406 NO_QUEST_AVAILABLE"}
+{"time":"2026-11-30T15:20:32.204239678+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"QUEST","params":"npc.baker"}
+{"time":"2026-11-30T15:20:32.204278664+01:00","level":"WARN","msg":"response_error","player":"anna","code":"406","line":"ERR 406 NO_QUEST_AVAILABLE"}
+{"time":"2026-11-30T15:20:35.507990404+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:20:35.508032814+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.bakery","to":"loc.square"}
+{"time":"2026-11-30T15:20:35.508045969+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.square"}
+{"time":"2026-11-30T15:20:35.514190997+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:20:35.514260289+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:20:37.724119411+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:20:37.724166625+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.square","to":"loc.gate"}
+{"time":"2026-11-30T15:20:37.724179506+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.gate"}
+{"time":"2026-11-30T15:20:37.730198032+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:20:37.730269262+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.gate\",\"name\":\"Village Gate\",\"description\":\"A wooden gate marks the edge of the village. Beyond it, the wilds.\",\"exits\":{\"north\":\"loc.square\",\"south\":\"loc.road\",\"west\":\"loc.meadow\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.guard\"]}"}
+{"time":"2026-11-30T15:20:42.469205746+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T15:20:42.469249932+01:00","level":"INFO","msg":"world_player_moved","player":"anna","from":"loc.gate","to":"loc.meadow"}
+{"time":"2026-11-30T15:20:42.469268888+01:00","level":"INFO","msg":"world_item_spawned","item":"item.herbs","room":"loc.meadow"}
+{"time":"2026-11-30T15:20:42.469278954+01:00","level":"INFO","msg":"response","player":"anna","line":"OK room=loc.meadow"}
+{"time":"2026-11-30T15:20:42.47757566+01:00","level":"INFO","msg":"command","conn_id":4,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:20:42.477683325+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.meadow\",\"name\":\"Sunny Meadow\",\"description\":\"Tall grass sways in the wind. Healing herbs grow among the flowers.\",\"exits\":{\"east\":\"loc.gate\",\"south\":\"loc.forest\"}},\"players\":[\"anna\"],\"items\":[\"item.herbs\"],\"item_counts\":{\"item.herbs\":2},\"npcs\":[]}"}
+{"time":"2026-11-30T15:22:34.329677905+01:00","level":"INFO","msg":"client_connected","conn_id":5,"addr":"127.0.0.1:39500"}
+{"time":"2026-11-30T15:22:40.239987289+01:00","level":"INFO","msg":"command","conn_id":5,"player":"","cmd":"CONNECT","params":"anna"}
+{"time":"2026-11-30T15:22:43.458444572+01:00","level":"INFO","msg":"command","conn_id":5,"player":"","cmd":"CONNECT","params":"mario"}
+{"time":"2026-11-30T15:22:43.458519866+01:00","level":"INFO","msg":"response","player":"mario","line":"OK connected"}
+{"time":"2026-11-30T15:22:43.458534162+01:00","level":"INFO","msg":"client_logged","username":"mario","addr":"127.0.0.1:39500"}
+{"time":"2026-11-30T15:22:43.467907355+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:22:43.468000478+01:00","level":"INFO","msg":"response","player":"mario","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"mario\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:22:46.001527668+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T15:22:46.001572535+01:00","level":"INFO","msg":"world_player_moved","player":"mario","from":"loc.square","to":"loc.bakery"}
+{"time":"2026-11-30T15:22:46.00159958+01:00","level":"INFO","msg":"world_item_spawned","item":"item.bread","room":"loc.bakery"}
+{"time":"2026-11-30T15:22:46.001626509+01:00","level":"INFO","msg":"response","player":"mario","line":"OK room=loc.bakery"}
+{"time":"2026-11-30T15:22:46.010256746+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:22:46.010317811+01:00","level":"INFO","msg":"response","player":"mario","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\"}},\"players\":[\"mario\"],\"items\":[\"item.bread\"],\"item_counts\":{\"item.bread\":3},\"npcs\":[\"npc.baker\"]}"}
+{"time":"2026-11-30T15:22:47.119053194+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T15:22:47.119099217+01:00","level":"INFO","msg":"world_player_moved","player":"mario","from":"loc.bakery","to":"loc.forge"}
+{"time":"2026-11-30T15:22:47.119119271+01:00","level":"INFO","msg":"response","player":"mario","line":"OK room=loc.forge"}
+{"time":"2026-11-30T15:22:47.126965359+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:22:47.127044563+01:00","level":"INFO","msg":"response","player":"mario","line":"OK {\"room\":{\"id\":\"loc.forge\",\"name\":\"Blacksmith's Forge\",\"description\":\"Heat rolls off the anvil. Tools and half-finished blades hang on the walls.\",\"exits\":{\"south\":\"loc.market\",\"west\":\"loc.bakery\"}},\"players\":[\"mario\"],\"items\":[\"item.dagger\"],\"item_counts\":{\"item.dagger\":1},\"npcs\":[\"npc.blacksmith"}
+{"time":"2026-11-30T15:22:47.806251375+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T15:22:47.806296378+01:00","level":"INFO","msg":"world_player_moved","player":"mario","from":"loc.forge","to":"loc.bakery"}
+{"time":"2026-11-30T15:22:47.806308432+01:00","level":"INFO","msg":"response","player":"mario","line":"OK room=loc.bakery"}
+{"time":"2026-11-30T15:22:47.813145115+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:22:47.813220892+01:00","level":"INFO","msg":"response","player":"mario","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\"}},\"players\":[\"mario\"],\"items\":[\"item.bread\"],\"item_counts\":{\"item.bread\":3},\"npcs\":[\"npc.baker\"]}"}
+{"time":"2026-11-30T15:22:48.44649936+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T15:22:48.446536794+01:00","level":"INFO","msg":"world_player_moved","player":"mario","from":"loc.bakery","to":"loc.forge"}
+{"time":"2026-11-30T15:22:48.446582776+01:00","level":"INFO","msg":"response","player":"mario","line":"OK room=loc.forge"}
+{"time":"2026-11-30T15:22:48.453331705+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:22:48.453405974+01:00","level":"INFO","msg":"response","player":"mario","line":"OK {\"room\":{\"id\":\"loc.forge\",\"name\":\"Blacksmith's Forge\",\"description\":\"Heat rolls off the anvil. Tools and half-finished blades hang on the walls.\",\"exits\":{\"south\":\"loc.market\",\"west\":\"loc.bakery\"}},\"players\":[\"mario\"],\"items\":[\"item.dagger\"],\"item_counts\":{\"item.dagger\":1},\"npcs\":[\"npc.blacksmith"}
+{"time":"2026-11-30T15:22:49.09514996+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:22:49.095192996+01:00","level":"INFO","msg":"world_player_moved","player":"mario","from":"loc.forge","to":"loc.market"}
+{"time":"2026-11-30T15:22:49.095225406+01:00","level":"INFO","msg":"response","player":"mario","line":"OK room=loc.market"}
+{"time":"2026-11-30T15:22:49.099840856+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:22:49.099905222+01:00","level":"INFO","msg":"response","player":"mario","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"mario\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T15:22:49.710468049+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T15:22:49.710516003+01:00","level":"INFO","msg":"world_player_moved","player":"mario","from":"loc.market","to":"loc.forge"}
+{"time":"2026-11-30T15:22:49.710532572+01:00","level":"INFO","msg":"response","player":"mario","line":"OK room=loc.forge"}
+{"time":"2026-11-30T15:22:49.717159779+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:22:49.717222858+01:00","level":"INFO","msg":"response","player":"mario","line":"OK {\"room\":{\"id\":\"loc.forge\",\"name\":\"Blacksmith's Forge\",\"description\":\"Heat rolls off the anvil. Tools and half-finished blades hang on the walls.\",\"exits\":{\"south\":\"loc.market\",\"west\":\"loc.bakery\"}},\"players\":[\"mario\"],\"items\":[\"item.dagger\"],\"item_counts\":{\"item.dagger\":1},\"npcs\":[\"npc.blacksmith"}
+{"time":"2026-11-30T15:22:50.262544315+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:22:50.262616771+01:00","level":"INFO","msg":"world_player_moved","player":"mario","from":"loc.forge","to":"loc.market"}
+{"time":"2026-11-30T15:22:50.262633376+01:00","level":"INFO","msg":"response","player":"mario","line":"OK room=loc.market"}
+{"time":"2026-11-30T15:22:50.269863033+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:22:50.269947691+01:00","level":"INFO","msg":"response","player":"mario","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"mario\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T15:22:50.974048602+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T15:22:50.974086415+01:00","level":"INFO","msg":"world_player_moved","player":"mario","from":"loc.market","to":"loc.forge"}
+{"time":"2026-11-30T15:22:50.974097804+01:00","level":"INFO","msg":"response","player":"mario","line":"OK room=loc.forge"}
+{"time":"2026-11-30T15:22:50.980391187+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:22:50.980473088+01:00","level":"INFO","msg":"response","player":"mario","line":"OK {\"room\":{\"id\":\"loc.forge\",\"name\":\"Blacksmith's Forge\",\"description\":\"Heat rolls off the anvil. Tools and half-finished blades hang on the walls.\",\"exits\":{\"south\":\"loc.market\",\"west\":\"loc.bakery\"}},\"players\":[\"mario\"],\"items\":[\"item.dagger\"],\"item_counts\":{\"item.dagger\":1},\"npcs\":[\"npc.blacksmith"}
+{"time":"2026-11-30T15:22:52.286042214+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T15:22:52.286080664+01:00","level":"INFO","msg":"world_player_moved","player":"mario","from":"loc.forge","to":"loc.bakery"}
+{"time":"2026-11-30T15:22:52.286092897+01:00","level":"INFO","msg":"response","player":"mario","line":"OK room=loc.bakery"}
+{"time":"2026-11-30T15:22:52.291776731+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:22:52.291872102+01:00","level":"INFO","msg":"response","player":"mario","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\"}},\"players\":[\"mario\"],\"items\":[\"item.bread\"],\"item_counts\":{\"item.bread\":3},\"npcs\":[\"npc.baker\"]}"}
+{"time":"2026-11-30T15:22:54.141022855+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:22:54.141063972+01:00","level":"INFO","msg":"world_player_moved","player":"mario","from":"loc.bakery","to":"loc.square"}
+{"time":"2026-11-30T15:22:54.141077455+01:00","level":"INFO","msg":"response","player":"mario","line":"OK room=loc.square"}
+{"time":"2026-11-30T15:22:54.147623158+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:22:54.14774106+01:00","level":"INFO","msg":"response","player":"mario","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"mario\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:22:55.773486254+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:22:55.773525991+01:00","level":"INFO","msg":"world_player_moved","player":"mario","from":"loc.square","to":"loc.gate"}
+{"time":"2026-11-30T15:22:55.773538772+01:00","level":"INFO","msg":"response","player":"mario","line":"OK room=loc.gate"}
+{"time":"2026-11-30T15:22:55.779401901+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:22:55.779480394+01:00","level":"INFO","msg":"response","player":"mario","line":"OK {\"room\":{\"id\":\"loc.gate\",\"name\":\"Village Gate\",\"description\":\"A wooden gate marks the edge of the village. Beyond it, the wilds.\",\"exits\":{\"north\":\"loc.square\",\"south\":\"loc.road\",\"west\":\"loc.meadow\"}},\"players\":[\"mario\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.guard\"]}"}
+{"time":"2026-11-30T15:22:57.126364262+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T15:22:57.126410213+01:00","level":"INFO","msg":"world_player_moved","player":"mario","from":"loc.gate","to":"loc.meadow"}
+{"time":"2026-11-30T15:22:57.126425995+01:00","level":"INFO","msg":"world_item_spawned","item":"item.herbs","room":"loc.meadow"}
+{"time":"2026-11-30T15:22:57.126434344+01:00","level":"INFO","msg":"response","player":"mario","line":"OK room=loc.meadow"}
+{"time":"2026-11-30T15:22:57.133061292+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:22:57.133148879+01:00","level":"INFO","msg":"response","player":"mario","line":"OK {\"room\":{\"id\":\"loc.meadow\",\"name\":\"Sunny Meadow\",\"description\":\"Tall grass sways in the wind. Healing herbs grow among the flowers.\",\"exits\":{\"east\":\"loc.gate\",\"south\":\"loc.forest\"}},\"players\":[\"anna\",\"mario\"],\"items\":[\"item.herbs\"],\"item_counts\":{\"item.herbs\":3},\"npcs\":[]}"}
+{"time":"2026-11-30T15:23:52.965957982+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T15:23:52.966016175+01:00","level":"INFO","msg":"world_player_moved","player":"mario","from":"loc.meadow","to":"loc.gate"}
+{"time":"2026-11-30T15:23:52.966032686+01:00","level":"INFO","msg":"response","player":"mario","line":"OK room=loc.gate"}
+{"time":"2026-11-30T15:23:52.972763295+01:00","level":"INFO","msg":"command","conn_id":5,"player":"mario","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:23:52.972846065+01:00","level":"INFO","msg":"response","player":"mario","line":"OK {\"room\":{\"id\":\"loc.gate\",\"name\":\"Village Gate\",\"description\":\"A wooden gate marks the edge of the village. Beyond it, the wilds.\",\"exits\":{\"north\":\"loc.square\",\"south\":\"loc.road\",\"west\":\"loc.meadow\"}},\"players\":[\"mario\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.guard\"]}"}
+{"time":"2026-11-30T15:23:54.148491847+01:00","level":"INFO","msg":"client_disconnected","conn_id":5,"addr":"127.0.0.1:39500"}
+{"time":"2026-11-30T15:23:54.172377194+01:00","level":"INFO","msg":"client_connected","conn_id":6,"addr":"127.0.0.1:38302"}
+{"time":"2026-11-30T15:23:57.833512733+01:00","level":"INFO","msg":"client_disconnected","conn_id":4,"addr":"127.0.0.1:37846"}
+{"time":"2026-11-30T15:23:57.833680885+01:00","level":"INFO","msg":"client_disconnected","conn_id":6,"addr":"127.0.0.1:38302"}
+{"time":"2026-11-30T15:24:02.543427508+01:00","level":"INFO","msg":"client_connected","conn_id":7,"addr":"127.0.0.1:50412"}
+{"time":"2026-11-30T15:24:02.845321777+01:00","level":"INFO","msg":"client_connected","conn_id":8,"addr":"127.0.0.1:50418"}
+{"time":"2026-11-30T15:24:05.167240331+01:00","level":"INFO","msg":"command","conn_id":8,"player":"","cmd":"CONNECT","params":"anna"}
+{"time":"2026-11-30T15:24:05.167322881+01:00","level":"INFO","msg":"response","player":"anna","line":"OK connected"}
+{"time":"2026-11-30T15:24:05.167341648+01:00","level":"INFO","msg":"client_logged","username":"anna","addr":"127.0.0.1:50418"}
+{"time":"2026-11-30T15:24:07.535762351+01:00","level":"INFO","msg":"command","conn_id":8,"player":"anna","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:24:07.53586647+01:00","level":"INFO","msg":"response","player":"anna","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"anna\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:24:18.9224394+01:00","level":"INFO","msg":"server_shutting_down"}
+{"time":"2026-11-30T15:24:18.922558585+01:00","level":"INFO","msg":"client_disconnected","conn_id":7,"addr":"127.0.0.1:50412"}
+{"time":"2026-11-30T15:24:18.922718592+01:00","level":"INFO","msg":"client_disconnected","conn_id":8,"addr":"127.0.0.1:50418"}
+{"time":"2026-11-30T15:25:22.925111776+01:00","level":"INFO","msg":"world_loaded","rooms":9,"items":8,"npcs":6,"quests":2,"seed":1796048722925071393}
+{"time":"2026-11-30T15:25:22.925545463+01:00","level":"INFO","msg":"server_listening","addr":"[::]:4242"}
+{"time":"2026-11-30T15:25:30.11108449+01:00","level":"INFO","msg":"client_connected","conn_id":1,"addr":"127.0.0.1:32840"}
+{"time":"2026-11-30T15:25:35.107026176+01:00","level":"INFO","msg":"command","conn_id":1,"player":"","cmd":"CONNECT","params":"ali"}
+{"time":"2026-11-30T15:25:35.1070994+01:00","level":"INFO","msg":"response","player":"ali","line":"OK connected"}
+{"time":"2026-11-30T15:25:35.107122634+01:00","level":"INFO","msg":"client_logged","username":"ali","addr":"127.0.0.1:32840"}
+{"time":"2026-11-30T15:25:35.115107223+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:25:35.11535476+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"ali\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:25:37.303101056+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T15:25:37.303134666+01:00","level":"INFO","msg":"world_player_moved","player":"ali","from":"loc.square","to":"loc.bakery"}
+{"time":"2026-11-30T15:25:37.303161471+01:00","level":"INFO","msg":"response","player":"ali","line":"OK room=loc.bakery"}
+{"time":"2026-11-30T15:25:37.310710255+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:25:37.310816899+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\"}},\"players\":[\"ali\"],\"items\":[\"item.bread\"],\"item_counts\":{\"item.bread\":1},\"npcs\":[\"npc.baker\"]}"}
+{"time":"2026-11-30T15:25:40.002070409+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"TAKE","params":"item.bread"}
+{"time":"2026-11-30T15:25:40.002117571+01:00","level":"INFO","msg":"world_item_taken","player":"ali","item":"item.bread","room":"loc.bakery"}
+{"time":"2026-11-30T15:25:40.002129327+01:00","level":"INFO","msg":"response","player":"ali","line":"OK taken=item.bread"}
+{"time":"2026-11-30T15:25:40.011459253+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:25:40.011549715+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\"}},\"players\":[\"ali\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.baker\"]}"}
+{"time":"2026-11-30T15:25:44.015008524+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T15:25:44.01504849+01:00","level":"INFO","msg":"world_player_moved","player":"ali","from":"loc.bakery","to":"loc.forge"}
+{"time":"2026-11-30T15:25:44.015065694+01:00","level":"INFO","msg":"response","player":"ali","line":"OK room=loc.forge"}
+{"time":"2026-11-30T15:25:44.02196461+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:25:44.022077832+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.forge\",\"name\":\"Blacksmith's Forge\",\"description\":\"Heat rolls off the anvil. Tools and half-finished blades hang on the walls.\",\"exits\":{\"south\":\"loc.market\",\"west\":\"loc.bakery\"}},\"players\":[\"ali\"],\"items\":[\"item.dagger\"],\"item_counts\":{\"item.dagger\":1},\"npcs\":[\"npc.blacksmith\"]"}
+{"time":"2026-11-30T15:25:48.143179634+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"TAKE","params":"item.dagger"}
+{"time":"2026-11-30T15:25:48.143245712+01:00","level":"INFO","msg":"world_item_taken","player":"ali","item":"item.dagger","room":"loc.forge"}
+{"time":"2026-11-30T15:25:48.143254769+01:00","level":"INFO","msg":"response","player":"ali","line":"OK taken=item.dagger"}
+{"time":"2026-11-30T15:25:48.150378894+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:25:48.150459411+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.forge\",\"name\":\"Blacksmith's Forge\",\"description\":\"Heat rolls off the anvil. Tools and half-finished blades hang on the walls.\",\"exits\":{\"south\":\"loc.market\",\"west\":\"loc.bakery\"}},\"players\":[\"ali\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.blacksmith\"]}"}
+{"time":"2026-11-30T15:25:49.277959001+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"QUEST","params":"npc.blacksmith"}
+{"time":"2026-11-30T15:25:49.278015916+01:00","level":"INFO","msg":"quest_accepted","player":"ali","quest":"q.red_goblin"}
+{"time":"2026-11-30T15:25:49.278097949+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"quest_id\":\"q.red_goblin\",\"description\":\"Defeat the Red Goblin in the cave east of the old road, then return to the Blacksmith.\",\"reward\":\"item.sword\",\"status\":\"active\",\"progress\":\"0/1\"}"}
+{"time":"2026-11-30T15:25:51.173667068+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"TALK","params":"npc.blacksmith"}
+{"time":"2026-11-30T15:25:51.173712576+01:00","level":"INFO","msg":"world_npc_talk","player":"ali","npc":"npc.blacksmith"}
+{"time":"2026-11-30T15:25:51.173723084+01:00","level":"INFO","msg":"response","player":"ali","line":"OK Mind the sparks."}
+{"time":"2026-11-30T15:25:52.678066479+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"TALK","params":"npc.blacksmith"}
+{"time":"2026-11-30T15:25:52.678103986+01:00","level":"INFO","msg":"world_npc_talk","player":"ali","npc":"npc.blacksmith"}
+{"time":"2026-11-30T15:25:52.678111872+01:00","level":"INFO","msg":"response","player":"ali","line":"OK A red goblin stole my best ore."}
+{"time":"2026-11-30T15:25:53.750685784+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"TALK","params":"npc.blacksmith"}
+{"time":"2026-11-30T15:25:53.750733986+01:00","level":"INFO","msg":"world_npc_talk","player":"ali","npc":"npc.blacksmith"}
+{"time":"2026-11-30T15:25:53.750745227+01:00","level":"INFO","msg":"response","player":"ali","line":"OK Mind the sparks."}
+{"time":"2026-11-30T15:25:54.61464916+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"TALK","params":"npc.blacksmith"}
+{"time":"2026-11-30T15:25:54.614694299+01:00","level":"INFO","msg":"world_npc_talk","player":"ali","npc":"npc.blacksmith"}
+{"time":"2026-11-30T15:25:54.614704059+01:00","level":"INFO","msg":"response","player":"ali","line":"OK A red goblin stole my best ore."}
+{"time":"2026-11-30T15:25:57.845919499+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:25:57.845961466+01:00","level":"INFO","msg":"world_player_moved","player":"ali","from":"loc.forge","to":"loc.market"}
+{"time":"2026-11-30T15:25:57.845978831+01:00","level":"INFO","msg":"response","player":"ali","line":"OK room=loc.market"}
+{"time":"2026-11-30T15:25:57.851982276+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:25:57.852039054+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"ali\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\"item.leather_cap\":1},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T15:25:59.742561834+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"TAKE","params":"item.leather_cap"}
+{"time":"2026-11-30T15:25:59.742611736+01:00","level":"INFO","msg":"world_item_taken","player":"ali","item":"item.leather_cap","room":"loc.market"}
+{"time":"2026-11-30T15:25:59.742634886+01:00","level":"INFO","msg":"response","player":"ali","line":"OK taken=item.leather_cap"}
+{"time":"2026-11-30T15:25:59.748778926+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:25:59.748865351+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"ali\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T15:26:01.702422916+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T15:26:01.702471097+01:00","level":"INFO","msg":"world_player_moved","player":"ali","from":"loc.market","to":"loc.square"}
+{"time":"2026-11-30T15:26:01.702484008+01:00","level":"INFO","msg":"response","player":"ali","line":"OK room=loc.square"}
+{"time":"2026-11-30T15:26:01.708453289+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:26:01.708513788+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"ali\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:26:05.078246094+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:26:05.078289429+01:00","level":"INFO","msg":"world_player_moved","player":"ali","from":"loc.square","to":"loc.gate"}
+{"time":"2026-11-30T15:26:05.078306389+01:00","level":"INFO","msg":"response","player":"ali","line":"OK room=loc.gate"}
+{"time":"2026-11-30T15:26:05.083155627+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:26:05.083226611+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.gate\",\"name\":\"Village Gate\",\"description\":\"A wooden gate marks the edge of the village. Beyond it, the wilds.\",\"exits\":{\"north\":\"loc.square\",\"south\":\"loc.road\",\"west\":\"loc.meadow\"}},\"players\":[\"ali\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.guard\"]}"}
+{"time":"2026-11-30T15:26:07.598559909+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:26:07.598616649+01:00","level":"INFO","msg":"world_player_moved","player":"ali","from":"loc.gate","to":"loc.road"}
+{"time":"2026-11-30T15:26:07.598642416+01:00","level":"INFO","msg":"response","player":"ali","line":"OK room=loc.road"}
+{"time":"2026-11-30T15:26:07.60531314+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:26:07.605418042+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.road\",\"name\":\"Old Road\",\"description\":\"A cracked road. To the east, the mouth of a cave gapes in the hillside.\",\"exits\":{\"east\":\"loc.cave\",\"north\":\"loc.gate\",\"west\":\"loc.forest\"}},\"players\":[\"ali\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:26:10.773953683+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T15:26:10.773992234+01:00","level":"INFO","msg":"world_player_moved","player":"ali","from":"loc.road","to":"loc.cave"}
+{"time":"2026-11-30T15:26:10.774006033+01:00","level":"INFO","msg":"world_item_spawned","item":"item.lucky_ring","room":"loc.cave"}
+{"time":"2026-11-30T15:26:10.774035077+01:00","level":"INFO","msg":"response","player":"ali","line":"OK room=loc.cave"}
+{"time":"2026-11-30T15:26:10.779625373+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:26:10.779692493+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.cave\",\"name\":\"Goblin Cave\",\"description\":\"A damp cave that smells of smoke. Something glints among the bones in the corner.\",\"exits\":{\"west\":\"loc.road\"}},\"players\":[\"ali\"],\"items\":[\"item.lucky_ring\"],\"item_counts\":{\"item.lucky_ring\":2},\"npcs\":[\"npc.goblin_red\"]}"}
+{"time":"2026-11-30T15:26:11.280713027+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:26:11.28077341+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.cave\",\"name\":\"Goblin Cave\",\"description\":\"A damp cave that smells of smoke. Something glints among the bones in the corner.\",\"exits\":{\"west\":\"loc.road\"}},\"players\":[\"ali\"],\"items\":[\"item.lucky_ring\"],\"item_counts\":{\"item.lucky_ring\":2},\"npcs\":[\"npc.goblin_red\"]}"}
+{"time":"2026-11-30T15:26:12.565571784+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"ATTACK","params":"npc.goblin_red"}
+{"time":"2026-11-30T15:26:12.565639058+01:00","level":"INFO","msg":"world_combat","room":"loc.cave","event":"ali hits Red Goblin for 10"}
+{"time":"2026-11-30T15:26:12.565654+01:00","level":"INFO","msg":"world_combat","room":"loc.cave","event":"The Red Goblin throws a burning torch at you! ali takes 9 damage"}
+{"time":"2026-11-30T15:26:12.565734906+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"attacker_hp\":91,\"target_hp\":30,\"damage\":10,\"status\":\"combat\"}"}
+{"time":"2026-11-30T15:26:15.493640453+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"ATTACK","params":"npc.goblin_red"}
+{"time":"2026-11-30T15:26:15.493686029+01:00","level":"INFO","msg":"world_combat","room":"loc.cave","event":"ali hits Red Goblin for 10"}
+{"time":"2026-11-30T15:26:15.493699205+01:00","level":"INFO","msg":"world_combat","room":"loc.cave","event":"The Red Goblin throws a burning torch at you! ali takes 9 damage"}
+{"time":"2026-11-30T15:26:15.493713357+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"attacker_hp\":82,\"target_hp\":20,\"damage\":10,\"status\":\"combat\"}"}
+{"time":"2026-11-30T15:26:17.909973116+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"ATTACK","params":"npc.goblin_red"}
+{"time":"2026-11-30T15:26:17.910027177+01:00","level":"INFO","msg":"world_combat","room":"loc.cave","event":"The Red Goblin swings a rusty club. ali takes 5 damage"}
+{"time":"2026-11-30T15:26:17.910069427+01:00","level":"INFO","msg":"world_combat","room":"loc.cave","event":"ali hits Red Goblin for 10"}
+{"time":"2026-11-30T15:26:17.910083951+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"attacker_hp\":77,\"target_hp\":10,\"damage\":10,\"status\":\"combat\"}"}
+{"time":"2026-11-30T15:26:20.166308903+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"ATTACK","params":"npc.goblin_red"}
+{"time":"2026-11-30T15:26:20.166357358+01:00","level":"INFO","msg":"world_combat","room":"loc.cave","event":"ali hits Red Goblin for 10"}
+{"time":"2026-11-30T15:26:20.166369514+01:00","level":"INFO","msg":"world_combat","room":"loc.cave","event":"Red Goblin has been defeated by ali"}
+{"time":"2026-11-30T15:26:20.166383196+01:00","level":"INFO","msg":"quest_progress","player":"ali","quest":"q.red_goblin","progress":"1/1"}
+{"time":"2026-11-30T15:26:20.16639709+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"attacker_hp\":77,\"target_hp\":0,\"damage\":10,\"status\":\"victory\"}"}
+{"time":"2026-11-30T15:26:20.674744112+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:26:20.674821006+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.cave\",\"name\":\"Goblin Cave\",\"description\":\"A damp cave that smells of smoke. Something glints among the bones in the corner.\",\"exits\":{\"west\":\"loc.road\"}},\"players\":[\"ali\"],\"items\":[\"item.lucky_ring\"],\"item_counts\":{\"item.lucky_ring\":2},\"npcs\":[]}"}
+{"time":"2026-11-30T15:26:24.774302779+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"TAKE","params":"item.lucky_ring"}
+{"time":"2026-11-30T15:26:24.774358915+01:00","level":"INFO","msg":"world_item_taken","player":"ali","item":"item.lucky_ring","room":"loc.cave"}
+{"time":"2026-11-30T15:26:24.77436974+01:00","level":"INFO","msg":"response","player":"ali","line":"OK taken=item.lucky_ring"}
+{"time":"2026-11-30T15:26:24.780914893+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:26:24.780990247+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.cave\",\"name\":\"Goblin Cave\",\"description\":\"A damp cave that smells of smoke. Something glints among the bones in the corner.\",\"exits\":{\"west\":\"loc.road\"}},\"players\":[\"ali\"],\"items\":[\"item.lucky_ring\"],\"item_counts\":{\"item.lucky_ring\":1},\"npcs\":[]}"}
+{"time":"2026-11-30T15:26:25.925797657+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"TAKE","params":"item.lucky_ring"}
+{"time":"2026-11-30T15:26:25.925857781+01:00","level":"INFO","msg":"world_item_taken","player":"ali","item":"item.lucky_ring","room":"loc.cave"}
+{"time":"2026-11-30T15:26:25.925868772+01:00","level":"INFO","msg":"response","player":"ali","line":"OK taken=item.lucky_ring"}
+{"time":"2026-11-30T15:26:25.932982553+01:00","level":"INFO","msg":"command","conn_id":1,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:26:25.933053944+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.cave\",\"name\":\"Goblin Cave\",\"description\":\"A damp cave that smells of smoke. Something glints among the bones in the corner.\",\"exits\":{\"west\":\"loc.road\"}},\"players\":[\"ali\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:33:40.030390617+01:00","level":"INFO","msg":"client_disconnected","conn_id":1,"addr":"127.0.0.1:32840"}
+{"time":"2026-11-30T15:33:40.059332105+01:00","level":"INFO","msg":"client_connected","conn_id":2,"addr":"127.0.0.1:60324"}
+{"time":"2026-11-30T15:33:43.68110528+01:00","level":"INFO","msg":"command","conn_id":2,"player":"","cmd":"CONNECT","params":"ali"}
+{"time":"2026-11-30T15:33:43.681157552+01:00","level":"INFO","msg":"response","player":"ali","line":"OK connected"}
+{"time":"2026-11-30T15:33:43.681172103+01:00","level":"INFO","msg":"client_logged","username":"ali","addr":"127.0.0.1:60324"}
+{"time":"2026-11-30T15:33:43.687372927+01:00","level":"INFO","msg":"command","conn_id":2,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:33:43.687501142+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"ali\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:33:47.385289835+01:00","level":"INFO","msg":"command","conn_id":2,"player":"ali","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T15:33:47.385326835+01:00","level":"INFO","msg":"world_player_moved","player":"ali","from":"loc.square","to":"loc.market"}
+{"time":"2026-11-30T15:33:47.385342133+01:00","level":"INFO","msg":"world_item_spawned","item":"item.leather_cap","room":"loc.market"}
+{"time":"2026-11-30T15:33:47.385374811+01:00","level":"INFO","msg":"response","player":"ali","line":"OK room=loc.market"}
+{"time":"2026-11-30T15:33:47.392285031+01:00","level":"INFO","msg":"command","conn_id":2,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:33:47.39235669+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"ali\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\"item.leather_cap\":1},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T15:33:47.8927602+01:00","level":"INFO","msg":"command","conn_id":2,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:33:47.892831653+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"ali\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\"item.leather_cap\":1},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T15:33:48.256899971+01:00","level":"INFO","msg":"command","conn_id":2,"player":"ali","cmd":"MOVE","params":"west"}
+{"time":"2026-11-30T15:33:48.256945185+01:00","level":"INFO","msg":"world_player_moved","player":"ali","from":"loc.market","to":"loc.square"}
+{"time":"2026-11-30T15:33:48.25701331+01:00","level":"INFO","msg":"response","player":"ali","line":"OK room=loc.square"}
+{"time":"2026-11-30T15:33:48.263770325+01:00","level":"INFO","msg":"command","conn_id":2,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:33:48.263825931+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. Paths lead in every direction.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate\"}},\"players\":[\"ali\"],\"items\":[],\"item_counts\":{},\"npcs\":[]}"}
+{"time":"2026-11-30T15:33:49.328375109+01:00","level":"INFO","msg":"command","conn_id":2,"player":"ali","cmd":"MOVE","params":"north"}
+{"time":"2026-11-30T15:33:49.328421724+01:00","level":"INFO","msg":"world_player_moved","player":"ali","from":"loc.square","to":"loc.bakery"}
+{"time":"2026-11-30T15:33:49.328452582+01:00","level":"INFO","msg":"response","player":"ali","line":"OK room=loc.bakery"}
+{"time":"2026-11-30T15:33:49.334807966+01:00","level":"INFO","msg":"command","conn_id":2,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:33:49.334880908+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\"}},\"players\":[\"ali\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.baker\"]}"}
+{"time":"2026-11-30T15:33:50.647877582+01:00","level":"INFO","msg":"command","conn_id":2,"player":"ali","cmd":"TALK","params":"npc.baker"}
+{"time":"2026-11-30T15:33:50.647918384+01:00","level":"INFO","msg":"world_npc_talk","player":"ali","npc":"npc.baker"}
+{"time":"2026-11-30T15:33:50.647926794+01:00","level":"INFO","msg":"response","player":"ali","line":"OK Welcome to my bakery!"}
+{"time":"2026-11-30T15:33:52.168861105+01:00","level":"INFO","msg":"command","conn_id":2,"player":"ali","cmd":"MOVE","params":"east"}
+{"time":"2026-11-30T15:33:52.168895252+01:00","level":"INFO","msg":"world_player_moved","player":"ali","from":"loc.bakery","to":"loc.forge"}
+{"time":"2026-11-30T15:33:52.168908702+01:00","level":"INFO","msg":"response","player":"ali","line":"OK room=loc.forge"}
+{"time":"2026-11-30T15:33:52.174993503+01:00","level":"INFO","msg":"command","conn_id":2,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:33:52.175065049+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.forge\",\"name\":\"Blacksmith's Forge\",\"description\":\"Heat rolls off the anvil. Tools and half-finished blades hang on the walls.\",\"exits\":{\"south\":\"loc.market\",\"west\":\"loc.bakery\"}},\"players\":[\"ali\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.blacksmith\"]}"}
+{"time":"2026-11-30T15:33:54.135921847+01:00","level":"INFO","msg":"command","conn_id":2,"player":"ali","cmd":"MOVE","params":"south"}
+{"time":"2026-11-30T15:33:54.135961383+01:00","level":"INFO","msg":"world_player_moved","player":"ali","from":"loc.forge","to":"loc.market"}
+{"time":"2026-11-30T15:33:54.135973175+01:00","level":"INFO","msg":"response","player":"ali","line":"OK room=loc.market"}
+{"time":"2026-11-30T15:33:54.141380413+01:00","level":"INFO","msg":"command","conn_id":2,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:33:54.141439249+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"ali\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\"item.leather_cap\":1},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T15:33:55.000613771+01:00","level":"INFO","msg":"command","conn_id":2,"player":"ali","cmd":"TAKE","params":"item.leather_cap"}
+{"time":"2026-11-30T15:33:55.000660264+01:00","level":"INFO","msg":"world_item_taken","player":"ali","item":"item.leather_cap","room":"loc.market"}
+{"time":"2026-11-30T15:33:55.000692994+01:00","level":"INFO","msg":"response","player":"ali","line":"OK taken=item.leather_cap"}
+{"time":"2026-11-30T15:33:55.008505241+01:00","level":"INFO","msg":"command","conn_id":2,"player":"ali","cmd":"LOOK","params":""}
+{"time":"2026-11-30T15:33:55.008600239+01:00","level":"INFO","msg":"response","player":"ali","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A merchant waves at you.\",\"exits\":{\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"ali\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.merchant\"]}"}
+{"time":"2026-11-30T15:34:39.581013519+01:00","level":"INFO","msg":"server_shutting_down"}
+{"time":"2026-11-30T15:34:39.581146313+01:00","level":"INFO","msg":"client_disconnected","conn_id":2,"addr":"127.0.0.1:60324"}

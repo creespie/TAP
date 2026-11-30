@@ -1,25 +1,173 @@
-<h1>TAP</h1>
-<pre id="log"></pre>
-<form id="cmdform">
-  <input id="cmd" autocomplete="off" autofocus>
-  <button>Send</button>
-</form>
-<script>
-  const log = document.getElementById("log");
-  const events = new EventSource("/events");
-  events.onmessage = (e) => {
-    log.textContent += e.data + "\n";
-  };
-  function send(command) {
-  log.textContent += "> " + command + "\n";
-  fetch("/send", { method: "POST", body: command });
-}
-document.getElementById("cmdform").onsubmit = (e) => {
-  e.preventDefault();
-  const input = document.getElementById("cmd");
-  if (input.value.trim() !== "") {
-    send(input.value);
-  }
-  input.value = "";
-};
-</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TAP</title>
+</head>
+<body>
+  <h1>TAP</h1>
+
+  <section id="room">
+    <h2 id="room-name">—</h2>
+    <p id="room-desc"></p>
+    <div>Exits: <span id="room-exits"></span></div>
+    <div>Items: <span id="room-items"></span></div>
+    <div>NPCs: <span id="room-npcs"></span></div>
+    <div>Players here: <span id="room-players"></span></div>
+    <div>Players online: <span id="online">?</span></div>
+  </section>
+
+  <pre id="log"></pre>
+
+  <form id="cmdform">
+    <input id="cmd" autocomplete="off" autofocus>
+    <button>Send</button>
+  </form>
+
+  <script>
+    const log = document.getElementById("log");
+    const events = new EventSource("/events");
+    const pending = []; // commands sent and still waiting for their OK/ERR
+
+    // ---------- sending ----------
+
+    // send sends a command to the game server and remembers it,
+    // so that the next OK/ERR can be matched to it.
+    function send(command) {
+      const name = command.split(" ")[0].toUpperCase(); // "move north" -> "MOVE"
+      pending.push({ name: name, text: command });
+      logLine("> " + command);
+      fetch("/send", { method: "POST", body: command });
+    }
+
+    document.getElementById("cmdform").onsubmit = (e) => {
+      e.preventDefault(); // a form would reload the page: we do not want that
+      const input = document.getElementById("cmd");
+      if (input.value.trim() !== "") {
+        send(input.value);
+      }
+      input.value = "";
+    };
+
+    // button returns a button that sends command when clicked.
+    function button(label, command) {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.onclick = () => send(command);
+      return b;
+    }
+
+    // ---------- receiving ----------
+
+    events.onmessage = (e) => {
+      const line = e.data;
+      if (line.startsWith("EVT ")) {
+        handleEvent(line);
+      } else if (line.startsWith("OK hello")) {
+        logLine(line); // the greeting answers no command
+      } else if (line.startsWith("OK") || line.startsWith("ERR")) {
+        const cmd = pending.shift(); // the oldest command still waiting
+        handleResponse(cmd, line);
+      } else {
+        logLine(line); // unknown line: just show it
+      }
+    };
+
+    function logLine(text) {
+      log.textContent += text + "\n";
+    }
+
+    function handleEvent(line) {
+      logLine(line);
+      if (line.startsWith("EVT STATS players=")) {
+        document.getElementById("online").textContent = line.slice("EVT STATS players=".length);
+      } else if (line.startsWith("EVT ROOM PRESENCE ") ||
+                 line.startsWith("EVT ROOM ITEM ") ||
+                 line.startsWith("EVT ROOM NPC ")) {
+        scheduleLook(); // something changed in the room: refresh it
+      }
+    }
+
+    // scheduleLook sends one LOOK after half a second of quiet. Many events in a
+    // row (a fight, several players arriving) produce a single LOOK, so the
+    // server's command rate limit is never hit.
+    let lookTimer = null;
+    function scheduleLook() {
+      clearTimeout(lookTimer);
+      lookTimer = setTimeout(() => send("LOOK"), 500);
+    }
+
+    function handleResponse(cmd, line) {
+      logLine(line);
+      if (!cmd || !line.startsWith("OK")) {
+        return; // errors: for now it is enough to show them
+      }
+      switch (cmd.name) {
+        case "CONNECT":
+        case "MOVE":
+        case "TAKE":
+        case "DROP":
+          send("LOOK"); // the room changed: ask what it looks like now
+          break;
+        case "LOOK":
+          renderRoom(parseJSON(line));
+          break;
+      }
+    }
+
+    // parseJSON reads the JSON after "OK ", or returns null if it is not valid JSON.
+    function parseJSON(line) {
+      try {
+        return JSON.parse(line.slice(3));
+      } catch (err) {
+        return null;
+      }
+    }
+
+    // ---------- room panel ----------
+
+    function renderRoom(data) {
+      if (!data || !data.room) {
+        return;
+      }
+      document.getElementById("room-name").textContent = data.room.name;
+      document.getElementById("room-desc").textContent = data.room.description;
+
+      // exits: one button per direction
+      const exits = document.getElementById("room-exits");
+      exits.replaceChildren();
+      for (const dir of Object.keys(data.room.exits)) {
+        exits.append(button(dir + " → " + data.room.exits[dir], "MOVE " + dir), " ");
+      }
+
+      // items: one entry per type, with how many there are
+      const counts = data.item_counts || countDuplicates(data.items);
+      const items = document.getElementById("room-items");
+      items.replaceChildren();
+      for (const id of Object.keys(counts)) {
+        items.append(id + " ×" + counts[id] + " ", button("take", "TAKE " + id), " ");
+      }
+
+      // npcs: talk, quest, attack
+      const npcs = document.getElementById("room-npcs");
+      npcs.replaceChildren();
+      for (const id of data.npcs) {
+        npcs.append(id + " ", button("talk", "TALK " + id), button("quest", "QUEST " + id),
+          button("attack", "ATTACK " + id), " ");
+      }
+
+      document.getElementById("room-players").textContent =
+        data.players.length + " (" + data.players.join(", ") + ")";
+    }
+
+    // countDuplicates turns ["a","a","b"] into {a: 2, b: 1}.
+    function countDuplicates(list) {
+      const counts = {};
+      for (const x of list) {
+        counts[x] = (counts[x] || 0) + 1;
+      }
+      return counts;
+    }
+  </script>
+</body>
+</html>
