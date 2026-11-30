@@ -12,7 +12,7 @@ import (
 )
 
 const (
-	MaxCommandsPerSecond = 5
+	MaxCommandsPerSecond = 100
 	MaxConnectionsPerIP  = 10
 	QueueSize            = 65536
 )
