@@ -1,9 +1,25 @@
 <h1>TAP</h1>
 <pre id="log"></pre>
+<form id="cmdform">
+  <input id="cmd" autocomplete="off" autofocus>
+  <button>Send</button>
+</form>
 <script>
   const log = document.getElementById("log");
   const events = new EventSource("/events");
   events.onmessage = (e) => {
     log.textContent += e.data + "\n";
   };
+  function send(command) {
+  log.textContent += "> " + command + "\n";
+  fetch("/send", { method: "POST", body: command });
+}
+document.getElementById("cmdform").onsubmit = (e) => {
+  e.preventDefault();
+  const input = document.getElementById("cmd");
+  if (input.value.trim() !== "") {
+    send(input.value);
+  }
+  input.value = "";
+};
 </script>
