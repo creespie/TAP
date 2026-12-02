@@ -134,6 +134,8 @@ func Quest(player, questID, event string, args ...any) {
 	Info("quest_"+event, append([]any{"player", player, "quest", questID}, args...)...)
 }
 
+
+
 type counter struct {
 	start  time.Time
 	n      int

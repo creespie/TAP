@@ -22,17 +22,17 @@ func HandleGroupCreate(w *world.World, player *world.Player) {
 
 func HandleGroupInvite(w *world.World, player string, sender *world.Player) {
 	if sender.Group == nil {
-		Send(sender, "404 NOT_IN_A_GROUP")
+		Send(sender, "ERR 404 NOT_IN_A_GROUP")
 		return
 	}
 	invited := w.Players[player]
 	if invited == nil {
-		Send(sender, "404 PLAYER_NOT_FOUND")
+		Send(sender, "ERR 404 PLAYER_NOT_FOUND")
 		return
 	}
 	invited.Invites[strconv.Itoa(sender.Group.Id)] = sender.Group
 	Send(sender, "OK")
-	Send(invited, "You are now invited to group "+strconv.Itoa(sender.Group.Id))
+	Send(invited, "EVT GROUP INVITE You are now invited to group "+strconv.Itoa(sender.Group.Id))
 }
 
 func HandleGroupJoin(w *world.World, groupId string, player *world.Player) {
@@ -51,6 +51,7 @@ func HandleGroupJoin(w *world.World, groupId string, player *world.Player) {
 		return
 	}
 	player.Group = group
+	SendToAll(group.Players, "EVT GROUP JOIN player joined " + player.Name )
 	group.Players[player.Name] = player
 	Send(player, "OK group="+strconv.Itoa(group.Id))
 	delete(player.Invites, groupId)
@@ -58,10 +59,11 @@ func HandleGroupJoin(w *world.World, groupId string, player *world.Player) {
 
 func HandleGroupLeave(w *world.World, player *world.Player) {
 	if player.Group == nil {
-		Send(player, "ERR 404 NOT_IN_A_GROUP")
+		Send(player, "ERR 401 NOT_IN_A_GROUP")
 		return
 	}
 	delete(player.Group.Players, player.Name)
+	SendToAll(group.Players, "EVT GROUP LEFT player left " + player.Name )
 	player.Group = nil
 	Send(player, "OK")
 }

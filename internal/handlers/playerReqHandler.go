@@ -17,13 +17,14 @@ func HandleConnect(conn net.Conn, name string, w *world.World) {
 		name == "" ||
 		len(strings.Fields(name)) != 1 ||
 		strings.IndexFunc(name, unicode.IsControl) >= 0 {
-
+		logger.Warn(name  + "name already in use for :" + conn.RemoteAddr().String())
 		fmt.Fprintln(conn, "ERR 400 BAD_REQUEST")
 		return
 	}
 
 	//check se lo username siste gia
 	if _, exists := w.Players[name]; exists {
+		logger.Warn(name  + "already exist for:" + conn.RemoteAddr().String())
 		fmt.Fprintln(conn, "ERR 201 NAME_IN_USE")
 		return
 	}

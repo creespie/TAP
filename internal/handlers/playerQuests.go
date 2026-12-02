@@ -21,10 +21,10 @@ func HandleQuest(w *world.World, player *world.Player, npcName string) {
 
 	// first time: accept automatically
 	if !has {
-		for _, req := range q.Requires {
+		for _, req := range def.Requires {
 			done, ok := player.Quests[req]
 			if !ok || !done.Completed {
-				Send(player, "ERR 412 QUEST_LOCKED, e fai return")
+				Send(player, "ERR 412 QUEST_LOCKED")
 				return
 			}
 		}
@@ -57,6 +57,7 @@ func HandleQuest(w *world.World, player *world.Player, npcName string) {
 	}
 	q.Completed = true
 	player.Quests[def.Id] = q
+	logger.Quest(player.Name, q.Id, "completed", "reward", q.Reward)
 	sendQuest(player, q, "completed", "")
 }
 
@@ -76,6 +77,7 @@ func HandleAbandonQuest(w *world.World, player *world.Player, questId string) {
 	}
 	if q.Completed {
 		Send(player, "ERR 412 QUEST_ALREADY_COMPLETED")
+		return
 	}
 	delete(player.Quests, q.Id)
 	logger.Quest(player.Name, q.Id, "abandoned")
