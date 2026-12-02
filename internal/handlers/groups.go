@@ -30,6 +30,10 @@ func HandleGroupInvite(w *world.World, player string, sender *world.Player) {
 		Send(sender, "ERR 404 PLAYER_NOT_FOUND")
 		return
 	}
+	if invited.Name == sender.Name{
+		Send(sender, "ERR 413 SELF_INVITE_NOT_ALLOWED")
+		return
+	}
 	invited.Invites[strconv.Itoa(sender.Group.Id)] = sender.Group
 	Send(sender, "OK")
 	Send(invited, "EVT GROUP INVITE You are now invited to group "+strconv.Itoa(sender.Group.Id))
@@ -63,7 +67,7 @@ func HandleGroupLeave(w *world.World, player *world.Player) {
 		return
 	}
 	delete(player.Group.Players, player.Name)
-	SendToAll(group.Players, "EVT GROUP LEFT player left " + player.Name )
+	SendToAll(player.Group.Players, "EVT GROUP LEFT player left " + player.Name )
 	player.Group = nil
 	Send(player, "OK")
 }

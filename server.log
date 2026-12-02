@@ -1115,3 +1115,113 @@
 {"time":"2026-11-30T16:41:07.455454189+01:00","level":"INFO","msg":"response","player":"anna","line":"OK []"}
 {"time":"2026-11-30T16:59:41.398273839+01:00","level":"INFO","msg":"server_shutting_down"}
 {"time":"2026-11-30T16:59:41.398448108+01:00","level":"INFO","msg":"client_disconnected","conn_id":1,"addr":"127.0.0.1:60568"}
+{"time":"2026-12-02T15:06:41.448892282+01:00","level":"INFO","msg":"world_loaded","rooms":37,"items":41,"npcs":35,"quests":14,"seed":1796220401448878565}
+{"time":"2026-12-02T15:06:41.449051666+01:00","level":"INFO","msg":"server_listening","addr":"[::]:4242"}
+{"time":"2026-12-02T15:07:04.94547118+01:00","level":"INFO","msg":"client_connected","conn_id":1,"addr":"127.0.0.1:38944"}
+{"time":"2026-12-02T15:07:06.720603661+01:00","level":"INFO","msg":"command","conn_id":1,"player":"","cmd":"CONNECT","params":"ciao"}
+{"time":"2026-12-02T15:07:06.720634674+01:00","level":"INFO","msg":"response","player":"ciao","line":"OK connected"}
+{"time":"2026-12-02T15:07:06.720642383+01:00","level":"INFO","msg":"client_logged","username":"ciao","addr":"127.0.0.1:38944"}
+{"time":"2026-12-02T15:07:19.186279253+01:00","level":"INFO","msg":"client_connected","conn_id":2,"addr":"127.0.0.1:48572"}
+{"time":"2026-12-02T15:07:19.187863619+01:00","level":"INFO","msg":"command","conn_id":2,"player":"","cmd":"CONNECT","params":"ciao"}
+{"time":"2026-12-02T15:07:19.187876982+01:00","level":"WARN","msg":"ciaoalready exist for:127.0.0.1:48572"}
+{"time":"2026-12-02T15:07:21.377316343+01:00","level":"INFO","msg":"command","conn_id":2,"player":"","cmd":"CONNECT","params":"daje"}
+{"time":"2026-12-02T15:07:21.377354349+01:00","level":"INFO","msg":"response","player":"daje","line":"OK connected"}
+{"time":"2026-12-02T15:07:21.377364519+01:00","level":"INFO","msg":"client_logged","username":"daje","addr":"127.0.0.1:48572"}
+{"time":"2026-12-02T15:07:21.638093225+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"LOOK","params":""}
+{"time":"2026-12-02T15:07:21.638193684+01:00","level":"INFO","msg":"response","player":"daje","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. The bakery is to the north, the market to the east, the tavern to the west and the village gate to the south.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate"}
+{"time":"2026-12-02T15:07:21.898340872+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"STATUS","params":""}
+{"time":"2026-12-02T15:07:21.898408103+01:00","level":"INFO","msg":"response","player":"daje","line":"OK {\"hp\":100,\"max_hp\":100,\"status\":\"healthy\",\"attack\":10,\"defense\":0,\"speed\":10,\"luck\":0,\"equipment\":{}}"}
+{"time":"2026-12-02T15:07:22.158394113+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"INVENTORY","params":""}
+{"time":"2026-12-02T15:07:22.158418508+01:00","level":"INFO","msg":"response","player":"daje","line":"OK []"}
+{"time":"2026-12-02T15:07:22.418541147+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"QUESTS","params":""}
+{"time":"2026-12-02T15:07:22.418572101+01:00","level":"INFO","msg":"response","player":"daje","line":"OK []"}
+{"time":"2026-12-02T15:07:34.705818503+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"LOOK","params":""}
+{"time":"2026-12-02T15:07:34.705847372+01:00","level":"INFO","msg":"response","player":"daje","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. The bakery is to the north, the market to the east, the tavern to the west and the village gate to the south.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate"}
+{"time":"2026-12-02T15:08:00.088944276+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"MOVE","params":"east"}
+{"time":"2026-12-02T15:08:00.088965663+01:00","level":"INFO","msg":"world_player_moved","player":"daje","from":"loc.square","to":"loc.market"}
+{"time":"2026-12-02T15:08:00.088989709+01:00","level":"INFO","msg":"response","player":"daje","line":"OK room=loc.market"}
+{"time":"2026-12-02T15:08:00.349698736+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"LOOK","params":""}
+{"time":"2026-12-02T15:08:00.349756141+01:00","level":"INFO","msg":"response","player":"daje","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A crooked sign to the east points to the alchemist's shop.\",\"exits\":{\"east\":\"loc.alchemist\",\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"daje\"],\"items\":[\"item.apple\",\"item.leather_cap\"],\"it"}
+{"time":"2026-12-02T15:08:14.784696118+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"TAKE","params":"item.apple"}
+{"time":"2026-12-02T15:08:14.784713811+01:00","level":"INFO","msg":"world_item_taken","player":"daje","item":"item.apple","room":"loc.market"}
+{"time":"2026-12-02T15:08:14.78471656+01:00","level":"INFO","msg":"response","player":"daje","line":"OK taken=item.apple"}
+{"time":"2026-12-02T15:08:15.044847987+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"LOOK","params":""}
+{"time":"2026-12-02T15:08:15.044883222+01:00","level":"INFO","msg":"response","player":"daje","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A crooked sign to the east points to the alchemist's shop.\",\"exits\":{\"east\":\"loc.alchemist\",\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"daje\"],\"items\":[\"item.leather_cap\"],\"item_counts\":{\""}
+{"time":"2026-12-02T15:08:15.305027236+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"INVENTORY","params":""}
+{"time":"2026-12-02T15:08:15.305044458+01:00","level":"INFO","msg":"response","player":"daje","line":"OK [\"item.apple\"]"}
+{"time":"2026-12-02T15:08:15.564698463+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"QUESTS","params":""}
+{"time":"2026-12-02T15:08:15.564714375+01:00","level":"INFO","msg":"response","player":"daje","line":"OK []"}
+{"time":"2026-12-02T15:08:16.097247706+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"TAKE","params":"item.leather_cap"}
+{"time":"2026-12-02T15:08:16.097264584+01:00","level":"INFO","msg":"world_item_taken","player":"daje","item":"item.leather_cap","room":"loc.market"}
+{"time":"2026-12-02T15:08:16.097267518+01:00","level":"INFO","msg":"response","player":"daje","line":"OK taken=item.leather_cap"}
+{"time":"2026-12-02T15:08:16.358111634+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"LOOK","params":""}
+{"time":"2026-12-02T15:08:16.358154025+01:00","level":"INFO","msg":"response","player":"daje","line":"OK {\"room\":{\"id\":\"loc.market\",\"name\":\"Market Street\",\"description\":\"Colourful stalls line the street. A crooked sign to the east points to the alchemist's shop.\",\"exits\":{\"east\":\"loc.alchemist\",\"north\":\"loc.forge\",\"west\":\"loc.square\"}},\"players\":[\"daje\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.merc"}
+{"time":"2026-12-02T15:08:16.618757+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"INVENTORY","params":""}
+{"time":"2026-12-02T15:08:16.61877501+01:00","level":"INFO","msg":"response","player":"daje","line":"OK [\"item.apple\",\"item.leather_cap\"]"}
+{"time":"2026-12-02T15:08:16.879269336+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"QUESTS","params":""}
+{"time":"2026-12-02T15:08:16.879287038+01:00","level":"INFO","msg":"response","player":"daje","line":"OK []"}
+{"time":"2026-12-02T15:08:17.577432779+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"MOVE","params":"north"}
+{"time":"2026-12-02T15:08:17.577447721+01:00","level":"INFO","msg":"world_player_moved","player":"daje","from":"loc.market","to":"loc.forge"}
+{"time":"2026-12-02T15:08:17.577452718+01:00","level":"INFO","msg":"response","player":"daje","line":"OK room=loc.forge"}
+{"time":"2026-12-02T15:08:17.837297453+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"LOOK","params":""}
+{"time":"2026-12-02T15:08:17.837332073+01:00","level":"INFO","msg":"response","player":"daje","line":"OK {\"room\":{\"id\":\"loc.forge\",\"name\":\"Blacksmith's Forge\",\"description\":\"Heat rolls off the anvil. Tools and half-finished blades hang on the walls.\",\"exits\":{\"south\":\"loc.market\",\"west\":\"loc.bakery\"}},\"players\":[\"daje\"],\"items\":[\"item.dagger\"],\"item_counts\":{\"item.dagger\":1},\"npcs\":[\"npc.blacksmith\""}
+{"time":"2026-12-02T15:08:18.504751561+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"TAKE","params":"item.dagger"}
+{"time":"2026-12-02T15:08:18.504768715+01:00","level":"INFO","msg":"world_item_taken","player":"daje","item":"item.dagger","room":"loc.forge"}
+{"time":"2026-12-02T15:08:18.504771394+01:00","level":"INFO","msg":"response","player":"daje","line":"OK taken=item.dagger"}
+{"time":"2026-12-02T15:08:18.764518347+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"LOOK","params":""}
+{"time":"2026-12-02T15:08:18.764549203+01:00","level":"INFO","msg":"response","player":"daje","line":"OK {\"room\":{\"id\":\"loc.forge\",\"name\":\"Blacksmith's Forge\",\"description\":\"Heat rolls off the anvil. Tools and half-finished blades hang on the walls.\",\"exits\":{\"south\":\"loc.market\",\"west\":\"loc.bakery\"}},\"players\":[\"daje\"],\"items\":[],\"item_counts\":{},\"npcs\":[\"npc.blacksmith\"]}"}
+{"time":"2026-12-02T15:08:19.024048149+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"INVENTORY","params":""}
+{"time":"2026-12-02T15:08:19.024073371+01:00","level":"INFO","msg":"response","player":"daje","line":"OK [\"item.apple\",\"item.dagger\",\"item.leather_cap\"]"}
+{"time":"2026-12-02T15:08:19.284808894+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"QUESTS","params":""}
+{"time":"2026-12-02T15:08:19.284824792+01:00","level":"INFO","msg":"response","player":"daje","line":"OK []"}
+{"time":"2026-12-02T15:08:19.544670318+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"MOVE","params":"west"}
+{"time":"2026-12-02T15:08:19.544687729+01:00","level":"INFO","msg":"world_player_moved","player":"daje","from":"loc.forge","to":"loc.bakery"}
+{"time":"2026-12-02T15:08:19.54469407+01:00","level":"INFO","msg":"world_item_spawned","item":"item.bread","room":"loc.bakery"}
+{"time":"2026-12-02T15:08:19.544697039+01:00","level":"INFO","msg":"response","player":"daje","line":"OK room=loc.bakery"}
+{"time":"2026-12-02T15:08:19.804380613+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"LOOK","params":""}
+{"time":"2026-12-02T15:08:19.804423865+01:00","level":"INFO","msg":"response","player":"daje","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread. A doorway to the west leads to the chapel, the forge glows to the east.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\",\"west\":\"loc.chapel\"}},\"players\":[\"daje\"],\"items\":[\"item.b"}
+{"time":"2026-12-02T15:08:20.064639989+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"LOOK","params":""}
+{"time":"2026-12-02T15:08:20.064672883+01:00","level":"INFO","msg":"response","player":"daje","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread. A doorway to the west leads to the chapel, the forge glows to the east.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\",\"west\":\"loc.chapel\"}},\"players\":[\"daje\"],\"items\":[\"item.b"}
+{"time":"2026-12-02T15:08:20.473138006+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"TAKE","params":"item.bread"}
+{"time":"2026-12-02T15:08:20.473155784+01:00","level":"INFO","msg":"world_item_taken","player":"daje","item":"item.bread","room":"loc.bakery"}
+{"time":"2026-12-02T15:08:20.473159035+01:00","level":"INFO","msg":"response","player":"daje","line":"OK taken=item.bread"}
+{"time":"2026-12-02T15:08:20.734221175+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"LOOK","params":""}
+{"time":"2026-12-02T15:08:20.734262935+01:00","level":"INFO","msg":"response","player":"daje","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread. A doorway to the west leads to the chapel, the forge glows to the east.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\",\"west\":\"loc.chapel\"}},\"players\":[\"daje\"],\"items\":[\"item.b"}
+{"time":"2026-12-02T15:08:20.995369309+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"INVENTORY","params":""}
+{"time":"2026-12-02T15:08:20.995385869+01:00","level":"INFO","msg":"response","player":"daje","line":"OK [\"item.apple\",\"item.bread\",\"item.dagger\",\"item.leather_cap\"]"}
+{"time":"2026-12-02T15:08:21.255075476+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"QUESTS","params":""}
+{"time":"2026-12-02T15:08:21.25509317+01:00","level":"INFO","msg":"response","player":"daje","line":"OK []"}
+{"time":"2026-12-02T15:08:21.516076718+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"TAKE","params":"item.bread"}
+{"time":"2026-12-02T15:08:21.516098056+01:00","level":"INFO","msg":"world_item_taken","player":"daje","item":"item.bread","room":"loc.bakery"}
+{"time":"2026-12-02T15:08:21.516100863+01:00","level":"INFO","msg":"response","player":"daje","line":"OK taken=item.bread"}
+{"time":"2026-12-02T15:08:21.776740342+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"LOOK","params":""}
+{"time":"2026-12-02T15:08:21.776780364+01:00","level":"INFO","msg":"response","player":"daje","line":"OK {\"room\":{\"id\":\"loc.bakery\",\"name\":\"Village Bakery\",\"description\":\"A warm bakery filled with the scent of fresh bread. A doorway to the west leads to the chapel, the forge glows to the east.\",\"exits\":{\"east\":\"loc.forge\",\"south\":\"loc.square\",\"west\":\"loc.chapel\"}},\"players\":[\"daje\"],\"items\":[],\"item"}
+{"time":"2026-12-02T15:08:22.419963989+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"INVENTORY","params":""}
+{"time":"2026-12-02T15:08:22.420007171+01:00","level":"INFO","msg":"response","player":"daje","line":"OK [\"item.apple\",\"item.bread\",\"item.bread\",\"item.dagger\",\"item.leather_cap\"]"}
+{"time":"2026-12-02T15:08:23.419719265+01:00","level":"INFO","msg":"command","conn_id":2,"player":"daje","cmd":"QUESTS","params":""}
+{"time":"2026-12-02T15:08:23.419742929+01:00","level":"INFO","msg":"response","player":"daje","line":"OK []"}
+{"time":"2026-12-02T15:09:44.016131326+01:00","level":"INFO","msg":"client_disconnected","conn_id":2,"addr":"127.0.0.1:48572"}
+{"time":"2026-12-02T15:09:46.193284741+01:00","level":"INFO","msg":"client_disconnected","conn_id":1,"addr":"127.0.0.1:38944"}
+{"time":"2026-12-02T15:09:48.209199441+01:00","level":"INFO","msg":"server_shutting_down"}
+{"time":"2026-12-02T15:10:36.279296183+01:00","level":"INFO","msg":"world_loaded","rooms":37,"items":41,"npcs":35,"quests":14,"seed":1796220636279286439}
+{"time":"2026-12-02T15:10:36.279405431+01:00","level":"INFO","msg":"server_listening","addr":"[::]:4242"}
+{"time":"2026-12-02T15:10:45.978338909+01:00","level":"INFO","msg":"client_connected","conn_id":1,"addr":"127.0.0.1:36628"}
+{"time":"2026-12-02T15:10:45.979763271+01:00","level":"INFO","msg":"command","conn_id":1,"player":"","cmd":"CONNECT","params":"daje"}
+{"time":"2026-12-02T15:10:45.979803847+01:00","level":"INFO","msg":"response","player":"daje","line":"OK connected"}
+{"time":"2026-12-02T15:10:45.979812567+01:00","level":"INFO","msg":"client_logged","username":"daje","addr":"127.0.0.1:36628"}
+{"time":"2026-12-02T15:10:46.24050716+01:00","level":"INFO","msg":"command","conn_id":1,"player":"daje","cmd":"LOOK","params":""}
+{"time":"2026-12-02T15:10:46.240590917+01:00","level":"INFO","msg":"response","player":"daje","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. The bakery is to the north, the market to the east, the tavern to the west and the village gate to the south.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate"}
+{"time":"2026-12-02T15:10:46.500228413+01:00","level":"INFO","msg":"command","conn_id":1,"player":"daje","cmd":"STATUS","params":""}
+{"time":"2026-12-02T15:10:46.500278551+01:00","level":"INFO","msg":"response","player":"daje","line":"OK {\"hp\":100,\"max_hp\":100,\"status\":\"healthy\",\"attack\":10,\"defense\":0,\"speed\":10,\"luck\":0,\"equipment\":{}}"}
+{"time":"2026-12-02T15:10:46.760671444+01:00","level":"INFO","msg":"command","conn_id":1,"player":"daje","cmd":"INVENTORY","params":""}
+{"time":"2026-12-02T15:10:46.760698024+01:00","level":"INFO","msg":"response","player":"daje","line":"OK []"}
+{"time":"2026-12-02T15:10:47.020115756+01:00","level":"INFO","msg":"command","conn_id":1,"player":"daje","cmd":"QUESTS","params":""}
+{"time":"2026-12-02T15:10:47.020149418+01:00","level":"INFO","msg":"response","player":"daje","line":"OK []"}
+{"time":"2026-12-02T15:10:54.656859511+01:00","level":"INFO","msg":"command","conn_id":1,"player":"daje","cmd":"GROUP","params":"CREATE"}
+{"time":"2026-12-02T15:10:54.656878743+01:00","level":"INFO","msg":"response","player":"daje","line":"OK group=32"}
+{"time":"2026-12-02T15:10:54.916986012+01:00","level":"INFO","msg":"command","conn_id":1,"player":"daje","cmd":"LOOK","params":""}
+{"time":"2026-12-02T15:10:54.917042984+01:00","level":"INFO","msg":"response","player":"daje","line":"OK {\"room\":{\"id\":\"loc.square\",\"name\":\"Village Square\",\"description\":\"A cobblestone square with an old well in the middle. The bakery is to the north, the market to the east, the tavern to the west and the village gate to the south.\",\"exits\":{\"east\":\"loc.market\",\"north\":\"loc.bakery\",\"south\":\"loc.gate"}
+{"time":"2026-12-02T15:11:00.49662754+01:00","level":"INFO","msg":"command","conn_id":1,"player":"daje","cmd":"GROUP","params":"INVITE daje"}
+{"time":"2026-12-02T15:11:00.496647355+01:00","level":"WARN","msg":"response_error","player":"daje","code":"413","line":"ERR 413 SLEF_INVITE_NOT_ALLOWED"}
+{"time":"2026-12-02T15:11:23.520805062+01:00","level":"INFO","msg":"server_shutting_down"}
+{"time":"2026-12-02T15:11:23.520878228+01:00","level":"INFO","msg":"client_disconnected","conn_id":1,"addr":"127.0.0.1:36628"}
